@@ -1,4 +1,4 @@
-# Kaal’s Command Codex: Linux Commands for Cyber Security
+# Kali Commands : Linux Commands for Cyber Security
 
 By Kaal · Kali Linux · Cyber security 
 
@@ -805,6 +805,7 @@ Use them with the three digits, for example `chmod 4755 file`. Find SUID files w
 
 Order of the five fields: minute, hour, day of month, month, day of week, then the command.
 
+|   |   |
 |---|---|
 |Field|Allowed values|
 |minute|0 to 59|
@@ -813,7 +814,7 @@ Order of the five fields: minute, hour, day of month, month, day of week, then t
 |month|1 to 12|
 |day of week|0 to 7 (0 and 7 are Sunday)|
 
-
+|   |   |
 |---|---|
 |Schedule|Runs|
 |`*/5 * * * *`|every 5 minutes|
@@ -824,7 +825,7 @@ Order of the five fields: minute, hour, day of month, month, day of week, then t
 
 ### tar flags
 
-
+|   |   |
 |---|---|
 |Flag|Meaning|
 |`c`|create an archive|
@@ -839,7 +840,7 @@ Order of the five fields: minute, hour, day of month, month, day of week, then t
 
 ### Wildcards
 
-
+|   |   |
 |---|---|
 |Pattern|Matches|
 |`*`|any number of characters (`*.txt`)|
@@ -850,7 +851,7 @@ Order of the five fields: minute, hour, day of month, month, day of week, then t
 
 ### Common ports
 
-
+|   |   |
 |---|---|
 |Port|Service|
 |20, 21|FTP|
@@ -875,6 +876,7 @@ Order of the five fields: minute, hour, day of month, month, day of week, then t
 
 ### Subnet cheat sheet
 
+|       |                 |              |
 | ----- | --------------- | ------------ |
 | CIDR  | Netmask         | Usable hosts |
 | `/8`  | 255.0.0.0       | 16,777,214   |
@@ -887,18 +889,18 @@ Order of the five fields: minute, hour, day of month, month, day of week, then t
 | `/29` | 255.255.255.248 | 6            |
 | `/30` | 255.255.255.252 | 2            |
 
-
-|---|---|
-|Range|Use|
-|`10.0.0.0/8`|private network|
-|`172.16.0.0/12`|private network|
-|`192.168.0.0/16`|private network|
-|`127.0.0.0/8`|loopback (this machine)|
-|`169.254.0.0/16`|link-local, used when DHCP fails|
+|                  |                                  |
+| ---------------- | -------------------------------- |
+| Range            | Use                              |
+| `10.0.0.0/8`     | private network                  |
+| `172.16.0.0/12`  | private network                  |
+| `192.168.0.0/16` | private network                  |
+| `127.0.0.0/8`    | loopback (this machine)          |
+| `169.254.0.0/16` | link-local, used when DHCP fails |
 
 ### HTTP status codes
 
-
+|   |   |
 |---|---|
 |Code|Meaning|
 |200|OK|
