@@ -45,12 +45,18 @@ if (canvas) {
     { port: "3306/sql", allow: false },
   ];
 
-  const pointer = { x: 0, y: 0, active: false, tx: 0.5, ty: 0.5 };
-  const smooth = { nx: 0.5, ny: 0.5 };
+  const EXPLOITS = ["SQLi", "RCE", "SSRF", "JWT", "LFI", "XSS"];
+
+  const pointer = { x: 0, y: 0, active: false, tx: 0.5, ty: 0.45 };
+  const smooth = { nx: 0.5, ny: 0.45 };
   const packets = [];
   const sparks = [];
+  const popups = [];
   let lastSpawn = 0;
   let probeIdx = 0;
+  let flags = 0;
+  let streak = 0;
+  let targetFlash = 0;
 
   function themeColors() {
     const cs = getComputedStyle(document.body);
