@@ -1,0 +1,1130 @@
+{
+  "nodes": [
+    {
+      "id": "c31df2864a1f13e5",
+      "type": "group",
+      "x": -2680,
+      "y": -2000,
+      "width": 5360,
+      "height": 4000,
+      "label": "HTTP"
+    },
+    {
+      "id": "c043ca1773c0b185",
+      "type": "group",
+      "x": 2760,
+      "y": -1580,
+      "width": 3680,
+      "height": 2761,
+      "label": "SSL/TLS"
+    },
+    {
+      "id": "d596eb7dd6a0793e",
+      "type": "group",
+      "x": -2520,
+      "y": 1160,
+      "width": 601,
+      "height": 642,
+      "label": "Links"
+    },
+    {
+      "id": "5a6b886e08ffcb1d",
+      "type": "group",
+      "x": 2860,
+      "y": -1412,
+      "width": 380,
+      "height": 301,
+      "label": "Links"
+    },
+    {
+      "id": "16144b2bb6896ecd",
+      "type": "text",
+      "text": "**HTTPS:** HTTPS is the secure version of HTTP, where an additional layer of security is added using SSL/TLS. Its URL scheme is `https://`, and its port is 443.",
+      "x": 818,
+      "y": 0,
+      "width": 482,
+      "height": 100
+    },
+    {
+      "id": "648da46cb0118a4a",
+      "type": "text",
+      "text": "https://www.w3schools.com/tags/ref_httpmessages.asp",
+      "x": 1203,
+      "y": 412,
+      "width": 272,
+      "height": 60
+    },
+    {
+      "id": "edcc2a696a519664",
+      "type": "text",
+      "text": "## Response Codes\n\n|Status|Meaning of Codes|\n|---|---|\n|100-199|Informational|\n|200-299|Success|\n|300-399|Redirection|\n|400-499|Client Error|\n|500-599|Server Error|",
+      "x": 1203,
+      "y": 472,
+      "width": 272,
+      "height": 278
+    },
+    {
+      "id": "6d73733f95422a08",
+      "type": "text",
+      "text": "#### We can perform this attack on server where trace is enable",
+      "x": 800,
+      "y": 921,
+      "width": 298,
+      "height": 79
+    },
+    {
+      "id": "475e0e34056477f1",
+      "type": "text",
+      "text": "**Response Codes:** Response codes are like indicators that help the developer or user understand how a request went and whether it was completed successfully.",
+      "x": 1189,
+      "y": 921,
+      "width": 300,
+      "height": 160
+    },
+    {
+      "id": "be3ea8275b5ceab9",
+      "type": "text",
+      "text": "**1xx: Informational**\n\n- **100 Continue:** The server received the request headers, and the client can go ahead and send the body.\n- **101 Switching Protocols:** The server agrees to switch protocols, as requested by the client (for example, from HTTP to WebSocket).\n\n**2xx: Success**\n\n- **200 OK:** Standard response for a successful request.\n- **201 Created:** The request succeeded and a new resource was created (usually after POST or PUT).\n- **202 Accepted:** The request was accepted but is not processed yet (for example, a background job).\n- **204 No Content:** The request succeeded, but there is no body to return (common after DELETE).\n\n**3xx: Redirection**\n\n- **301 Moved Permanently:** The resource has a new permanent URL.\n- **302 Found:** The resource is temporarily at a different URL.\n- **304 Not Modified:** The cached copy is still valid, so the client can use it.\n- **307 Temporary Redirect:** Like 302, but the same method must be used for the new request.\n- **308 Permanent Redirect:** Like 301, but the same method must be used for the new request.\n\n**4xx: Client Error**\n\n- **400 Bad Request:** The request is invalid or malformed.\n- **401 Unauthorized:** Authentication is required or has failed (the client is not logged in).\n- **403 Forbidden:** The client is authenticated but does not have permission.\n- **404 Not Found:** The requested resource does not exist.\n- **405 Method Not Allowed:** The method (like POST) is not supported for this endpoint.\n- **408 Request Timeout:** The server timed out waiting for the request.\n- **409 Conflict:** The request conflicts with the current state of the resource (for example, a duplicate entry).\n- **422 Unprocessable Content:** The request is well formed, but the data fails validation.\n- **429 Too Many Requests:** The client has sent too many requests (rate limiting).\n\n**5xx: Server Error**\n\n- **500 Internal Server Error:** A general, unexpected error on the server.\n- **501 Not Implemented:** The server does not support the requested functionality.\n- **502 Bad Gateway:** A gateway or proxy received an invalid response from the upstream server.\n- **503 Service Unavailable:** The server is overloaded or down for maintenance.\n- **504 Gateway Timeout:** A gateway or proxy did not get a response from the upstream server in time.",
+      "x": 1751,
+      "y": 115,
+      "width": 839,
+      "height": 993
+    },
+    {
+      "id": "67ec9a909e3bdcee",
+      "type": "text",
+      "text": "**Idempotent** describes an operation that produces the same result whether you run it once or multiple times.",
+      "x": 973,
+      "y": 1237,
+      "width": 459,
+      "height": 83
+    },
+    {
+      "id": "ab14aa4d961ddafa",
+      "type": "text",
+      "text": "Request and Response Structure",
+      "x": 1750,
+      "y": 1747,
+      "width": 330,
+      "height": 53
+    },
+    {
+      "id": "b964a3db842b27fc",
+      "type": "text",
+      "text": "Headers ",
+      "x": 1750,
+      "y": 1697,
+      "width": 250,
+      "height": 50
+    },
+    {
+      "id": "a99cf62256deb22e",
+      "type": "text",
+      "text": "## HTTP Methods\n\n- There are 39+ HTTP methods registered, but only 9 are commonly considered standard.\n- **GET:** Used to retrieve data from the server.\n- **POST:** Used to send data to the server when we want it to be saved or acted upon (server-side save or action).\n- **PUT:** Used to update the entire data that already exists on the server. The request must contain the full data as per the schema.\n- **PATCH:** Used to update specific fields of the data, instead of replacing all the data as we do in PUT.\n- **DELETE:** Used to delete data from the server.\n- **OPTIONS:** Used to find out which methods an endpoint supports (server support).\n- **HEAD:** Similar to GET, but the response does not contain a body. It only returns the headers.\n- **QUERY:** GET has some limitations, which is why QUERY was introduced. GET sends parameters in the URL, which has a length limit (around 8000 characters in many servers), and sometimes we need to send complex queries. QUERY's goal is similar to GET: to retrieve data, but it allows the query to be sent in the request body.\n- **TRACE:** Used for debugging. The server echoes the request content back in the response.",
+      "x": 320,
+      "y": 200,
+      "width": 560,
+      "height": 620
+    },
+    {
+      "id": "310a80320e9e725c",
+      "type": "file",
+      "file": "images/Pasted image 20261207234215.png",
+      "x": 123,
+      "y": 1081,
+      "width": 612,
+      "height": 394
+    },
+    {
+      "id": "f9b0001906070ab2",
+      "type": "text",
+      "text": "# Transfer Protocol\n\n- \"Transfer\" means data can be sent and moved between computers anywhere on the World Wide Web.\n- A protocol is the agreed set of rules that makes this possible, so a client (like a browser) and a server understand each other.\n- HTTP works as request and response: the client asks for a resource, and the server sends it back.",
+      "x": -240,
+      "y": 320,
+      "width": 480,
+      "height": 263
+    },
+    {
+      "id": "50a3c6a33e309c47",
+      "type": "text",
+      "text": "```html\nHTTP/1.1 200 OK\nContent-Type: text/html\nContent-Length: 1256\n\n<!DOCTYPE html>\n<html>\n  <body>\n    <h1>Welcome to Example</h1>\n  </body>\n</html>\n```",
+      "x": -272,
+      "y": 931,
+      "width": 345,
+      "height": 300
+    },
+    {
+      "id": "abc8d73159d32fce",
+      "type": "file",
+      "file": "images/Pasted image 20261207205203.png",
+      "x": -372,
+      "y": 1278,
+      "width": 445,
+      "height": 612
+    },
+    {
+      "id": "5fce64a4ed6a5a0b",
+      "type": "text",
+      "text": "**HTTP (HyperText Transfer Protocol)** is the foundation of the World Wide Web. It is a protocol, meaning a set of rules that defines how a client (such as a web browser) and a server communicate. HTTP operates at Layer 7 (the Application Layer) of the OSI model. Its URL scheme is `http://`, and its default port is 80.",
+      "x": -935,
+      "y": 80,
+      "width": 640,
+      "height": 120
+    },
+    {
+      "id": "5f8273d598f52ed1",
+      "type": "text",
+      "text": "- **Request:** A request is made by the client to the server in order to get some information. It can be for anything that the server serves.\n- **Response:** A response is sent by the server to the client that made the request. The response contains the data requested by the client.",
+      "x": -915,
+      "y": 680,
+      "width": 600,
+      "height": 140
+    },
+    {
+      "id": "e069ef01fdd7a25f",
+      "type": "file",
+      "file": "images/Pasted image 20261207235628.png",
+      "x": -1720,
+      "y": 1381,
+      "width": 1151,
+      "height": 407
+    },
+    {
+      "id": "507582c69e38014b",
+      "type": "text",
+      "text": "# Hyper Text\n\n- HyperText is text that contains links (hyperlinks) to other text or resources, so a reader can jump from one document to another.\n- Through HTTP, it can carry documents, images, links, graphics, and other media (such as video and audio).",
+      "x": -1390,
+      "y": 320,
+      "width": 455,
+      "height": 220
+    },
+    {
+      "id": "7256a49ee3283d3d",
+      "type": "text",
+      "text": "# HTTP (Hyper Text Transfer Protocol )",
+      "x": -870,
+      "y": -204,
+      "width": 510,
+      "height": 64,
+      "color": "6"
+    },
+    {
+      "id": "3525847f63f12223",
+      "type": "text",
+      "text": "# HTTPS (HyperText Transfer Protocol Secure)",
+      "x": 760,
+      "y": -200,
+      "width": 600,
+      "height": 60
+    },
+    {
+      "id": "9f041971baf2bf17",
+      "type": "text",
+      "text": "https://www.networkacademy.io/ccna/network-security/ssl-tls-certificates \n\nBest for TLS and SSL ",
+      "x": 1587,
+      "y": -249,
+      "width": 583,
+      "height": 98
+    },
+    {
+      "id": "521e4f1ade80c6c1",
+      "type": "text",
+      "text": "**History:** The first version of HTTP was HTTP/0.9, introduced by Tim Berners-Lee.",
+      "x": -160,
+      "y": -466,
+      "width": 390,
+      "height": 77
+    },
+    {
+      "id": "e25cbfc4b65c78f8",
+      "type": "text",
+      "text": "# Versions",
+      "x": -692,
+      "y": -460,
+      "width": 155,
+      "height": 64
+    },
+    {
+      "id": "bbc5b5d8d0095368",
+      "type": "text",
+      "text": "- **Stateless:** Each request in HTTP is independent. This means that if I send request 1 and later send request 2, the server does not remember the context of the client's past interactions. This is solved by cookies.\n- **Statelessness is a strength of HTTP:** It helps in scaling. If requests were stateful, problems like session sync would arise when multiple servers are used.",
+      "x": -1680,
+      "y": -60,
+      "width": 471,
+      "height": 200
+    },
+    {
+      "id": "61e751f419927ccd",
+      "type": "text",
+      "text": "- **Server cannot initiate connections:** As per the predefined standards of HTTP, a server cannot initiate a connection. The client always makes the request first, and the server only responds to it.\n- **WebSocket and Webhooks:** There are topics like WebSocket and Webhooks that are related to this.",
+      "x": -1720,
+      "y": 707,
+      "width": 400,
+      "height": 233
+    },
+    {
+      "id": "6c1e5a523c30e3b6",
+      "type": "text",
+      "text": "```http\nGET /index.html HTTP/1.1\nHost: www.example.com\nAccept: text/html\n```",
+      "x": -1720,
+      "y": 1081,
+      "width": 280,
+      "height": 137
+    },
+    {
+      "id": "bfff5599832e5a58",
+      "type": "text",
+      "text": "**HTTP/1.0**\n\n- One request per connection. After the server responds, the connection is closed.\n- No connection reuse, so it creates many TCP connections. This is slow and inefficient.\n- No support for pipelining or multiplexing.",
+      "x": 570,
+      "y": -666,
+      "width": 490,
+      "height": 206
+    },
+    {
+      "id": "c2061c81aaa1b96b",
+      "type": "file",
+      "file": "images/Pasted image 20261207233352.png",
+      "x": -2585,
+      "y": -645,
+      "width": 1064,
+      "height": 435
+    },
+    {
+      "id": "8214cd9d9e965e80",
+      "type": "text",
+      "text": "**HTTP/3:** HTTP/3 uses a different approach. It uses QUIC, which is built on UDP, whereas the earlier HTTP versions use TCP for the connection.",
+      "x": -1431,
+      "y": -735,
+      "width": 445,
+      "height": 110
+    },
+    {
+      "id": "35fbc2605678f05d",
+      "type": "file",
+      "file": "images/Pasted image 20261207231842.png",
+      "x": 1336,
+      "y": -1120,
+      "width": 807,
+      "height": 481
+    },
+    {
+      "id": "003a39256966393e",
+      "type": "file",
+      "file": "images/Pasted image 20261207205446.png",
+      "x": -2360,
+      "y": 154,
+      "width": 560,
+      "height": 553
+    },
+    {
+      "id": "3bf4669c26d2dde5",
+      "type": "text",
+      "text": "**HTTP/1.0 and HTTP/1.1:** When websites were simple, this protocol was widely used. It had some problems that became serious once web applications scaled and started consuming a lot of bandwidth. HTTP/1.1 improved this as well.",
+      "x": -160,
+      "y": -800,
+      "width": 514,
+      "height": 120
+    },
+    {
+      "id": "57bcbd173b89a00b",
+      "type": "text",
+      "text": "**HTTP/2:** HTTP/2 solves most of the problems that we have in HTTP/1.1, such as header compression (HPACK), response prioritization, and stream multiplexing. It still runs on one TCP connection, so a lost packet can slow all streams. HTTP/3 fixes this by using QUIC over UDP.",
+      "x": -840,
+      "y": -805,
+      "width": 552,
+      "height": 125
+    },
+    {
+      "id": "e74785b01fb9fb8b",
+      "type": "text",
+      "text": "https://freedium-mirror.cfd/https://medium.com/@rummansiddiqui1990/is-https-dead-understanding-the-evolution-of-http-1-0-to-http-3-71559009e429",
+      "x": -2500,
+      "y": 1180,
+      "width": 420,
+      "height": 134
+    },
+    {
+      "id": "8f4a815e5f57a7d8",
+      "type": "text",
+      "text": "https://httpbin.org/#/ Yet other site for learning methods",
+      "x": -2248,
+      "y": 1508,
+      "width": 309,
+      "height": 80
+    },
+    {
+      "id": "6be18cc2d909721d",
+      "type": "text",
+      "text": "https://www.researchgate.net/figure/Sequence-diagram-of-HTTP-requests-and-responses-over-the-time_fig1_343137080",
+      "x": -2500,
+      "y": 1383,
+      "width": 503,
+      "height": 60
+    },
+    {
+      "id": "60cb2344dbee7b8b",
+      "type": "text",
+      "text": "https://medium.com/@sandeep4.verma/http-1-to-http-2-to-http-3-647e73df67a8\n\n\nBest for learning HTTP/1.1 to HTTP/3",
+      "x": -2500,
+      "y": 1665,
+      "width": 473,
+      "height": 117
+    },
+    {
+      "id": "471107e87bc624be",
+      "type": "text",
+      "text": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+      "x": -2500,
+      "y": 1443,
+      "width": 438,
+      "height": 65
+    },
+    {
+      "id": "e55e1cd8e24e4465",
+      "type": "text",
+      "text": "**HTTP/1.1**\n\n- Keeps the connection open using keep-alive.\n- Supports multiple requests on the same TCP connection, but only one at a time (no pipelining in practice).\n- Still suffers from head-of-line (HOL) blocking: the next request must wait for the previous one to finish.\n- **Example:** Assume I open an e-commerce site and it requires my username, order history, and products page. HTTP/1.1 sends individual requests for each of these resources.\n- **Head-of-line blocking in HTTP/1.1:** If one request is slow, the requests behind it on that connection are stuck waiting.",
+      "x": 570,
+      "y": -1120,
+      "width": 550,
+      "height": 332
+    },
+    {
+      "id": "53900b7f826a749f",
+      "type": "text",
+      "text": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods",
+      "x": -2500,
+      "y": 1314,
+      "width": 360,
+      "height": 69
+    },
+    {
+      "id": "bcdf522c2e8aa69d",
+      "type": "text",
+      "text": "Best for learning Methods practically https://httpquery.com/methods/",
+      "x": -2500,
+      "y": 1585,
+      "width": 309,
+      "height": 80
+    },
+    {
+      "id": "d7b9ff3af7f67246",
+      "type": "text",
+      "text": "https://www.w3schools.com/tags/ref_httpmessages.asp",
+      "x": -2500,
+      "y": 1508,
+      "width": 250,
+      "height": 80
+    },
+    {
+      "id": "ee1cbc8a514fdad3",
+      "type": "file",
+      "file": "images/Pasted image 20261207232402.png",
+      "x": -35,
+      "y": -1565,
+      "width": 550,
+      "height": 413
+    },
+    {
+      "id": "ecccecee713cc57f",
+      "type": "file",
+      "file": "images/Pasted image 20261207232936.png",
+      "x": -971,
+      "y": -1600,
+      "width": 813,
+      "height": 507
+    },
+    {
+      "id": "34cd1d9fa9e820d9",
+      "type": "text",
+      "text": "https://medium.com/@sandeep4.verma/http-1-to-http-2-to-http-3-647e73df67a8\n\n\nBest for learning HTTP/1.1 to HTTP/3",
+      "x": 1560,
+      "y": -1304,
+      "width": 473,
+      "height": 117
+    },
+    {
+      "id": "6728b6d74f1e71b4",
+      "type": "file",
+      "file": "images/Pasted image 20261207233322.png",
+      "x": -1963,
+      "y": -1346,
+      "width": 755,
+      "height": 253
+    },
+    {
+      "id": "af00a7d18f904a17",
+      "type": "file",
+      "file": "images/Pasted image 20261207231918.png",
+      "x": 645,
+      "y": -1769,
+      "width": 830,
+      "height": 465
+    },
+    {
+      "id": "c57efedd305cbb6b",
+      "type": "file",
+      "file": "images/Pasted image 20261207233242.png",
+      "x": -1800,
+      "y": -1899,
+      "width": 573,
+      "height": 260
+    },
+    {
+      "id": "624a2ee18aa680a0",
+      "type": "text",
+      "text": "**Multiplexing in HTTP/2:** Multiplexing was introduced in HTTP/2. It means that multiple requests and responses can travel through a single TCP connection at the same time.",
+      "x": -831,
+      "y": -1820,
+      "width": 534,
+      "height": 101
+    },
+    {
+      "id": "b5712e63e9e2d3d5",
+      "type": "text",
+      "text": "https://freedium-mirror.cfd/https://medium.com/@rummansiddiqui1990/is-https-dead-understanding-the-evolution-of-http-1-0-to-http-3-71559009e429",
+      "x": -2200,
+      "y": -1796,
+      "width": 302,
+      "height": 54
+    },
+    {
+      "id": "89eeb39e786580dd",
+      "type": "file",
+      "file": "images/Pasted image 20261208212512.png",
+      "x": 2866,
+      "y": 45,
+      "width": 830,
+      "height": 406
+    },
+    {
+      "id": "989149e26152b9a1",
+      "type": "text",
+      "text": "https://www.geeksforgeeks.org/computer-networks/difference-between-secure-socket-layer-ssl-and-transport-layer-security-tls/",
+      "x": 2880,
+      "y": -1392,
+      "width": 332,
+      "height": 69
+    },
+    {
+      "id": "3c8346b31fb4fc25",
+      "type": "text",
+      "text": "https://www.keyfactor.com/blog/ssl-vs-tls-what-are-the-differences-and-why-does-it-matter/",
+      "x": 2880,
+      "y": -1323,
+      "width": 332,
+      "height": 69
+    },
+    {
+      "id": "62c152ffc9c7ae00",
+      "type": "text",
+      "text": "https://proton.me/blog/tls-ssl-certificate",
+      "x": 2880,
+      "y": -1254,
+      "width": 173,
+      "height": 63
+    },
+    {
+      "id": "192d8517619ce5ff",
+      "type": "text",
+      "text": "# SSL (Secure Socket Layer)",
+      "x": 3867,
+      "y": -1471,
+      "width": 379,
+      "height": 56
+    },
+    {
+      "id": "1c4ce10aa47980bf",
+      "type": "file",
+      "file": "images/Pasted image 20261208212917.png",
+      "x": 4746,
+      "y": 304,
+      "width": 679,
+      "height": 424
+    },
+    {
+      "id": "4ea4567824affcec",
+      "type": "file",
+      "file": "images/Pasted image 20261208211435.png",
+      "x": 5506,
+      "y": -1049,
+      "width": 840,
+      "height": 1089
+    },
+    {
+      "id": "1f0665e486c549d1",
+      "type": "text",
+      "text": "**How TLS Works (TLS Handshake)**\n\n1. **TCP Handshake:** Client and server first set up a TCP connection (SYN, SYN + ACK, ACK).\n2. **Client Hello (Client → Server):** The client sends the TLS versions and cipher suites it supports.\n3. **Server Hello (Server → Client):** The server picks the TLS version and cipher suite, and sends its digital certificate.\n4. **Certificate Validation (Client):** The client checks that the certificate is from a trusted CA, is still valid, and matches the domain.\n5. **Key Exchange (Client ↔ Server):** Both sides agree on a shared session key.\n6. **Secure Communication (Client ↔ Server):** Both sides use the session key to encrypt and decrypt the data.",
+      "x": 4704,
+      "y": -696,
+      "width": 563,
+      "height": 382
+    },
+    {
+      "id": "f5f9680eabdf5076",
+      "type": "text",
+      "text": "**TLS (Transport Layer Security):** TLS is the modern successor of SSL, standardized by the IETF. It uses modern encryption algorithms and provides encryption, authentication, and data integrity. TLS 1.3, the current version, is also faster because of its simpler handshake. TLS 1.2 is still widely used and secure, while TLS 1.0 and 1.1 are deprecated.",
+      "x": 4706,
+      "y": -961,
+      "width": 558,
+      "height": 156
+    },
+    {
+      "id": "f9f9dd54fff00ab4",
+      "type": "text",
+      "text": "# TLS ( Transport Layer Security )",
+      "x": 4769,
+      "y": -1219,
+      "width": 433,
+      "height": 56
+    },
+    {
+      "id": "1f0c1b02a3371437",
+      "type": "file",
+      "file": "images/Pasted image 20261208213444.png",
+      "x": 5561,
+      "y": 200,
+      "width": 731,
+      "height": 503
+    },
+    {
+      "id": "b14404a41274c16c",
+      "type": "text",
+      "text": "## Trust\n\n- **Direct trust:** You trust someone from your own experience. It does not scale to the Internet.\n- **Third-party trust:** You trust someone because a third party you already trust vouches for them. The Internet uses this model, with the Certificate Authority (CA) as the third party.",
+      "x": 4015,
+      "y": 135,
+      "width": 533,
+      "height": 226
+    },
+    {
+      "id": "c294f67f4ecd0852",
+      "type": "text",
+      "text": "- **Root Certificate:** Every CA creates a root certificate only once. It signs this certificate with its own private key, and the certificate contains the CA's public key.\n- **Issuing to a site:** When a website asks for a certificate, the CA signs it with the CA's private key and issues it to the site. This certificate contains the site's public key.\n- **Already on our device:** Device and browser companies (Windows, Apple, Google, Mozilla) pre-install the CA's root certificate on our PC or phone. So our device already has the CA's public key.\n- **When we connect:** The site sends its certificate (signed by the CA) during the TLS handshake. Our browser checks the signature using the CA's public key from the root certificate on our device.\n- **If valid, connect:** If the signature is valid, the certificate is still within its dates, and the domain name matches, the browser trusts the site and continues the connection using the site's public key.\n- **Intermediate CA:** In practice, an intermediate CA signs the site certificates, and the root CA signs the intermediate. This keeps the root private key safe. The browser checks the chain: site certificate → intermediate → root.",
+      "x": 3895,
+      "y": 549,
+      "width": 705,
+      "height": 442
+    },
+    {
+      "id": "54bc372ba785d242",
+      "type": "file",
+      "file": "images/Pasted image 20261208212650.png",
+      "x": 2840,
+      "y": 589,
+      "width": 882,
+      "height": 450
+    },
+    {
+      "id": "4fcafed1afe026be",
+      "type": "text",
+      "text": " When a browser starts an SSL/TLS connection to a web server, the server presents its SSL certificate to prove its identity. **If the browser trusts the Certificate Authority (CA)** that issued the website’s certificate and has the CA’s public key, it can verify the certificate’s digital signature. If the verification is successful, the browser trusts the website (and you see the green lock in the toolbar). This idea is shown in the diagram above.",
+      "x": 5638,
+      "y": 703,
+      "width": 578,
+      "height": 170
+    },
+    {
+      "id": "46c5c448bf66cbc9",
+      "type": "text",
+      "text": "## Problems with SSL\n\n- Weak algorithms such as MD5, RC4, and SHA-1 were used in SSL.\n- SSL is vulnerable to downgrade and substitution attacks.\n- **POODLE attack:** SSL 3.0 can be attacked through its CBC padding, which lets an attacker recover encrypted data such as cookies.\n- **Weak handshake protection:** In SSL 2.0, the handshake was not protected, so an attacker could tamper with it, for example to force weaker ciphers.\n- **Export-grade ciphers:** Old SSL allowed deliberately weak encryption (40-bit keys), which led to attacks like FREAK.\n- **Obsolete:** SSL 2.0 and SSL 3.0 are officially deprecated, so TLS 1.2 or 1.3 should be used.",
+      "x": 3906,
+      "y": -860,
+      "width": 556,
+      "height": 356
+    },
+    {
+      "id": "7c30a6f9aa4368c6",
+      "type": "text",
+      "text": "## Certificate\n\n- A certificate is a digital document that proves the identity of a website or device. It uses a public key and a trusted signature.\n- All modern certificates follow the **X.509 standard**, which defines what a certificate must contain, how the public key is stored, how identities are written, and how the certificate is signed.\n- A certificate has two main parts:\n    - **Details:** who issued it, the validity period, the serial number, the website name, and its public key.\n    - **Digital signature:** added by the CA. It proves the certificate is genuine and has not been changed.",
+      "x": 3981,
+      "y": -366,
+      "width": 602,
+      "height": 353
+    },
+    {
+      "id": "8af90df8efc1db22",
+      "type": "text",
+      "text": "##  Certificate Authority (Root CA)\n\n- A CA is a trusted third-party organization that issues digital certificates to verify the identity of websites and other entities.\n- It works like a government issuing passports. The website applies for a certificate, the CA issues it, and the website uses it to prove its identity.",
+      "x": 4788,
+      "y": -49,
+      "width": 596,
+      "height": 184
+    },
+    {
+      "id": "6188c092814c5b18",
+      "type": "text",
+      "text": "https://www.networkacademy.io/ccna/network-security/ssl-tls-certificates",
+      "x": 4884,
+      "y": -190,
+      "width": 325,
+      "height": 63
+    },
+    {
+      "id": "5f766f1489804d48",
+      "type": "text",
+      "text": "https://www.networkacademy.io/ccna/network-security/ssl-tls-certificates",
+      "x": 2880,
+      "y": -1191,
+      "width": 263,
+      "height": 60
+    },
+    {
+      "id": "7a65d85a4a001b3d",
+      "type": "file",
+      "file": "images/Pasted image 20261208212202.png",
+      "x": 2933,
+      "y": -454,
+      "width": 796,
+      "height": 378
+    },
+    {
+      "id": "6a88df544dc18e2c",
+      "type": "text",
+      "text": "## Features of SSL\n\n- **Encryption:** Protects transmitted information from unauthorized reading.\n- **Authentication:** Uses digital certificates to verify the server's identity.\n- **Data Integrity:** Helps detect unauthorized changes to the transmitted data.\n- **Secure Session Establishment:** Negotiates the cryptographic parameters before data is exchanged.",
+      "x": 3212,
+      "y": -955,
+      "width": 484,
+      "height": 300
+    },
+    {
+      "id": "68509da7218dffb4",
+      "type": "text",
+      "text": "**SSL (Secure Sockets Layer):** In the early days, HTTP data was transported in an unencrypted way, so anyone on the network path could read or change it. SSL was developed by Netscape in the mid-1990s to protect communication between client and server. It was later replaced by TLS, which is the modern standard.",
+      "x": 3730,
+      "y": -1251,
+      "width": 652,
+      "height": 120
+    }
+  ],
+  "edges": [
+    {
+      "id": "5276e884808ddf04",
+      "fromNode": "5f8273d598f52ed1",
+      "fromSide": "bottom",
+      "toNode": "50a3c6a33e309c47",
+      "toSide": "left",
+      "label": "Response"
+    },
+    {
+      "id": "6006ed8e82e7716d",
+      "fromNode": "3bf4669c26d2dde5",
+      "fromSide": "right",
+      "toNode": "bfff5599832e5a58",
+      "toSide": "left",
+      "label": "1.0"
+    },
+    {
+      "id": "0253f983d41b1833",
+      "fromNode": "3bf4669c26d2dde5",
+      "fromSide": "right",
+      "toNode": "e55e1cd8e24e4465",
+      "toSide": "left",
+      "label": "1.1"
+    },
+    {
+      "id": "b064bf0140f63788",
+      "fromNode": "e25cbfc4b65c78f8",
+      "fromSide": "top",
+      "toNode": "3bf4669c26d2dde5",
+      "toSide": "bottom",
+      "label": "HTTP/1.1"
+    },
+    {
+      "id": "51f52a1cd6e5fa70",
+      "fromNode": "624a2ee18aa680a0",
+      "fromSide": "left",
+      "toNode": "c57efedd305cbb6b",
+      "toSide": "right",
+      "label": "Improvement"
+    },
+    {
+      "id": "9e736ac9ce1627fd",
+      "fromNode": "ecccecee713cc57f",
+      "fromSide": "top",
+      "toNode": "624a2ee18aa680a0",
+      "toSide": "bottom"
+    },
+    {
+      "id": "2b303b0f1b8d3d73",
+      "fromNode": "5fce64a4ed6a5a0b",
+      "fromSide": "left",
+      "toNode": "bbc5b5d8d0095368",
+      "toSide": "right",
+      "label": "HTTP is\nStateless"
+    },
+    {
+      "id": "52736e4c89a21af3",
+      "fromNode": "507582c69e38014b",
+      "fromSide": "left",
+      "toNode": "003a39256966393e",
+      "toSide": "right",
+      "label": "Example\nof\nHyperText"
+    },
+    {
+      "id": "c940389ca4362a10",
+      "fromNode": "e55e1cd8e24e4465",
+      "fromSide": "top",
+      "toNode": "af00a7d18f904a17",
+      "toSide": "bottom",
+      "label": "Example"
+    },
+    {
+      "id": "47ca15bdbde8e259",
+      "fromNode": "e55e1cd8e24e4465",
+      "fromSide": "left",
+      "toNode": "ee1cbc8a514fdad3",
+      "toSide": "bottom",
+      "label": "HOF"
+    },
+    {
+      "id": "294679276df38a64",
+      "fromNode": "e069ef01fdd7a25f",
+      "fromSide": "right",
+      "toNode": "abc8d73159d32fce",
+      "toSide": "left",
+      "label": "Flow"
+    },
+    {
+      "id": "71cf15d4722e3843",
+      "fromNode": "5f8273d598f52ed1",
+      "fromSide": "bottom",
+      "toNode": "6c1e5a523c30e3b6",
+      "toSide": "right",
+      "label": "Request"
+    },
+    {
+      "id": "4cc3b62cdcfa539f",
+      "fromNode": "5f8273d598f52ed1",
+      "fromSide": "left",
+      "toNode": "61e751f419927ccd",
+      "toSide": "right",
+      "label": "Can a \nserver make \na request?"
+    },
+    {
+      "id": "8a871887e0efb972",
+      "fromNode": "5f8273d598f52ed1",
+      "fromSide": "bottom",
+      "toNode": "e069ef01fdd7a25f",
+      "toSide": "top",
+      "label": "Structure"
+    },
+    {
+      "id": "23e9a018b0a97cb5",
+      "fromNode": "5fce64a4ed6a5a0b",
+      "fromSide": "bottom",
+      "toNode": "5f8273d598f52ed1",
+      "toSide": "top",
+      "label": "Request\n&\nResponse"
+    },
+    {
+      "id": "8f9c4bbab994731e",
+      "fromNode": "5fce64a4ed6a5a0b",
+      "fromSide": "bottom",
+      "toNode": "f9b0001906070ab2",
+      "toSide": "left"
+    },
+    {
+      "id": "d5a61d15e9d1f234",
+      "fromNode": "5fce64a4ed6a5a0b",
+      "fromSide": "bottom",
+      "toNode": "507582c69e38014b",
+      "toSide": "right"
+    },
+    {
+      "id": "0584cc1c7f3aaf50",
+      "fromNode": "7256a49ee3283d3d",
+      "fromSide": "bottom",
+      "toNode": "5fce64a4ed6a5a0b",
+      "toSide": "top",
+      "label": "Meaning"
+    },
+    {
+      "id": "061798f70623e509",
+      "fromNode": "7256a49ee3283d3d",
+      "fromSide": "top",
+      "toNode": "e25cbfc4b65c78f8",
+      "toSide": "bottom"
+    },
+    {
+      "id": "8e61c3efa73c8023",
+      "fromNode": "7256a49ee3283d3d",
+      "fromSide": "right",
+      "toNode": "a99cf62256deb22e",
+      "toSide": "top",
+      "label": "Methods"
+    },
+    {
+      "id": "0fe7edc0df089cf5",
+      "fromNode": "7256a49ee3283d3d",
+      "fromSide": "right",
+      "toNode": "3525847f63f12223",
+      "toSide": "left",
+      "label": "HTTPS"
+    },
+    {
+      "id": "30cd963334696eb4",
+      "fromNode": "e25cbfc4b65c78f8",
+      "fromSide": "right",
+      "toNode": "521e4f1ade80c6c1",
+      "toSide": "left",
+      "label": "HTTP/0.9"
+    },
+    {
+      "id": "a1706f3601addd09",
+      "fromNode": "e25cbfc4b65c78f8",
+      "fromSide": "top",
+      "toNode": "57bcbd173b89a00b",
+      "toSide": "bottom",
+      "label": "HTTP/2"
+    },
+    {
+      "id": "a509d6f8c3e333e5",
+      "fromNode": "e25cbfc4b65c78f8",
+      "fromSide": "top",
+      "toNode": "8214cd9d9e965e80",
+      "toSide": "bottom",
+      "label": "HTTP/3"
+    },
+    {
+      "id": "084713d5bc7bb227",
+      "fromNode": "e25cbfc4b65c78f8",
+      "fromSide": "left",
+      "toNode": "c2061c81aaa1b96b",
+      "toSide": "right",
+      "label": "Compare"
+    },
+    {
+      "id": "23e248d205e9975c",
+      "fromNode": "310a80320e9e725c",
+      "fromSide": "right",
+      "toNode": "67ec9a909e3bdcee",
+      "toSide": "left",
+      "label": "Idempotent"
+    },
+    {
+      "id": "8d360e63e48b1dd5",
+      "fromNode": "a99cf62256deb22e",
+      "fromSide": "bottom",
+      "toNode": "310a80320e9e725c",
+      "toSide": "top",
+      "label": "Method Table\nReference"
+    },
+    {
+      "id": "944070310372dacf",
+      "fromNode": "a99cf62256deb22e",
+      "fromSide": "right",
+      "toNode": "edcc2a696a519664",
+      "toSide": "left",
+      "label": "Response \nCode"
+    },
+    {
+      "id": "2d721d9cf9863b7d",
+      "fromNode": "a99cf62256deb22e",
+      "fromSide": "bottom",
+      "toNode": "6d73733f95422a08",
+      "toSide": "left",
+      "label": "XST Attack"
+    },
+    {
+      "id": "6cc367004ebf0a13",
+      "fromNode": "edcc2a696a519664",
+      "fromSide": "bottom",
+      "toNode": "475e0e34056477f1",
+      "toSide": "top",
+      "label": "Response Code"
+    },
+    {
+      "id": "b1db339d1268e312",
+      "fromNode": "57bcbd173b89a00b",
+      "fromSide": "top",
+      "toNode": "ecccecee713cc57f",
+      "toSide": "bottom",
+      "label": "Example"
+    },
+    {
+      "id": "de753c9a57a76944",
+      "fromNode": "8214cd9d9e965e80",
+      "fromSide": "top",
+      "toNode": "6728b6d74f1e71b4",
+      "toSide": "bottom",
+      "label": "How QUIC establish\nconnection"
+    },
+    {
+      "id": "5b7190a0f8a924d0",
+      "fromNode": "edcc2a696a519664",
+      "fromSide": "right",
+      "toNode": "be3ea8275b5ceab9",
+      "toSide": "left",
+      "label": "Common"
+    },
+    {
+      "id": "e5061e3e3f5c88e7",
+      "fromNode": "3525847f63f12223",
+      "fromSide": "right",
+      "toNode": "9f041971baf2bf17",
+      "toSide": "left",
+      "label": "TLS"
+    },
+    {
+      "id": "5fd119f3fdfd3183",
+      "fromNode": "3525847f63f12223",
+      "fromSide": "bottom",
+      "toNode": "16144b2bb6896ecd",
+      "toSide": "top"
+    },
+    {
+      "id": "efa1ae057a371736",
+      "fromNode": "bfff5599832e5a58",
+      "fromSide": "right",
+      "toNode": "35fbc2605678f05d",
+      "toSide": "left",
+      "label": "Example"
+    },
+    {
+      "id": "03298fb8194ba545",
+      "fromNode": "4ea4567824affcec",
+      "fromSide": "bottom",
+      "toNode": "1f0c1b02a3371437",
+      "toSide": "top",
+      "label": "Check"
+    },
+    {
+      "id": "2dfbadd11418a5c9",
+      "fromNode": "1f0665e486c549d1",
+      "fromSide": "right",
+      "toNode": "4ea4567824affcec",
+      "toSide": "left",
+      "label": "Flow"
+    },
+    {
+      "id": "4add9c213884995c",
+      "fromNode": "68509da7218dffb4",
+      "fromSide": "bottom",
+      "toNode": "6a88df544dc18e2c",
+      "toSide": "top",
+      "label": "Features"
+    },
+    {
+      "id": "eb0e967a2604db0d",
+      "fromNode": "68509da7218dffb4",
+      "fromSide": "bottom",
+      "toNode": "46c5c448bf66cbc9",
+      "toSide": "top",
+      "label": "Problems"
+    },
+    {
+      "id": "aa78bfb990b983df",
+      "fromNode": "68509da7218dffb4",
+      "fromSide": "right",
+      "toNode": "f9f9dd54fff00ab4",
+      "toSide": "left",
+      "label": "Successor"
+    },
+    {
+      "id": "aef12293f4affbe2",
+      "fromNode": "192d8517619ce5ff",
+      "fromSide": "bottom",
+      "toNode": "68509da7218dffb4",
+      "toSide": "top",
+      "label": "Meaning"
+    },
+    {
+      "id": "14edd7289e54cea8",
+      "fromNode": "1c4ce10aa47980bf",
+      "fromSide": "left",
+      "toNode": "c294f67f4ecd0852",
+      "toSide": "right"
+    },
+    {
+      "id": "83228c7af3fa3ac6",
+      "fromNode": "b14404a41274c16c",
+      "fromSide": "bottom",
+      "toNode": "c294f67f4ecd0852",
+      "toSide": "top",
+      "label": "How this all things work together"
+    },
+    {
+      "id": "eea40dd3673b0df6",
+      "fromNode": "54bc372ba785d242",
+      "fromSide": "right",
+      "toNode": "c294f67f4ecd0852",
+      "toSide": "left"
+    },
+    {
+      "id": "db0767102709744e",
+      "fromNode": "89eeb39e786580dd",
+      "fromSide": "right",
+      "toNode": "c294f67f4ecd0852",
+      "toSide": "left"
+    },
+    {
+      "id": "73159716e1c10672",
+      "fromNode": "8af90df8efc1db22",
+      "fromSide": "bottom",
+      "toNode": "1c4ce10aa47980bf",
+      "toSide": "top",
+      "label": "We Trust CA"
+    },
+    {
+      "id": "92fafe73652bb81f",
+      "fromNode": "f5f9680eabdf5076",
+      "fromSide": "bottom",
+      "toNode": "1f0665e486c549d1",
+      "toSide": "top"
+    },
+    {
+      "id": "2f704545f23177ec",
+      "fromNode": "f9f9dd54fff00ab4",
+      "fromSide": "bottom",
+      "toNode": "f5f9680eabdf5076",
+      "toSide": "top",
+      "label": "Meaning"
+    },
+    {
+      "id": "ce834aab103630a3",
+      "fromNode": "b14404a41274c16c",
+      "fromSide": "left",
+      "toNode": "89eeb39e786580dd",
+      "toSide": "right",
+      "label": "Certificate work\non this Concept"
+    },
+    {
+      "id": "cc9ff36e83ad1968",
+      "fromNode": "7c30a6f9aa4368c6",
+      "fromSide": "bottom",
+      "toNode": "b14404a41274c16c",
+      "toSide": "top",
+      "label": "Trust"
+    },
+    {
+      "id": "ff868aeadec22315",
+      "fromNode": "7c30a6f9aa4368c6",
+      "fromSide": "right",
+      "toNode": "8af90df8efc1db22",
+      "toSide": "left",
+      "label": "CA"
+    },
+    {
+      "id": "4f8cc96eb50c5724",
+      "fromNode": "7c30a6f9aa4368c6",
+      "fromSide": "left",
+      "toNode": "7a65d85a4a001b3d",
+      "toSide": "right",
+      "label": "Without\nCertificates"
+    },
+    {
+      "id": "df49416d2471d2c6",
+      "fromNode": "89eeb39e786580dd",
+      "fromSide": "bottom",
+      "toNode": "54bc372ba785d242",
+      "toSide": "top",
+      "label": "Like this"
+    },
+    {
+      "id": "0732a30bc9a78419",
+      "fromNode": "9f041971baf2bf17",
+      "fromSide": "right",
+      "toNode": "c043ca1773c0b185",
+      "toSide": "left"
+    }
+  ]
+}

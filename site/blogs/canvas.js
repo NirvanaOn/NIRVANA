@@ -213,6 +213,7 @@ export function renderCanvas(canvasData, { baseDir = "", assetMap = null } = {})
   }
 
   // Render edges
+  const edgeEls = [];
   for (const edge of edges) {
     const from = nodeMap.get(edge.fromNode);
     const to = nodeMap.get(edge.toNode);
@@ -244,28 +245,45 @@ export function renderCanvas(canvasData, { baseDir = "", assetMap = null } = {})
     if (edge.toEnd !== "none") {
       const tx = Math.abs(x2 - cx2) + Math.abs(y2 - cy2) > 1 ? x2 - cx2 : -nx2;
       const ty = Math.abs(x2 - cx2) + Math.abs(y2 - cy2) > 1 ? y2 - cy2 : -ny2;
-      g.append(svgEl("polygon", { class: "kb-cv-edge-arrow", points: arrowPoints(x2, y2, tx, ty, 10) }));
+      g.append(svgEl("polygon", { class: "kb-cv-edge-arrow", points: arrowPoints(x2, y2, tx, ty, 11) }));
     }
     if (edge.fromEnd === "arrow") {
       const fx = Math.abs(x1 - cx1) + Math.abs(y1 - cy1) > 1 ? x1 - cx1 : -nx1;
       const fy = Math.abs(x1 - cx1) + Math.abs(y1 - cy1) > 1 ? y1 - cy1 : -ny1;
-      g.append(svgEl("polygon", { class: "kb-cv-edge-arrow", points: arrowPoints(x1, y1, fx, fy, 10) }));
+      g.append(svgEl("polygon", { class: "kb-cv-edge-arrow", points: arrowPoints(x1, y1, fx, fy, 11) }));
     }
     svg.append(g);
 
+    let lbl = null;
     if (edge.label) {
       const mx = 0.125 * x1 + 0.375 * cx1 + 0.375 * cx2 + 0.125 * x2;
       const my = 0.125 * y1 + 0.375 * cy1 + 0.375 * cy2 + 0.125 * y2;
-      const lbl = el("div", "kb-cv-edge-label", edge.label);
+      lbl = el("div", "kb-cv-edge-label", edge.label);
       lbl.style.left = `${mx}px`;
       lbl.style.top = `${my}px`;
       if (eColor) lbl.style.setProperty("--edge-color", eColor);
       edgeLabelsLayer.append(lbl);
     }
+    edgeEls.push({ fromNode: edge.fromNode, toNode: edge.toNode, g, lbl });
   }
 
   // Render cards (text, file, link)
   let topZ = 3;
+  let selectedCard = null;
+  const selectCard = (nodeId, cardEl) => {
+    if (selectedCard && selectedCard !== cardEl) selectedCard.classList.remove("is-selected");
+    selectedCard = cardEl;
+    if (cardEl) {
+      cardEl.classList.add("is-selected");
+      cardEl.style.zIndex = String(++topZ);
+    }
+    for (const e of edgeEls) {
+      const hit = Boolean(nodeId && (e.fromNode === nodeId || e.toNode === nodeId));
+      e.g.classList.toggle("is-active", hit);
+      if (e.lbl) e.lbl.classList.toggle("is-active", hit);
+    }
+  };
+
   const nonGroups = nodes.filter((n) => n.type !== "group");
   for (const n of nonGroups) {
     const card = el("article", `kb-cv-node is-${n.type || "text"}`);
@@ -279,8 +297,18 @@ export function renderCanvas(canvasData, { baseDir = "", assetMap = null } = {})
       card.style.setProperty("--node-color", color);
     }
 
-    card.addEventListener("pointerdown", () => {
-      card.style.zIndex = String(++topZ);
+    card.addEventListener("pointerdown", () => selectCard(n.id, card));
+    card.addEventListener("dblclick", (e) => {
+      if (e.target.closest("a, button")) return;
+      e.stopPropagation();
+      const rect = viewport.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const pad = 64;
+      const s = Math.max(0.4, Math.min(1.35, Math.min((rect.width - pad * 2) / Math.max(120, n.width), (rect.height - pad * 2) / Math.max(100, n.height))));
+      const tx = rect.width / 2 - (n.x + n.width / 2) * s;
+      const ty = rect.height / 2 - (n.y + n.height / 2) * s;
+      state.userMoved = true;
+      animateTo(tx, ty, s);
     });
 
     if (n.type === "text") {
@@ -410,8 +438,10 @@ export function renderCanvas(canvasData, { baseDir = "", assetMap = null } = {})
     outline.append(item);
   }
 
-  // Pan & zoom camera state
+  // Pan & zoom camera state with smooth rAF interpolation
   const state = { tx: 0, ty: 0, scale: 1, userMoved: false, mode: "board" };
+  const target = { tx: 0, ty: 0, scale: 1 };
+  let animRaf = 0;
 
   function computeBounds() {
     if (!nodes.length) return { minX: 0, minY: 0, maxX: 800, maxY: 600 };
@@ -421,7 +451,7 @@ export function renderCanvas(canvasData, { baseDir = "", assetMap = null } = {})
     let maxY = -Infinity;
     for (const n of nodes) {
       minX = Math.min(minX, n.x);
-      minY = Math.min(minY, n.y - (n.type === "group" && n.label ? 28 : 0));
+      minY = Math.min(minY, n.y - (n.type === "group" && n.label ? 32 : 0));
       maxX = Math.max(maxX, n.x + n.width);
       maxY = Math.max(maxY, n.y + n.height);
     }
@@ -429,50 +459,83 @@ export function renderCanvas(canvasData, { baseDir = "", assetMap = null } = {})
   }
 
   function applyTransform() {
-    stage.style.transform = `translate(${state.tx}px, ${state.ty}px) scale(${state.scale})`;
-    const gridStep = Math.max(10, 24 * state.scale);
+    stage.style.transform = `translate3d(${state.tx}px, ${state.ty}px, 0) scale(${state.scale})`;
+    const gridStep = Math.max(12, 24 * state.scale);
     viewport.style.backgroundSize = `${gridStep}px ${gridStep}px`;
     viewport.style.backgroundPosition = `${state.tx}px ${state.ty}px`;
-    zoomLabelBtn.textContent = `${Math.round(state.scale * 100)}%`;
+    zoomLabelBtn.textContent = `${Math.round(target.scale * 100)}%`;
   }
 
-  function fitView() {
+  function stepAnim() {
+    animRaf = 0;
+    const k = 0.24;
+    const dScale = target.scale - state.scale;
+    const dTx = target.tx - state.tx;
+    const dTy = target.ty - state.ty;
+    if (Math.abs(dScale) < 0.0004 && Math.abs(dTx) < 0.25 && Math.abs(dTy) < 0.25) {
+      state.scale = target.scale;
+      state.tx = target.tx;
+      state.ty = target.ty;
+      applyTransform();
+      return;
+    }
+    state.scale += dScale * k;
+    state.tx += dTx * k;
+    state.ty += dTy * k;
+    applyTransform();
+    animRaf = requestAnimationFrame(stepAnim);
+  }
+
+  function animateTo(nextTx, nextTy, nextScale, immediate = false) {
+    target.tx = nextTx;
+    target.ty = nextTy;
+    target.scale = nextScale;
+    if (immediate) {
+      if (animRaf) {
+        cancelAnimationFrame(animRaf);
+        animRaf = 0;
+      }
+      state.tx = nextTx;
+      state.ty = nextTy;
+      state.scale = nextScale;
+      applyTransform();
+    } else if (!animRaf) {
+      animRaf = requestAnimationFrame(stepAnim);
+    }
+  }
+
+  function fitView(immediate = false) {
     const rect = viewport.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     const b = computeBounds();
-    const pad = 48;
+    const pad = 52;
     const bw = Math.max(200, b.maxX - b.minX);
     const bh = Math.max(160, b.maxY - b.minY);
-    const scale = Math.max(0.12, Math.min(1.1, Math.min((rect.width - pad * 2) / bw, (rect.height - pad * 2) / bh)));
-    state.scale = scale;
-    state.tx = (rect.width - bw * scale) / 2 - b.minX * scale;
-    state.ty = (rect.height - bh * scale) / 2 - b.minY * scale;
-    applyTransform();
+    const scale = Math.max(0.12, Math.min(1.05, Math.min((rect.width - pad * 2) / bw, (rect.height - pad * 2) / bh)));
+    const tx = (rect.width - bw * scale) / 2 - b.minX * scale;
+    const ty = (rect.height - bh * scale) / 2 - b.minY * scale;
+    animateTo(tx, ty, scale, immediate);
   }
 
-  function zoomAt(factor, clientX = null, clientY = null) {
+  function zoomAt(factor, clientX = null, clientY = null, immediate = false) {
     const rect = viewport.getBoundingClientRect();
     const cx = clientX !== null ? clientX - rect.left : rect.width / 2;
     const cy = clientY !== null ? clientY - rect.top : rect.height / 2;
-    const nextScale = Math.max(0.1, Math.min(3.0, state.scale * factor));
-    const ratio = nextScale / state.scale;
-    state.tx = cx - (cx - state.tx) * ratio;
-    state.ty = cy - (cy - state.ty) * ratio;
-    state.scale = nextScale;
+    const nextScale = Math.max(0.1, Math.min(2.6, target.scale * factor));
+    const ratio = nextScale / target.scale;
+    const nextTx = cx - (cx - target.tx) * ratio;
+    const nextTy = cy - (cy - target.ty) * ratio;
     state.userMoved = true;
-    applyTransform();
+    animateTo(nextTx, nextTy, nextScale, immediate);
   }
 
-  zoomInBtn.addEventListener("click", () => zoomAt(1.22));
-  zoomOutBtn.addEventListener("click", () => zoomAt(1 / 1.22));
+  zoomInBtn.addEventListener("click", () => zoomAt(1.14));
+  zoomOutBtn.addEventListener("click", () => zoomAt(1 / 1.14));
   zoomLabelBtn.addEventListener("click", () => {
     const rect = viewport.getBoundingClientRect();
     const b = computeBounds();
-    state.scale = 1;
-    state.tx = rect.width / 2 - ((b.minX + b.maxX) / 2);
-    state.ty = rect.height / 2 - ((b.minY + b.maxY) / 2);
     state.userMoved = true;
-    applyTransform();
+    animateTo(rect.width / 2 - (b.minX + b.maxX) / 2, rect.height / 2 - (b.minY + b.maxY) / 2, 1);
   });
   fitBtn.addEventListener("click", () => {
     state.userMoved = false;
@@ -502,17 +565,19 @@ export function renderCanvas(canvasData, { baseDir = "", assetMap = null } = {})
     if (!isOutline) requestAnimationFrame(() => fitView());
   });
 
-  // Pointer drag pan (with image-click lightbox detection)
+  // Pointer drag pan (with image-click lightbox detection & Space+drag)
   let drag = null;
   let pointers = new Map();
   let pinchDist = 0;
+  let spaceDown = false;
 
   viewport.addEventListener("pointerdown", (e) => {
     if (e.button === 2) return;
     if (e.target.closest("a, button, input")) return;
+    if (!e.target.closest(".kb-cv-node")) selectCard(null, null);
     const inTextCard = Boolean(e.target.closest(".kb-cv-node.is-text .kb-cv-node-body, .kb-cv-node.is-file:not(.is-image) .kb-cv-node-body"));
-    if (inTextCard && e.button === 0 && !e.shiftKey) {
-      // Allow text selection inside text cards; middle-click or Shift+drag still pans
+    if (inTextCard && e.button === 0 && !e.shiftKey && !spaceDown) {
+      // Allow text selection inside text cards; middle-click, Shift+drag, or Space+drag still pans
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       return;
     }
@@ -546,7 +611,7 @@ export function renderCanvas(canvasData, { baseDir = "", assetMap = null } = {})
       const midX = (pts[0].x + pts[1].x) / 2;
       const midY = (pts[0].y + pts[1].y) / 2;
       if (nextDist > 10) {
-        zoomAt(nextDist / pinchDist, midX, midY);
+        zoomAt(nextDist / pinchDist, midX, midY, true);
         pinchDist = nextDist;
       }
       return;
@@ -555,10 +620,8 @@ export function renderCanvas(canvasData, { baseDir = "", assetMap = null } = {})
     const dx = e.clientX - drag.startX;
     const dy = e.clientY - drag.startY;
     if (Math.abs(dx) > 4 || Math.abs(dy) > 4) drag.moved = true;
-    state.tx = drag.tx + dx;
-    state.ty = drag.ty + dy;
     state.userMoved = true;
-    applyTransform();
+    animateTo(drag.tx + dx, drag.ty + dy, state.scale, true);
   });
 
   const endPointer = (e) => {
@@ -591,24 +654,46 @@ export function renderCanvas(canvasData, { baseDir = "", assetMap = null } = {})
         if (!atTop && !atBottom) return;
       }
       e.preventDefault();
-      const factor = Math.exp(-e.deltaY * (e.ctrlKey ? 0.008 : 0.0022));
+      const rawDy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+      const clampedDy = Math.max(-120, Math.min(120, rawDy));
+      const sensitivity = e.ctrlKey || e.metaKey ? 0.0016 : 0.0008;
+      const factor = Math.exp(-clampedDy * sensitivity);
       zoomAt(factor, e.clientX, e.clientY);
     },
     { passive: false },
   );
 
   const onKeyDown = (e) => {
-    if (e.key === "Escape" && wrap.classList.contains("is-fullscreen")) {
+    if (e.target.closest("input, textarea")) return;
+    if (e.code === "Space" && viewport.matches(":hover")) {
+      spaceDown = true;
+      viewport.classList.add("is-space");
+      e.preventDefault();
+    } else if (e.key === "Escape" && wrap.classList.contains("is-fullscreen")) {
       toggleFullscreen();
+    } else if (e.key === "=" || e.key === "+") {
+      zoomAt(1.14);
+    } else if (e.key === "-") {
+      zoomAt(1 / 1.14);
+    } else if (e.key === "0") {
+      state.userMoved = false;
+      fitView();
+    }
+  };
+  const onKeyUp = (e) => {
+    if (e.code === "Space") {
+      spaceDown = false;
+      viewport.classList.remove("is-space");
     }
   };
   document.addEventListener("keydown", onKeyDown);
+  document.addEventListener("keyup", onKeyUp);
 
   const ro = new ResizeObserver(() => {
-    if (!state.userMoved && state.mode === "board") fitView();
+    if (!state.userMoved && state.mode === "board") fitView(true);
   });
   ro.observe(viewport);
 
-  requestAnimationFrame(() => fitView());
+  requestAnimationFrame(() => fitView(true));
   return wrap;
 }

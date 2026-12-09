@@ -61,6 +61,19 @@
  },
  "items": [
   {
+   "slug": "http-and-ssl",
+   "type": "canvas",
+   "branch": "web",
+   "title": "HTTP and SSL",
+   "date": "2026-12-09",
+   "readTime": "73 cards",
+   "tags": [
+    "web",
+    "canvas"
+   ],
+   "summary": "HTTPS: HTTPS is the secure version of HTTP, where an additional layer of security is added using SSL/TLS. Its URL scheme is https://, and it (73 cards, 17 photos, 55 links)"
+  },
+  {
    "slug": "kali-commands-cyber-security",
    "type": "md",
    "branch": "linux",

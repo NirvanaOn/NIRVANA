@@ -628,10 +628,11 @@ html[style*="color-scheme: light"] .kb-brand-logo {
 
 .kb-cv-wrap {
   display: grid;
-  grid-template-rows: auto minmax(500px, 72vh);
-  border: 1px solid color-mix(in srgb, var(--dim) 24%, transparent);
-  border-radius: 8px;
+  grid-template-rows: auto minmax(520px, 74vh);
+  border: 1px solid color-mix(in srgb, var(--dim) 26%, transparent);
+  border-radius: 10px;
   background: var(--bg);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.28);
   overflow: hidden;
 }
 
@@ -655,9 +656,10 @@ html.is-canvas-full body {
   align-items: center;
   justify-content: space-between;
   gap: 8px 14px;
-  padding: 8px 12px;
+  padding: 9px 14px;
   border-bottom: 1px solid color-mix(in srgb, var(--dim) 20%, transparent);
-  background: color-mix(in srgb, var(--ink) 2.5%, var(--bg));
+  background: color-mix(in srgb, var(--ink) 3.5%, var(--bg));
+  backdrop-filter: blur(8px);
 }
 
 .kb-cv-tools-group {
@@ -686,8 +688,9 @@ html.is-canvas-full body {
   touch-action: none;
   outline: none;
   background-color: var(--bg);
-  background-image: radial-gradient(color-mix(in srgb, var(--dim) 32%, transparent) 1px, transparent 1px);
+  background-image: radial-gradient(color-mix(in srgb, var(--dim) 34%, transparent) 1.15px, transparent 1.15px);
   background-size: 24px 24px;
+  box-shadow: inset 0 0 42px color-mix(in srgb, #000 18%, transparent);
 }
 
 .kb-cv-viewport.is-dragging {
@@ -746,38 +749,58 @@ html.is-canvas-full body {
 .kb-cv-edge-path {
   fill: none;
   stroke: var(--edge-color);
-  stroke-width: 2px;
+  stroke-width: 2.3px;
   stroke-linecap: round;
+  opacity: 0.85;
+  transition: stroke-width 140ms ease, opacity 140ms ease;
 }
 
 .kb-cv-edge-arrow {
   fill: var(--edge-color);
+  opacity: 0.92;
+  transition: opacity 140ms ease;
+}
+
+.kb-cv-edge-g.is-active .kb-cv-edge-path {
+  stroke: var(--edge-color, var(--accent));
+  stroke-width: 3.2px;
+  opacity: 1;
+}
+
+.kb-cv-edge-g.is-active .kb-cv-edge-arrow {
+  opacity: 1;
 }
 
 .kb-cv-edge-label {
   position: absolute;
   transform: translate(-50%, -50%);
-  padding: 2px 8px;
-  border-radius: 4px;
-  border: 1px solid color-mix(in srgb, var(--edge-color, var(--dim)) 45%, transparent);
-  background: var(--bg);
+  padding: 3px 12px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--edge-color, var(--dim)) 52%, transparent);
+  background: color-mix(in srgb, var(--bg) 95%, var(--ink));
   color: var(--ink);
-  font-size: 11px;
-  line-height: 16px;
+  font: 600 14px/20px "Plex Mono", ui-monospace, monospace;
   white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+
+.kb-cv-edge-label.is-active {
+  border-color: var(--accent);
+  transform: translate(-50%, -50%) scale(1.05);
 }
 
 .kb-cv-group {
   position: absolute;
   border: 1.5px solid color-mix(in srgb, var(--dim) 36%, transparent);
-  border-radius: 10px;
+  border-radius: 12px;
   background: color-mix(in srgb, var(--ink) 2.5%, transparent);
   box-sizing: border-box;
 }
 
 .kb-cv-group.has-color {
-  border-color: color-mix(in srgb, var(--node-color) 55%, transparent);
-  background: color-mix(in srgb, var(--node-color) 7%, transparent);
+  border-color: color-mix(in srgb, var(--node-color) 52%, transparent);
+  background: color-mix(in srgb, var(--node-color) 6.5%, transparent);
 }
 
 .kb-cv-group-bg {
@@ -785,7 +808,7 @@ html.is-canvas-full body {
   inset: 0;
   width: 100%;
   height: 100%;
-  border-radius: 9px;
+  border-radius: 11px;
   opacity: 0.25;
   pointer-events: none;
 }
@@ -801,13 +824,16 @@ html.is-canvas-full body {
 .kb-cv-group-label {
   position: absolute;
   left: 4px;
-  bottom: calc(100% + 6px);
-  padding: 2px 8px;
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--node-color, var(--dim)) 18%, var(--bg));
+  bottom: calc(100% + 9px);
+  padding: 4px 12px;
+  border-radius: 7px;
+  border: 1px solid color-mix(in srgb, var(--node-color, var(--dim)) 40%, transparent);
+  background: color-mix(in srgb, var(--node-color, var(--dim)) 20%, var(--bg));
   color: var(--ink);
-  font: 600 12.5px/18px "Plex Mono", ui-monospace, monospace;
+  font: 700 17px/24px "Plex Mono", ui-monospace, monospace;
+  letter-spacing: -0.01em;
   white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
 }
 
 .kb-cv-node {
@@ -816,15 +842,28 @@ html.is-canvas-full body {
   flex-direction: column;
   box-sizing: border-box;
   border: 1.5px solid color-mix(in srgb, var(--dim) 34%, transparent);
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--ink) 3.5%, var(--bg));
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ink) 4%, var(--bg));
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28), inset 0 1px 0 color-mix(in srgb, var(--ink) 6%, transparent);
   overflow: hidden;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.kb-cv-node:hover {
+  border-color: color-mix(in srgb, var(--node-color, var(--accent)) 68%, transparent);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36), inset 0 1px 0 color-mix(in srgb, var(--ink) 9%, transparent);
+}
+
+.kb-cv-node.is-selected {
+  border-color: var(--node-color, var(--accent));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--node-color, var(--accent)) 30%, transparent), 0 16px 36px rgba(0, 0, 0, 0.42);
 }
 
 .kb-cv-node.has-color {
-  border-color: color-mix(in srgb, var(--node-color) 65%, transparent);
-  background: color-mix(in srgb, var(--node-color) 11%, var(--bg));
+  border-color: color-mix(in srgb, var(--node-color) 62%, transparent);
+  border-top-width: 3px;
+  border-top-color: var(--node-color);
+  background: color-mix(in srgb, var(--node-color) 10.5%, var(--bg));
 }
 
 .kb-cv-node-body {
@@ -835,8 +874,41 @@ html.is-canvas-full body {
   border-top: 0;
   user-select: text;
   cursor: auto;
-  scrollbar-width: thin;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   align-content: start;
+}
+
+.kb-cv-node-body::-webkit-scrollbar {
+  display: none;
+}
+
+.kb-cv-node-body .blog-p,
+.kb-cv-node-body .blog-ul,
+.kb-cv-outline-item .blog-p,
+.kb-cv-outline-item .blog-ul {
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.kb-cv-node-body .blog-h2,
+.kb-cv-outline-item .blog-h2 {
+  font-size: 18px;
+  line-height: 25px;
+}
+
+.kb-cv-node-body .blog-h3,
+.kb-cv-outline-item .blog-h3 {
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.kb-cv-node-body .md-inline-code,
+.kb-cv-node-body .kb-pre,
+.kb-cv-outline-item .md-inline-code,
+.kb-cv-outline-item .kb-pre {
+  font-size: 13.5px;
+  line-height: 20px;
 }
 
 .kb-cv-node-body .blog-h2:first-child,
@@ -866,11 +938,11 @@ html.is-canvas-full body {
   left: 8px;
   bottom: 8px;
   max-width: calc(100% - 16px);
-  padding: 2px 7px;
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
   color: var(--chrome);
-  font-size: 11px;
+  font-size: 12.5px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -888,14 +960,14 @@ html.is-canvas-full body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 7px 12px;
+  padding: 8px 14px;
   border-bottom: 1px solid color-mix(in srgb, var(--dim) 20%, transparent);
   background: color-mix(in srgb, var(--ink) 4%, var(--bg));
 }
 
 .kb-cv-file-name {
   color: var(--fn);
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -906,14 +978,14 @@ html.is-canvas-full body {
   margin: auto;
   padding: 12px;
   color: var(--dim);
-  font-size: 11.5px;
+  font-size: 12.5px;
   text-align: center;
   word-break: break-word;
 }
 
 .kb-cv-link-card {
   margin: auto 0;
-  padding: 14px;
+  padding: 16px;
   display: grid;
   gap: 6px;
 }
@@ -921,11 +993,11 @@ html.is-canvas-full body {
 .kb-cv-link-host {
   color: var(--accent);
   font-weight: 600;
-  font-size: 12.5px;
+  font-size: 14.5px;
 }
 
 .kb-cv-link-url {
-  font-size: 11.5px;
+  font-size: 13px;
   word-break: break-all;
 }
 
