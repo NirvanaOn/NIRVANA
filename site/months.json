@@ -1,0 +1,128 @@
+{
+ "from": "2026-01-01",
+ "to": "2026-11-25",
+ "fetchedAt": "2026-11-25T21:16:06.362Z",
+ "scope": "GitHub-attributed public commit contributions per repository and month",
+ "months": [
+  {
+   "month": "2026-01",
+   "top": []
+  },
+  {
+   "month": "2026-02",
+   "top": [
+    {
+     "repo": "vectra-engine",
+     "owner": "kaal",
+     "commits": 1
+    }
+   ]
+  },
+  {
+   "month": "2026-03",
+   "top": []
+  },
+  {
+   "month": "2026-04",
+   "top": []
+  },
+  {
+   "month": "2026-05",
+   "top": []
+  },
+  {
+   "month": "2026-06",
+   "top": [
+    {
+     "repo": "vectra-engine",
+     "owner": "kaal",
+     "commits": 11
+    },
+    {
+     "repo": "kinetix-ui",
+     "owner": "kaal",
+     "commits": 4
+    },
+    {
+     "repo": "trace-cli",
+     "owner": "kaal",
+     "commits": 1
+    }
+   ]
+  },
+  {
+   "month": "2026-07",
+   "top": [
+    {
+     "repo": "kinetix-ui",
+     "owner": "kaal",
+     "commits": 5
+    },
+    {
+     "repo": "trace-cli",
+     "owner": "kaal",
+     "commits": 2
+    },
+    {
+     "repo": "pulse-os",
+     "owner": "kaal",
+     "commits": 1
+    }
+   ]
+  },
+  {
+   "month": "2026-08",
+   "top": [
+    {
+     "repo": "trace-cli",
+     "owner": "kaal",
+     "commits": 6
+    }
+   ]
+  },
+  {
+   "month": "2026-09",
+   "top": []
+  },
+  {
+   "month": "2026-10",
+   "top": [
+    {
+     "repo": "vectra-engine",
+     "owner": "kaal",
+     "commits": 1
+    }
+   ]
+  },
+  {
+   "month": "2026-11",
+   "top": [
+    {
+     "repo": "kinetix-ui",
+     "owner": "kaal",
+     "commits": 14
+    },
+    {
+     "repo": "trace-cli",
+     "owner": "kaal",
+     "commits": 8
+    },
+    {
+     "repo": "pulse-os",
+     "owner": "kaal",
+     "commits": 6
+    },
+    {
+     "repo": "vectra-engine",
+     "owner": "kaal",
+     "commits": 2
+    },
+    {
+     "repo": "kinetix-ui",
+     "owner": "kaal",
+     "commits": 2
+    }
+   ]
+  }
+ ]
+}
