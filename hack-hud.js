@@ -1,39 +1,47 @@
-// Interactive ASCII-glyph & spring-tracked side companions matching glimpse.js's pupil design and NIRVANA theme.
+// Interactive "Machine -> Top-to-Bottom Firewall -> Target PC" ASCII scan HUD matching glimpse.js's pupil design.
 const canvas = document.querySelector(".hack-hud");
 if (canvas) {
   const ctx = canvas.getContext("2d");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
-  const GLYPH_POOL = "sudonmapsshtcpip01x7fkaalnirvana.:+*#%@";
-  const PC_SILHOUETTE = [
-    "  .-------------------------------.  ",
-    "  |  kaal@nirvana :: tty0         |  ",
-    "  |  $ nmap -sC -sV 10.10.14.8    |  ",
-    "  |  PORT 22/ssh    OPEN          |  ",
-    "  |  PORT 443/tls   OPEN          |  ",
-    "  |  [status] listening...        |  ",
-    "  '--------------. .--------------'  ",
-    "               __| |__               ",
-    "          .---'-------'---.          ",
-    "          '---------------'          ",
+  const SRC_PC = [
+    "  .---------------------------.  ",
+    "  | kaal@nirvana :: scanner   |  ",
+    "  | $ nmap -sS -Pn 10.10.14.8 |  ",
+    "  | [tx] SYN probes active    |  ",
+    "  '------------. .------------'  ",
+    "             __| |__             ",
+    "        .---'-------'---.        ",
+    "        '---------------'        ",
   ];
 
-  // Fibonacci sphere points for the right-side 3D ASCII cyber-node
-  const SPHERE_N = 68;
-  const spherePts = Array.from({ length: SPHERE_N }, (_, i) => {
-    const phi = Math.acos(1 - (2 * (i + 0.5)) / SPHERE_N);
-    const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-    return {
-      x: Math.sin(phi) * Math.cos(theta),
-      y: Math.sin(phi) * Math.sin(theta),
-      z: Math.cos(phi),
-      ch: GLYPH_POOL[i % GLYPH_POOL.length],
-    };
-  });
+  const DST_PC = [
+    "  .---------------------------.  ",
+    "  | target :: 10.10.14.8      |  ",
+    "  | 22/ssh   [OPEN]           |  ",
+    "  | 80/http  [OPEN]           |  ",
+    "  | 443/tls  [OPEN]           |  ",
+    "  | 445/smb  [FILTERED]       |  ",
+    "  '------------. .------------'  ",
+    "             __| |__             ",
+    "        .---'-------'---.        ",
+    "        '---------------'        ",
+  ];
 
-  const pointer = { x: 0, y: 0, active: false, tx: 0.5, ty: 0.5 };
-  const smooth = { nx: 0.5, ny: 0.5, rx: 0, ry: 0 };
-  const pings = [];
+  const PROBES = [
+    { port: "22/ssh", allow: true },
+    { port: "80/http", allow: true },
+    { port: "443/tls", allow: true },
+    { port: "445/smb", allow: false },
+    { port: "3306/sql", allow: false },
+  ];
+
+  const pointer = { x: 0, y: 0, active: false, tx: 0.5, ty: 0.45 };
+  const smooth = { nx: 0.5, ny: 0.45 };
+  const packets = [];
+  const sparks = [];
+  let lastSpawn = 0;
+  let probeIdx = 0;
 
   function themeColors() {
     const cs = getComputedStyle(document.body);
@@ -41,6 +49,7 @@ if (canvas) {
       ink: cs.getPropertyValue("--ink").trim() || "#ebe6db",
       dim: cs.getPropertyValue("--dim").trim() || "#6d6b66",
       accent: cs.getPropertyValue("--accent").trim() || "#e7c58a",
+      kw: cs.getPropertyValue("--kw").trim() || "#7fd1a0",
     };
   }
 
@@ -62,6 +71,23 @@ if (canvas) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
+  function spawnPacket(aimY, w, h, burst = false) {
+    const p = PROBES[probeIdx % PROBES.length];
+    probeIdx++;
+    const y0 = Math.round(h * 0.43) + (Math.random() - 0.5) * 16;
+    const y1 = Math.max(48, Math.min(h - 60, aimY + (Math.random() - 0.5) * (burst ? 44 : 18)));
+    packets.push({
+      port: p.port,
+      allow: p.allow,
+      progress: 0,
+      speed: burst ? 0.011 : 0.0075,
+      y0,
+      y1,
+      state: "fly", // fly -> hit_fw -> pass / drop
+    });
+    if (packets.length > 10) packets.shift();
+  }
+
   window.addEventListener(
     "pointermove",
     (e) => {
@@ -79,8 +105,9 @@ if (canvas) {
     "pointerdown",
     (e) => {
       if (e.target.closest("a, button")) return;
-      pings.push({ x: e.clientX, y: e.clientY, born: performance.now() });
-      if (pings.length > 4) pings.shift();
+      const { w, h } = stageSize();
+      spawnPacket(e.clientY, w, h, true);
+      spawnPacket(e.clientY - 18, w, h, true);
     },
     { passive: true },
   );
@@ -94,12 +121,12 @@ if (canvas) {
     ctx.restore();
   }
 
-  function drawDashedLeader(x1, y1, x2, y2, color, alpha) {
+  function drawDashed(x1, y1, x2, y2, color, alpha) {
     ctx.save();
     ctx.strokeStyle = color;
     ctx.globalAlpha = alpha;
     ctx.lineWidth = 0.75;
-    ctx.setLineDash([2, 3]);
+    ctx.setLineDash([2, 4]);
     ctx.beginPath();
     ctx.moveTo(x1, y1);
     ctx.lineTo(x2, y2);
@@ -107,10 +134,10 @@ if (canvas) {
     ctx.restore();
   }
 
-  function drawLabelBlock(lines, x, y, color, dim, alpha) {
+  function drawLabelBlock(lines, x, y, color, dim) {
     ctx.save();
     lines.forEach((line, k) => {
-      ctx.globalAlpha = (k === 0 ? 0.84 : 0.52) * alpha;
+      ctx.globalAlpha = k === 0 ? 0.84 : 0.5;
       ctx.fillStyle = k === 0 ? color : dim;
       ctx.fillText(line, Math.round(x), Math.round(y) + k * 9.5);
     });
@@ -121,140 +148,157 @@ if (canvas) {
     const { w, h } = stageSize();
     ctx.clearRect(0, 0, w, h);
 
-    if (w < 820 || h < 420) {
+    if (w < 840 || h < 420) {
       if (!reduced.matches) requestAnimationFrame(draw);
       return;
     }
 
-    // Idle gentle orbit if pointer hasn't moved yet
-    const targetNx = pointer.active ? pointer.tx : 0.5 + Math.cos(now * 0.0005) * 0.18;
-    const targetNy = pointer.active ? pointer.ty : 0.5 + Math.sin(now * 0.0007) * 0.14;
-    smooth.nx += (targetNx - smooth.nx) * 0.09;
-    smooth.ny += (targetNy - smooth.ny) * 0.09;
+    const targetNx = pointer.active ? pointer.tx : 0.5;
+    const targetNy = pointer.active ? pointer.ty : 0.45 + Math.sin(now * 0.0009) * 0.15;
+    smooth.nx += (targetNx - smooth.nx) * 0.1;
+    smooth.ny += (targetNy - smooth.ny) * 0.1;
+
+    const aimY = smooth.ny * h;
+    if (now - lastSpawn > 1350) {
+      lastSpawn = now;
+      spawnPacket(aimY, w, h, false);
+    }
 
     const c = themeColors();
     ctx.save();
     ctx.font = '8px "Plex Mono", ui-monospace, monospace';
     ctx.textBaseline = "alphabetic";
 
-    // ================= LEFT COMPANION: ASCII PC NODE =================
-    const pcOriginX = 28 + (smooth.nx - 0.5) * 14;
-    const pcOriginY = Math.round(h * 0.42) - 46 + (smooth.ny - 0.5) * 14;
+    // Positions: Left Scanner PC -> Top-to-Bottom Firewall -> Right Target PC
+    const srcX = 24;
+    const srcY = Math.round(h * 0.43) - 36;
+    const fwX = w - 238; // Top-to-bottom vertical firewall in right margin before Target PC
+    const dstX = w - 196;
+    const dstY = Math.round(h * 0.43) - 44;
 
-    PC_SILHOUETTE.forEach((row, r) => {
+    // 1. Left: Your Scanning Machine (['src:kaal'])
+    SRC_PC.forEach((row, r) => {
       for (let col = 0; col < row.length; col++) {
         const ch = row[col];
         if (ch === " ") continue;
-        const gx = pcOriginX + col * 4.9;
-        const gy = pcOriginY + r * 9.5;
-        const dist = pointer.active ? Math.hypot(pointer.x - gx, pointer.y - gy) : 999;
-        const boost = dist < 90 ? (1 - dist / 90) * 0.45 : 0;
-        const isScreenText = r >= 1 && r <= 5 && col >= 4 && col <= 32;
-        ctx.globalAlpha = (isScreenText ? 0.62 : 0.34) + boost;
-        ctx.fillStyle = boost > 0.2 ? c.accent : isScreenText ? c.ink : c.dim;
+        const gx = srcX + col * 4.8;
+        const gy = srcY + r * 9.5;
+        const isScreen = r >= 1 && r <= 3 && col >= 4 && col <= 29;
+        ctx.globalAlpha = isScreen ? 0.72 : 0.36;
+        ctx.fillStyle = isScreen ? c.ink : c.dim;
         ctx.fillText(ch, gx, gy);
       }
     });
-
-    // Interactive cursor reticle inside the ASCII PC screen tracking pointer
-    const scrX = pcOriginX + 26 + smooth.nx * 110;
-    const scrY = pcOriginY + 18 + smooth.ny * 32;
-    drawReticle(scrX, scrY, 6, c.ink, 0.72);
-    drawDashedLeader(scrX + 6, scrY, pcOriginX + 186, pcOriginY + 6, c.ink, 0.25);
-
-    const pcHover = pointer.active && Math.hypot(pointer.x - (pcOriginX + 90), pointer.y - (pcOriginY + 42)) < 110;
+    const txX = srcX + 150;
+    const txY = srcY + 26;
+    drawReticle(txX, txY, 5, c.accent, 0.75);
     drawLabelBlock(
-      [
-        `['pc:node'] ${smooth.nx.toFixed(7)}`,
-        `${smooth.ny.toFixed(7)}`,
-        `tty:pts/0  ${pcHover ? "ACTIVE" : "LISTEN"}`,
-        "kaal@nirvana",
-      ],
-      pcOriginX + 188,
-      pcOriginY + 6,
+      [`['src:kaal'] 10.10.14.2`, `aim_y:${smooth.ny.toFixed(7)}`, `tx:SYN_SCAN`, "pts/0"],
+      srcX + 6,
+      srcY + 88,
       c.ink,
       c.dim,
-      1,
     );
 
-    // ================= RIGHT COMPANION: 3D ASCII CYBER-SPHERE =================
-    const sphCx = w - 165 + (smooth.nx - 0.5) * 14;
-    const sphCy = Math.round(h * 0.46) + (smooth.ny - 0.5) * 14;
-    const sphR = 46;
+    // 2. Right: Target PC (['dst:target'])
+    DST_PC.forEach((row, r) => {
+      for (let col = 0; col < row.length; col++) {
+        const ch = row[col];
+        if (ch === " ") continue;
+        const gx = dstX + col * 4.8;
+        const gy = dstY + r * 9.5;
+        const isScreen = r >= 1 && r <= 5 && col >= 4 && col <= 29;
+        ctx.globalAlpha = isScreen ? 0.68 : 0.34;
+        ctx.fillStyle = isScreen ? (row.includes("OPEN") ? c.kw : c.ink) : c.dim;
+        ctx.fillText(ch, gx, gy);
+      }
+    });
+    drawLabelBlock(
+      [`['dst:target'] 10.10.14.8`, `ports:22,80,443`, `fw_filtered:445`, "None"],
+      dstX + 8,
+      dstY + 106,
+      c.ink,
+      c.dim,
+    );
 
-    const rotY = now * 0.00055 + (smooth.nx - 0.5) * 1.6;
-    const rotX = 0.35 + (smooth.ny - 0.5) * 1.1;
-    const cosY = Math.cos(rotY);
-    const sinY = Math.sin(rotY);
-    const cosX = Math.cos(rotX);
-    const sinX = Math.sin(rotX);
+    // 3. Top-to-Bottom Vertical ASCII Firewall (y = 20 .. h - 20 at fwX)
+    const fwTop = 20;
+    const fwBot = h - 20;
+    for (let y = fwTop; y <= fwBot; y += 10) {
+      const distAim = Math.abs(y - aimY);
+      const near = distAim < 42 ? 1 - distAim / 42 : 0;
+      const pulse = Math.sin(now * 0.004 + y * 0.06) * 0.5 + 0.5;
+      const ch = near > 0.45 ? "▓" : pulse > 0.6 ? "▒" : "│";
+      ctx.globalAlpha = 0.16 + pulse * 0.14 + near * 0.52;
+      ctx.fillStyle = near > 0.45 ? c.accent : c.ink;
+      ctx.fillText(ch, fwX, y);
+      ctx.fillText("│", fwX + 7, y);
+    }
 
-    let bestPt = null;
-    let bestScore = Infinity;
-    const projected = [];
+    // Firewall header tag at top
+    ctx.globalAlpha = 0.78;
+    ctx.fillStyle = c.accent;
+    ctx.fillText("['fw:wall']", fwX - 24, 14);
 
-    for (const pt of spherePts) {
-      // Rotate around Y then X
-      const x1 = pt.x * cosY - pt.z * sinY;
-      const z1 = pt.x * sinY + pt.z * cosY;
-      const y2 = pt.y * cosX - z1 * sinX;
-      const z2 = pt.y * sinX + z1 * cosX;
-      const sx = sphCx + x1 * sphR;
-      const sy = sphCy + y2 * sphR;
-      projected.push({ sx, sy, z: z2, ch: pt.ch });
+    // Aim reticle on firewall tracking pointer Y
+    drawReticle(fwX + 3, aimY, 7, c.ink, 0.7);
+    drawDashed(txX + 5, txY, fwX, aimY, c.ink, 0.14);
 
-      if (z2 > 0) {
-        const d = pointer.active ? Math.hypot(pointer.x - sx, pointer.y - sy) : Math.hypot(x1 - 0.2, y2 + 0.1) * 40;
-        if (d < bestScore) {
-          bestScore = d;
-          bestPt = { sx, sy, z: z2 };
+    // 4. Live Probe Packets flying from Left PC -> Firewall -> Right Target PC
+    const fwRatio = (fwX - txX) / Math.max(1, dstX - txX);
+    for (let i = packets.length - 1; i >= 0; i--) {
+      const p = packets[i];
+      p.progress += p.speed;
+
+      if (p.state === "fly" && p.progress >= fwRatio) {
+        if (p.allow) {
+          p.state = "pass";
+          sparks.push({ x: fwX + 3, y: p.y1, born: now, allow: true, port: p.port });
+        } else {
+          p.state = "drop";
+          sparks.push({ x: fwX + 3, y: p.y1, born: now, allow: false, port: p.port });
         }
       }
+
+      if (p.state === "drop") {
+        // Deflect slightly backward & fade out
+        const backP = fwRatio - (p.progress - fwRatio) * 0.45;
+        const px = txX + backP * (dstX - txX);
+        const py = p.y0 + backP * (p.y1 - p.y0) + (p.progress - fwRatio) * 140;
+        const alpha = Math.max(0, 1 - (p.progress - fwRatio) * 5);
+        if (alpha <= 0.02) {
+          packets.splice(i, 1);
+          continue;
+        }
+        drawReticle(px, py, 4, c.accent, alpha * 0.8);
+        ctx.globalAlpha = alpha * 0.75;
+        ctx.fillStyle = c.accent;
+        ctx.fillText(`DROP ${p.port}`, px - 54, py - 6);
+      } else {
+        if (p.progress >= 1) {
+          packets.splice(i, 1);
+          continue;
+        }
+        const px = txX + p.progress * (dstX - txX);
+        const py = p.y0 + p.progress * (p.y1 - p.y0);
+        const col = p.state === "pass" ? c.kw : c.ink;
+        drawReticle(px, py, 4, col, 0.85);
+        ctx.globalAlpha = 0.72;
+        ctx.fillStyle = col;
+        ctx.fillText(p.state === "pass" ? `ALLOW ${p.port}` : `SYN ${p.port}`, px + 7, py + 3);
+      }
     }
 
-    projected.sort((a, b) => a.z - b.z);
-    for (const p of projected) {
-      const depth = (p.z + 1) * 0.5;
-      const near = pointer.active ? Math.max(0, 1 - Math.hypot(pointer.x - p.sx, pointer.y - p.sy) / 90) : 0;
-      ctx.globalAlpha = 0.14 + depth * 0.56 + near * 0.25;
-      ctx.fillStyle = near > 0.35 ? c.accent : depth > 0.6 ? c.ink : c.dim;
-      ctx.fillText(p.ch, p.sx, p.sy);
-    }
-
-    if (bestPt) {
-      drawReticle(bestPt.sx, bestPt.sy, 6.5, c.ink, 0.72);
-      const lx = sphCx - 54;
-      const ly = sphCy - sphR - 34;
-      drawDashedLeader(bestPt.sx, bestPt.sy - 6, lx + 42, ly + 30, c.ink, 0.25);
-      drawLabelBlock(
-        [
-          `['net:node'] ${(bestPt.sx / w).toFixed(7)}`,
-          `${(bestPt.sy / h).toFixed(7)}`,
-          `tls1.3  ${(bestPt.z * 0.99).toFixed(7)}`,
-          "None",
-        ],
-        lx,
-        ly,
-        c.ink,
-        c.dim,
-        1,
-      );
-    }
-
-    // ================= CLICK PING RIPPLE =================
-    for (let i = pings.length - 1; i >= 0; i--) {
-      const p = pings[i];
-      const age = (now - p.born) / 900;
+    // Firewall impact reticles
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const s = sparks[i];
+      const age = (now - s.born) / 700;
       if (age >= 1) {
-        pings.splice(i, 1);
+        sparks.splice(i, 1);
         continue;
       }
-      const r = 6 + age * 46;
-      const alpha = (1 - age) * 0.65;
-      drawReticle(p.x, p.y, r, c.accent, alpha);
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = c.ink;
-      ctx.fillText(`['ping'] ${(p.x / w).toFixed(4)},${(p.y / h).toFixed(4)}`, p.x + r + 6, p.y + 3);
+      const alpha = (1 - age) * 0.85;
+      drawReticle(s.x, s.y, 5 + age * 14, s.allow ? c.kw : c.accent, alpha);
     }
 
     ctx.restore();
