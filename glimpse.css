@@ -238,8 +238,8 @@ html.is-leaving .bg-logo {
 
 .switch {
   position: absolute;
-  top: 26px;
-  right: 40px;
+  top: calc(3 * var(--cell-h));
+  right: 26px !important;
 }
 
 .switch.is-solo {
