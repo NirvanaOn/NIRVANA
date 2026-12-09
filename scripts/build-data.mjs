@@ -424,7 +424,7 @@ function summarizeCanvas(canvasData) {
 
 function renderMarkdownHtml(body, { baseDir = "", assetMap = null, skipFirstH1 = true, esc }) {
   const inlineHtml = (text) => {
-    const re = /(`[^`]+`)|(==[^=]+==)|(\*\*[^*]+\*\*)|(\*[^*]+\*)|(~~[^~]+~~)|(!\[\[[^\]]+\]\])|(\[\[[^\]]+\]\])|(!\[[^\]]*\]\((?:<[^>]+>|[^)\n]+)\))|(\[[^\]]+\]\([^)\s]+\))/g;
+    const re = /(`[^`]+`)|(==.+?==)|(\*\*\*[^*]+\*\*\*)|(\*\*[^*]+\*\*)|(__[^_]+__)|(\*[^*]+\*)|((?<![A-Za-z0-9_])_[^_\n]+_(?![A-Za-z0-9_]))|(~~[^~]+~~)|(!\[\[[^\]]+\]\])|(\[\[[^\]]+\]\])|(!\[[^\]]*\]\((?:<[^>]+>|[^)\n]+)\))|(\[[^\]]+\]\([^)\s]+\))/g;
     let out = "";
     let last = 0;
     let m;
@@ -436,12 +436,14 @@ function renderMarkdownHtml(body, { baseDir = "", assetMap = null, skipFirstH1 =
       } else if (m[2]) {
         out += `<mark class="md-mark">${esc(tok.slice(2, -2))}</mark>`;
       } else if (m[3]) {
+        out += `<strong><em>${esc(tok.slice(3, -3))}</em></strong>`;
+      } else if (m[4] || m[5]) {
         out += `<strong>${esc(tok.slice(2, -2))}</strong>`;
-      } else if (m[4]) {
+      } else if (m[6] || m[7]) {
         out += `<em>${esc(tok.slice(1, -1))}</em>`;
-      } else if (m[5]) {
+      } else if (m[8]) {
         out += `<del>${esc(tok.slice(2, -2))}</del>`;
-      } else if (m[6]) {
+      } else if (m[9]) {
         const emb = parseObsidianEmbed(tok.slice(3, -2));
         const src = emb.isImage ? resolveUrl(emb.target, baseDir, assetMap) : "";
         if (src) {
@@ -450,14 +452,14 @@ function renderMarkdownHtml(body, { baseDir = "", assetMap = null, skipFirstH1 =
         } else {
           out += `<span class="md-wikilink">${esc(emb.alt || emb.target)}</span>`;
         }
-      } else if (m[7]) {
+      } else if (m[10]) {
         const parts = tok.slice(2, -2).split("|");
         out += `<span class="md-wikilink">${esc((parts[1] || parts[0]).trim())}</span>`;
-      } else if (m[8]) {
+      } else if (m[11]) {
         const im = parseMdImage(tok);
         const src = im ? resolveUrl(im.rawUrl, baseDir, assetMap) : "";
         out += src ? `<img class="blog-inline-img" src="${esc(src)}" alt="${esc(im.alt)}" loading="lazy">` : esc(tok);
-      } else if (m[9]) {
+      } else if (m[12]) {
         const lm = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(tok);
         const href = lm ? resolveUrl(lm[2], baseDir, assetMap) : "";
         if (lm && href) {
