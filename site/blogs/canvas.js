@@ -142,8 +142,15 @@ export function renderCanvas(canvasData, { baseDir = "", assetMap = null } = {})
   modeBtn.type = "button";
   modeBtn.title = "Switch between interactive Canvas board and linear Outline";
 
-  const statsSpan = el("span", "kb-cv-hint", "drag to pan · scroll to zoom · click photo to enlarge");
-  leftTools.append(modeBtn, statsSpan);
+  const findInput = document.createElement("input");
+  findInput.type = "search";
+  findInput.className = "kb-cv-find-input";
+  findInput.placeholder = "find card…";
+  findInput.title = "Type to find a card, press Enter to jump";
+  findInput.setAttribute("aria-label", "Find card in canvas");
+
+  const statsSpan = el("span", "kb-cv-hint", "dbl-click card to focus · space+drag to pan");
+  leftTools.append(modeBtn, findInput, statsSpan);
 
   const zoomOutBtn = el("button", "kb-pill kb-cv-btn", "−");
   zoomOutBtn.type = "button";
@@ -285,6 +292,19 @@ export function renderCanvas(canvasData, { baseDir = "", assetMap = null } = {})
   };
 
   const nonGroups = nodes.filter((n) => n.type !== "group");
+  const cardEntries = [];
+  const focusNode = (n, card) => {
+    selectCard(n.id, card);
+    const rect = viewport.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const pad = 64;
+    const s = Math.max(0.4, Math.min(1.35, Math.min((rect.width - pad * 2) / Math.max(120, n.width), (rect.height - pad * 2) / Math.max(100, n.height))));
+    const tx = rect.width / 2 - (n.x + n.width / 2) * s;
+    const ty = rect.height / 2 - (n.y + n.height / 2) * s;
+    state.userMoved = true;
+    animateTo(tx, ty, s);
+  };
+
   for (const n of nonGroups) {
     const card = el("article", `kb-cv-node is-${n.type || "text"}`);
     card.style.left = `${n.x}px`;
@@ -301,15 +321,10 @@ export function renderCanvas(canvasData, { baseDir = "", assetMap = null } = {})
     card.addEventListener("dblclick", (e) => {
       if (e.target.closest("a, button")) return;
       e.stopPropagation();
-      const rect = viewport.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const pad = 64;
-      const s = Math.max(0.4, Math.min(1.35, Math.min((rect.width - pad * 2) / Math.max(120, n.width), (rect.height - pad * 2) / Math.max(100, n.height))));
-      const tx = rect.width / 2 - (n.x + n.width / 2) * s;
-      const ty = rect.height / 2 - (n.y + n.height / 2) * s;
-      state.userMoved = true;
-      animateTo(tx, ty, s);
+      focusNode(n, card);
     });
+    const searchHaystack = `${n.text || ""} ${n.file || ""} ${n.url || ""} ${n.markdown || ""}`.toLowerCase();
+    cardEntries.push({ node: n, card, text: searchHaystack });
 
     if (n.type === "text") {
       const body = el("div", "kb-cv-node-body blog-article-body");
@@ -693,6 +708,25 @@ export function renderCanvas(canvasData, { baseDir = "", assetMap = null } = {})
     if (!state.userMoved && state.mode === "board") fitView(true);
   });
   ro.observe(viewport);
+
+  let findIdx = -1;
+  let lastFindQuery = "";
+  findInput.addEventListener("keydown", (e) => {
+    e.stopPropagation();
+    if (e.key === "Enter") {
+      e.preventDefault();
+      const q = findInput.value.trim().toLowerCase();
+      if (!q) return;
+      const matches = cardEntries.filter((c) => c.text.includes(q));
+      if (!matches.length) return;
+      findIdx = q === lastFindQuery ? (findIdx + 1) % matches.length : 0;
+      lastFindQuery = q;
+      if (state.mode === "outline") modeBtn.click();
+      focusNode(matches[findIdx].node, matches[findIdx].card);
+    } else if (e.key === "Escape") {
+      findInput.blur();
+    }
+  });
 
   requestAnimationFrame(() => fitView(true));
   return wrap;

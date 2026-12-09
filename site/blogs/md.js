@@ -120,7 +120,7 @@ export function parseMdImage(tok) {
 }
 
 function appendInline(parent, text, baseDir, assetMap, onImageClick) {
-  const re = /(`[^`]+`)|(==[^=]+==)|(\*\*[^*]+\*\*)|(\*[^*]+\*)|(~~[^~]+~~)|(!\[\[[^\]]+\]\])|(\[\[[^\]]+\]\])|(!\[[^\]]*\]\((?:<[^>]+>|[^)\n]+)\))|(\[[^\]]+\]\([^)\s]+\))/g;
+  const re = /(`[^`]+`)|(==[^=]+==)|(\*\*\*[^*]+\*\*\*)|(\*\*[^*]+\*\*)|(__[^_]+__)|(\*[^*]+\*)|((?<![A-Za-z0-9_])_[^_\n]+_(?![A-Za-z0-9_]))|(~~[^~]+~~)|(<br\s*\/?>)|(!\[\[[^\]]+\]\])|(\[\[[^\]]+\]\])|(!\[[^\]]*\]\((?:<[^>]+>|[^)\n]+)\))|(\[[^\]]+\]\([^)\s]+\))/gi;
   let last = 0;
   let m;
   while ((m = re.exec(text))) {
@@ -138,17 +138,25 @@ function appendInline(parent, text, baseDir, assetMap, onImageClick) {
       parent.append(mark);
     } else if (m[3]) {
       const strong = document.createElement("strong");
+      const em = document.createElement("em");
+      em.textContent = tok.slice(3, -3);
+      strong.append(em);
+      parent.append(strong);
+    } else if (m[4] || m[5]) {
+      const strong = document.createElement("strong");
       strong.textContent = tok.slice(2, -2);
       parent.append(strong);
-    } else if (m[4]) {
+    } else if (m[6] || m[7]) {
       const em = document.createElement("em");
       em.textContent = tok.slice(1, -1);
       parent.append(em);
-    } else if (m[5]) {
+    } else if (m[8]) {
       const del = document.createElement("del");
       del.textContent = tok.slice(2, -2);
       parent.append(del);
-    } else if (m[6]) {
+    } else if (m[9]) {
+      parent.append(document.createElement("br"));
+    } else if (m[10]) {
       const emb = parseObsidianEmbed(tok.slice(3, -2));
       const src = emb.isImage ? resolveUrl(emb.target, baseDir, assetMap) : "";
       if (src) {
@@ -166,13 +174,13 @@ function appendInline(parent, text, baseDir, assetMap, onImageClick) {
         ref.textContent = emb.alt || emb.target;
         parent.append(ref);
       }
-    } else if (m[7]) {
+    } else if (m[11]) {
       const parts = tok.slice(2, -2).split("|");
       const ref = document.createElement("span");
       ref.className = "md-wikilink";
       ref.textContent = (parts[1] || parts[0]).trim();
       parent.append(ref);
-    } else if (m[8]) {
+    } else if (m[12]) {
       const im = parseMdImage(tok);
       const src = im ? resolveUrl(im.rawUrl, baseDir, assetMap) : "";
       if (im && src) {
@@ -186,7 +194,7 @@ function appendInline(parent, text, baseDir, assetMap, onImageClick) {
       } else {
         parent.append(tok);
       }
-    } else if (m[9]) {
+    } else if (m[13]) {
       const lm = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(tok);
       const href = lm ? resolveUrl(lm[2], baseDir, assetMap) : "";
       if (lm && href) {
@@ -397,9 +405,10 @@ export function renderMarkdown(body, { baseDir = "", assetMap = null, skipFirstH
       }
       const bq = document.createElement("blockquote");
       bq.className = "blog-quote";
-      const firstCallout = /^\[!([A-Za-z0-9_-]+)\]\s*(.*)$/.exec(qLines[0] || "");
+      const firstCallout = /^\[!([A-Za-z0-9_-]+)\][+-]?\s*(.*)$/.exec(qLines[0] || "");
       if (firstCallout) {
-        bq.classList.add("blog-callout");
+        const kind = firstCallout[1].toLowerCase();
+        bq.classList.add("blog-callout", `is-${kind}`);
         const title = document.createElement("div");
         title.className = "blog-callout-title";
         title.textContent = firstCallout[2] || firstCallout[1].toUpperCase();
@@ -416,14 +425,17 @@ export function renderMarkdown(body, { baseDir = "", assetMap = null, skipFirstH
       continue;
     }
 
-    // Lists (supports task checkboxes - [ ] / - [x])
-    if (/^([-*]|\d+\.)\s+/.test(trimmed)) {
+    // Lists (supports task checkboxes - [ ] / - [x] and nested indentation)
+    if (/^([-*+]|\d+\.)\s+/.test(trimmed)) {
       const ordered = /^\d+\.\s+/.test(trimmed);
       const list = document.createElement(ordered ? "ol" : "ul");
       list.className = "blog-ul";
-      while (i < lines.length && /^([-*]|\d+\.)\s+/.test(lines[i].trim())) {
-        const rawItem = lines[i].trim().replace(/^([-*]|\d+\.)\s+/, "");
+      while (i < lines.length && /^(\s*)([-*+]|\d+\.)\s+/.test(lines[i])) {
+        const lm = /^(\s*)([-*+]|\d+\.)\s+(.*)$/.exec(lines[i]);
+        const indent = Math.floor(lm[1].replace(/\t/g, "  ").length / 2);
+        const rawItem = lm[3].trim();
         const li = document.createElement("li");
+        if (indent > 0) li.style.marginLeft = `${Math.min(indent, 4) * 18}px`;
         const taskMatch = /^\[( |x|X)\]\s+(.*)$/.exec(rawItem);
         if (taskMatch) {
           li.className = "blog-task-item";
