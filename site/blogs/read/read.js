@@ -15,8 +15,12 @@ if (post && post.markdown === undefined && !post.blocks) {
 const header = make("header", "kb-top");
 const brand = make("a", "kb-brand");
 brand.href = "/site/blogs/";
-brand.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9m0 0L6 5m6 7l6-7M5 4h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-brand.append(make("span", "", data.idx?.title || "NIRVANA"));
+const logoImg = make("img", "kb-brand-logo");
+logoImg.src = "/assets/nirvana-logo.png";
+logoImg.alt = "";
+logoImg.width = 42;
+logoImg.height = 40;
+brand.append(logoImg, make("span", "sr-only", data.idx?.title || "NIRVANA"));
 
 const nav = make("nav", "kb-nav");
 const homeLink = make("a", "kb-nav-link", "Home");

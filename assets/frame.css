@@ -80,6 +80,23 @@ button {
   fill: currentColor;
 }
 
+.brand-logo {
+  display: block;
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+
+.brand:hover .brand-logo {
+  opacity: 0.9;
+}
+
+html[style*="color-scheme: light"] .brand-logo,
+html[style*="color-scheme: light"] .kb-brand-logo {
+  filter: invert(1) contrast(1.1);
+}
+
 .switch {
   display: flex;
   gap: 2px;

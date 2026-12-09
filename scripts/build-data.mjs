@@ -64,7 +64,7 @@ function syncIdentity() {
     .replace(/<meta property="og:site_name" content="[^"]*">/, `<meta property="og:site_name" content="${name}">`)
     .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${domain} — ${name}">`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${domain} — ${tagline}">`)
-    .replace(/(<a class="brand"[^>]*>.*?<span>)[^<]*(<\/span><\/a>)/s, `$1${domain}$2`)
+    .replace(/(<a class="brand"[^>]*>.*?<span[^>]*>)[^<]*(<\/span><\/a>)/s, `$1${domain}$2`)
     .replace(/<nav class="switch is-solo" aria-label="Elsewhere">.*?<\/nav>/s, `<nav class="switch is-solo" aria-label="Elsewhere">${navHtml}</nav>`)
     .replace(/<h1 class="sr-only">[^<]*<\/h1>/, `<h1 class="sr-only">${domain} — ${tagline}</h1>`)
     .replace(/<p class="note" aria-hidden="true">\/\/ [^<]*<\/p>/, `<p class="note" aria-hidden="true">// ${tagline}</p>`);
@@ -78,7 +78,7 @@ function syncIdentity() {
     .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${domain} — ${name}">`)
     .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${domain} — ${name} portfolio and command reference.">`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${domain} — work, projects, commands and themes, opened in an editor.">`)
-    .replace(/(<a class="brand"[^>]*>.*?<span>)[^<]*(<\/span><\/a>)/s, `$1${domain}$2`)
+    .replace(/(<a class="brand"[^>]*>.*?<span[^>]*>)[^<]*(<\/span><\/a>)/s, `$1${domain}$2`)
     .replace(/<nav class="switch is-solo" aria-label="Elsewhere">.*?<\/nav>/s, `<nav class="switch is-solo" aria-label="Elsewhere">${navHtml}</nav>`)
     .replace(/<h1 class="sr-only">[^<]*<\/h1>/, `<h1 class="sr-only">${domain} — work, projects, commands and themes.</h1>`)
     .replace(/<span class="bar-title">[^<]*<\/span>/, `<span class="bar-title">${barTitle}</span>`);
@@ -416,7 +416,7 @@ function buildBlogPages() {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(post.title)} — ${siteTitle}</title>
 <meta name="description" content="${esc(post.summary || post.title)}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="preload" href="/assets/fonts/IBMPlexMono-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/assets/frame.css">
 <link rel="stylesheet" href="/site/blogs/blog.css">
@@ -425,7 +425,7 @@ function buildBlogPages() {
 <body>
 <div class="kb-page">
   <header class="kb-top">
-    <a class="kb-brand" href="/site/blogs/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9m0 0L6 5m6 7l6-7M5 4h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${siteTitle}</span></a>
+    <a class="kb-brand" href="/site/blogs/"><img class="kb-brand-logo" src="/assets/nirvana-logo.png" alt="" width="42" height="40"><span class="sr-only">${siteTitle}</span></a>
     <nav class="kb-nav" aria-label="Blog navigation">
       <a class="kb-nav-link" href="/site/blogs/">Home</a>
       <a class="kb-nav-link" href="/site/blogs/#notes">Notes</a>

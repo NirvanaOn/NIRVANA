@@ -286,6 +286,7 @@ function useTheme(theme) {
   document.body.style.setProperty("--accent", `rgb(${visit.glow})`);
   document.body.style.setProperty("--line", `rgb(${visit.cursorline})`);
   document.body.style.setProperty("--insert", `rgb(${lift(theme.kinds.string || theme.accent, theme.light)})`);
+  document.documentElement.style.colorScheme = theme.light ? "light" : "dark";
 }
 
 function tokenize(line, lang) {

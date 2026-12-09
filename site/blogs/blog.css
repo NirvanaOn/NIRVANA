@@ -55,6 +55,22 @@ body {
   color: var(--ty);
 }
 
+.kb-brand-logo {
+  display: block;
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+
+.kb-brand:hover .kb-brand-logo {
+  opacity: 0.9;
+}
+
+html[style*="color-scheme: light"] .kb-brand-logo {
+  filter: invert(1) contrast(1.1);
+}
+
 .kb-nav {
   display: flex;
   flex-wrap: wrap;

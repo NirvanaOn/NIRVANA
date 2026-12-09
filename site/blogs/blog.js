@@ -52,8 +52,12 @@ function buildTop() {
   const header = make("header", "kb-top");
   const brand = make("button", "kb-brand");
   brand.type = "button";
-  brand.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9m0 0L6 5m6 7l6-7M5 4h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  brand.append(make("span", "", data.idx?.title || "NIRVANA"));
+  const logoImg = make("img", "kb-brand-logo");
+  logoImg.src = "/assets/nirvana-logo.png";
+  logoImg.alt = "";
+  logoImg.width = 42;
+  logoImg.height = 40;
+  brand.append(logoImg, make("span", "sr-only", data.idx?.title || "NIRVANA"));
   brand.addEventListener("click", () => {
     searchOpen = false;
     go("");
