@@ -103,16 +103,17 @@
    "summary": "My personal Kali setup with i3, Alacritty, zsh and a purple theme, in the order it is applied."
   },
   {
-   "slug": "test",
-   "type": "md",
+   "slug": "sql",
+   "type": "canvas",
    "branch": "web",
-   "title": "Test",
+   "title": "SQL",
    "date": "2026-12-09",
-   "readTime": "1 min",
+   "readTime": "171 cards",
    "tags": [
-    "web"
+    "web",
+    "canvas"
    ],
-   "summary": ""
+   "summary": "Implementation (171 cards, 64 photos, 115 links)"
   }
  ]
 }
