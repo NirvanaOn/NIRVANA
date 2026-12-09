@@ -12,8 +12,8 @@ export const make = (tag, cls, text) => {
   if (text !== undefined) el.textContent = text;
   return el;
 };
-export const loadJson = (url) => fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-export const loadText = (url) => fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.text() : null)).catch(() => null);
+export const loadJson = (url) => fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+export const loadText = (url) => fetch(url).then((r) => (r.ok ? r.text() : null)).catch(() => null);
 
 export function fmtDate(iso) {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || "");
@@ -141,8 +141,8 @@ export async function fetchGitHubNotes(notesRepo, branches, { force = false } = 
 export async function loadAllNotes({ force = false } = {}) {
   const [content, idx] = await Promise.all([loadJson("/site/content.json"), loadJson("/site/blogs/index.json")]);
   const branches = idx?.branches || [];
-  const localPostsRaw = idx?.posts?.length ? await Promise.all(idx.posts.map((slug) => loadJson(`/site/blogs/${slug}.json`))) : [];
-  const localPosts = localPostsRaw.filter(Boolean).map((p) => ({
+  const localRaw = Array.isArray(idx?.items) && idx.items.length ? idx.items : idx?.posts?.length ? await Promise.all(idx.posts.map((slug) => loadJson(`/site/blogs/${slug}.json`))) : [];
+  const localPosts = localRaw.filter(Boolean).map((p) => ({
     ...p,
     href: `/site/blogs/${p.slug}/`,
     source: "local",

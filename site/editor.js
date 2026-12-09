@@ -29,12 +29,14 @@ const barHost = $(".bar");
 const cmdNode = $(".bar .cmd");
 
 const load = (url) =>
-  fetch(url, { cache: "no-cache" }).then((response) => {
+  fetch(url).then((response) => {
     if (!response.ok) throw new Error(`${url}: ${response.status}`);
     return response.json();
   });
 const loadCommands = async () => {
   try {
+    const bundle = await load("commands/bundle.json").catch(() => null);
+    if (bundle?.categories?.length) return bundle;
     const idx = await load("commands/index.json");
     if (!idx?.modules?.length) return null;
     const categories = (await Promise.all(idx.modules.map((m) => load(`commands/${m}.json`).catch(() => null)))).filter(Boolean);
@@ -46,11 +48,9 @@ const loadCommands = async () => {
 const loadBlogs = async () => {
   try {
     const idx = await load("blogs/index.json");
-    if (!idx?.posts?.length) return { title: idx?.title || "Blogs", posts: [] };
-    const posts = (await Promise.all(idx.posts.map((slug) => load(`blogs/${slug}.json`).catch(() => null)))).filter(Boolean);
-    return { ...idx, posts };
+    return idx || { title: "Blogs", posts: [], branches: [] };
   } catch {
-    return { title: "Blogs", posts: [] };
+    return { title: "Blogs", posts: [], branches: [] };
   }
 };
 const [content, themeData, snapshot, stack, months, commandsData, blogsData] = await Promise.all([load("content.json"), load("/themes.json"), load("/github-snapshot.json"), load("stack.json").catch(() => null), load("months.json").catch(() => null), loadCommands(), loadBlogs()]);

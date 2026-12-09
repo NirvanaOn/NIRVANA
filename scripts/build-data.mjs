@@ -378,10 +378,20 @@ function buildBlogPages() {
   const author = esc(ID.name || "KAAL");
   let count = 0;
 
+  const postsList = [];
   for (const postSlug of idx.posts || []) {
     const postFile = `site/blogs/${postSlug}.json`;
     if (!fs.existsSync(path.join(ROOT, postFile))) continue;
     const post = readJson(postFile);
+    postsList.push({
+      slug: post.slug,
+      branch: post.branch,
+      title: post.title,
+      date: post.date || "",
+      readTime: post.readTime || "",
+      tags: post.tags || [],
+      summary: post.summary || "",
+    });
     const br = branches.get(post.branch);
     const tagsHtml = (post.tags || []).map((t) => `<span class="blog-tag">#${esc(t)}</span>`).join("");
     const bodyHtml = (post.blocks || [])
@@ -407,8 +417,10 @@ function buildBlogPages() {
 <title>${esc(post.title)} — ${siteTitle}</title>
 <meta name="description" content="${esc(post.summary || post.title)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/IBMPlexMono-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/assets/frame.css">
 <link rel="stylesheet" href="/site/blogs/blog.css">
+<script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body>
 <div class="kb-page">
@@ -449,8 +461,25 @@ function buildBlogPages() {
     write(`site/blogs/${post.slug}/index.html`, html);
     count++;
   }
+  idx.items = postsList;
+  write("site/blogs/index.json", idx);
   return count;
 }
 
+function buildCommandBundle() {
+  const idxPath = path.join(ROOT, "site/commands/index.json");
+  if (!fs.existsSync(idxPath)) return 0;
+  const idx = readJson("site/commands/index.json");
+  const categories = (idx.modules || [])
+    .map((m) => {
+      const modPath = `site/commands/${m}.json`;
+      return fs.existsSync(path.join(ROOT, modPath)) ? readJson(modPath) : null;
+    })
+    .filter(Boolean);
+  write("site/commands/bundle.json", JSON.stringify({ ...idx, categories }));
+  return categories.length;
+}
+
+const cmdModules = buildCommandBundle();
 const blogCount = buildBlogPages();
-console.log(`done (${FETCH_GH ? "online" : "offline"}): ${projects.length} projects, ${themes.length} themes, ${blogCount} blog pages`);
+console.log(`done (${FETCH_GH ? "online" : "offline"}): ${projects.length} projects, ${themes.length} themes, ${cmdModules} command modules, ${blogCount} blog pages`);

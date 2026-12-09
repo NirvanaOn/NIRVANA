@@ -66,5 +66,98 @@
   "owner": "",
   "repo": "",
   "branch": "main"
- }
+ },
+ "items": [
+  {
+   "slug": "kali-setup-kaal",
+   "branch": "linux",
+   "title": "Kali Linux Setup Guide (kaal)",
+   "date": "2026-12-09",
+   "readTime": "6 min",
+   "tags": [
+    "kali",
+    "linux",
+    "i3",
+    "alacritty",
+    "zsh",
+    "rice"
+   ],
+   "summary": "My personal Kali setup with i3, Alacritty, zsh and a purple theme, in the order it is applied."
+  },
+  {
+   "slug": "ad-poisoning",
+   "branch": "active-directory",
+   "title": "Active Directory — Poisoning & Relay Attacks",
+   "date": "2026-12-09",
+   "readTime": "5 min",
+   "tags": [
+    "active-directory",
+    "ntlm",
+    "responder"
+   ],
+   "summary": "LLMNR/NBT-NS/mDNS poisoning with Responder and NTLM relaying via Impacket ntlmrelayx."
+  },
+  {
+   "slug": "xss-notes",
+   "branch": "web",
+   "title": "Cross Site Scripting (XSS) Context Notes",
+   "date": "2026-12-07",
+   "readTime": "3 min",
+   "tags": [
+    "web",
+    "xss"
+   ],
+   "summary": "Context-aware payloads across HTML body, attributes, JS strings, and DOM sinks."
+  },
+  {
+   "slug": "pentest-field-notes",
+   "branch": "linux",
+   "title": "Linux PrivEsc & TTY Stabilization",
+   "date": "2026-12-08",
+   "readTime": "4 min",
+   "tags": [
+    "linux",
+    "privesc",
+    "shells"
+   ],
+   "summary": "Repeatable workflow from catching a raw shell to full PTY stabilization, SUID/capabilities checks, and LinPEAS."
+  },
+  {
+   "slug": "nmap-rotation",
+   "branch": "tool-references",
+   "title": "Nmap Flag-by-Flag Daily Rotation",
+   "date": "2026-12-06",
+   "readTime": "3 min",
+   "tags": [
+    "nmap",
+    "scanning"
+   ],
+   "summary": "Two-stage port discovery and NSE script flags for fast, noise-controlled enumeration."
+  },
+  {
+   "slug": "android-frida",
+   "branch": "android",
+   "title": "Android Dynamic Analysis with Frida & ADB",
+   "date": "2026-12-05",
+   "readTime": "4 min",
+   "tags": [
+    "android",
+    "frida",
+    "mobile"
+   ],
+   "summary": "Attaching Frida over ADB, bypassing root/SSL checks, and inspecting runtime method calls."
+  },
+  {
+   "slug": "welcome-nirvana",
+   "branch": "tradecraft",
+   "title": "NIRVANA — Setup & Publishing Notes",
+   "date": "2026-12-09",
+   "readTime": "2 min",
+   "tags": [
+    "meta",
+    "workflow"
+   ],
+   "summary": "How notes and branches are organized in NIRVANA: modular JSON files, deep links, and instant search."
+  }
+ ]
 }

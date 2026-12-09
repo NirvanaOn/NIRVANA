@@ -4247,9 +4247,11 @@ function buildCommandWall(content, commandsData) {
 
 async function loadCommands() {
   try {
-    const idx = await fetch("/site/commands/index.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null));
+    const bundle = await fetch("/site/commands/bundle.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    if (bundle?.categories?.length) return bundle;
+    const idx = await fetch("/site/commands/index.json").then((r) => (r.ok ? r.json() : null));
     if (!idx?.modules?.length) return null;
-    const categories = (await Promise.all(idx.modules.map((m) => fetch(`/site/commands/${m}.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)))).filter(Boolean);
+    const categories = (await Promise.all(idx.modules.map((m) => fetch(`/site/commands/${m}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null)))).filter(Boolean);
     return { ...idx, categories };
   } catch {
     return null;
@@ -4257,7 +4259,7 @@ async function loadCommands() {
 }
 
 const [contentData, commandsData] = await Promise.all([
-  fetch("/site/content.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+  fetch("/site/content.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
   loadCommands(),
   document.fonts.load(`${FONT_PX}px "Plex Mono"`),
 ]);

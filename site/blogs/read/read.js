@@ -7,7 +7,10 @@ const noteParam = new URLSearchParams(location.search).get("note") || "";
 const data = await loadAllNotes();
 const theme = initTheme(data.content?.palettes);
 const branches = new Map((data.branches || []).map((b) => [b.id, b]));
-const post = data.posts.find((p) => p.rawPath === noteParam || `${p.branch}/${p.slug}` === noteParam || p.slug === noteParam);
+let post = data.posts.find((p) => p.rawPath === noteParam || `${p.branch}/${p.slug}` === noteParam || p.slug === noteParam);
+if (post && post.markdown === undefined && !post.blocks) {
+  post = (await fetch(`/site/blogs/${post.slug}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null)) || post;
+}
 
 const header = make("header", "kb-top");
 const brand = make("a", "kb-brand");

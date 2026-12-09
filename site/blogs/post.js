@@ -3,7 +3,7 @@ const DEFAULT_THEME = "blackmoney";
 const key = (v) => String(v || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 
 const palettes = new Map();
-fetch("/site/content.json", { cache: "no-cache" })
+fetch("/site/content.json")
   .then((r) => (r.ok ? r.json() : null))
   .then((data) => {
     for (const t of data?.palettes || []) palettes.set(key(t.name), t);
