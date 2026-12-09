@@ -23,12 +23,22 @@ sudo useradd kaal
 sudo usermod -aG sudo kaal
 ```
 
-## 3. Fix the hostname
+## 3. Change the hostname
 
-Edit the hosts file and change the entry for kali to kaal at 127.0.1.1.
+```
+sudo hostnamectl set-hostname kaal
+```
 
-```bash
+Then edit the hosts file:
+
+```
 sudo nano /etc/hosts
+```
+
+Change the entry of `kali` to `kaal` at `127.0.1.1`:
+
+```
+127.0.1.1    kaal
 ```
 
 ## 4. Set the timezone
