@@ -12,7 +12,16 @@
     "bio": "NIRVANA — KAAL's workspace for security research, field notes, and Linux & pentesting command references.",
     "extra": ""
   },
-  "links": [],
+  "links": [
+    {
+      "label": "linkedin",
+      "url": "https://www.linkedin.com/in/omnir"
+    },
+    {
+      "label": "github",
+      "url": "https://github.com/NirvanaOn"
+    }
+  ],
   "notesRepo": {
     "owner": "",
     "repo": "",

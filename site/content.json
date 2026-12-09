@@ -1,13 +1,15 @@
 {
  "owner": "kaal",
- "fetchedAt": "2026-12-09T17:32:17.755Z",
+ "fetchedAt": "2026-12-09T17:51:39.540Z",
  "about": {
   "repo": "kaal",
   "lines": [
    "# KAAL",
    "",
    "NIRVANA — KAAL's workspace for security research, field notes, and Linux & pentesting command references.",
-   ""
+   "",
+   "[linkedin](https://www.linkedin.com/in/omnir)",
+   "[github](https://github.com/NirvanaOn)"
   ]
  },
  "projects": [],
@@ -347,6 +349,15 @@
  "work": [],
  "talks": [],
  "pages": [],
- "links": [],
+ "links": [
+  {
+   "label": "linkedin",
+   "url": "https://www.linkedin.com/in/omnir"
+  },
+  {
+   "label": "github",
+   "url": "https://github.com/NirvanaOn"
+  }
+ ],
  "more": []
 }

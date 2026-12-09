@@ -58,8 +58,8 @@ function syncIdentity() {
   const domain = esc(ID.domain);
   const name = esc(ID.name);
   const tagline = esc(ID.tagline);
-  const ghLink = (CONFIG.links || []).find((l) => /github/i.test(l.label) || /github\.com/i.test(l.url || ""));
-  const navHtml = ghLink ? `<a href="${esc(ghLink.url)}" rel="me">github</a>` : "";
+  const rightLink = (CONFIG.links || []).find((l) => /linkedin/i.test(l.label) || /linkedin\.com/i.test(l.url || "")) || (CONFIG.links || [])[0];
+  const navHtml = rightLink ? `<a href="${esc(rightLink.url)}" target="_blank" rel="noopener noreferrer me">${esc(rightLink.label)}</a>` : "";
   const barTitle = esc(ID.barTitle || ID.name.toUpperCase());
   const hostTag = `@${(ID.domain || "nirvana").toLowerCase().replace(/[^a-z0-9.-]/g, "")}`;
 
