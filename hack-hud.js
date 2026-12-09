@@ -57,6 +57,7 @@ if (canvas) {
   let flags = 0;
   let streak = 0;
   let targetFlash = 0;
+  let revealed = false;
 
   function themeColors() {
     const cs = getComputedStyle(document.body);
@@ -119,6 +120,11 @@ if (canvas) {
     "pointerdown",
     (e) => {
       if (e.target.closest("a, button")) return;
+      if (!revealed) {
+        revealed = true;
+        canvas.classList.add("is-on");
+        requestAnimationFrame(draw);
+      }
       const offset = (smooth.nx - 0.5) * 108;
       spawnPacket(offset, true);
     },
@@ -180,6 +186,7 @@ if (canvas) {
   }
 
   function draw(now) {
+    if (!revealed) return;
     const { w, h } = stageSize();
     ctx.clearRect(0, 0, w, h);
 
@@ -470,5 +477,4 @@ if (canvas) {
 
   resize();
   window.addEventListener("resize", resize);
-  requestAnimationFrame(draw);
 }

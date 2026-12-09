@@ -44,7 +44,12 @@ body {
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  transition: opacity 240ms ease;
+  opacity: 0;
+  transition: opacity 360ms ease;
+}
+
+.hack-hud.is-on {
+  opacity: 1;
 }
 
 html.is-leaving .hack-hud,
