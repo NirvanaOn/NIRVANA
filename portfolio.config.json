@@ -4,13 +4,13 @@
     "barTitle": "KAAL",
     "terminalUser": "kaal",
     "domain": "NIRVANA",
-    "tagline": "security · linux · field notes.",
-    "github": "kaal",
+    "tagline": "malware dev · windows internals · offensive security.",
+    "github": "NirvanaOn",
     "storagePrefix": "nirvana"
   },
   "about": {
-    "bio": "NIRVANA — KAAL's workspace for security research, field notes, and Linux & pentesting command references.",
-    "extra": ""
+    "bio": "Cybersecurity Researcher specializing in Malware Development, Windows Internals, and Offensive Security Research, with hands-on experience building security tools, malware research frameworks, and C2 architectures. Proficient in C/C++ and Python, with practical knowledge of process injection, AV/EDR evasion, reverse engineering, and behavioral analysis.",
+    "extra": "Also experienced in Web Application Security, VAPT, Active Directory security assessments, Network Security, and OSINT — passionate about exploring Windows internals, analyzing security weaknesses, and developing offensive security solutions through practical research."
   },
   "links": [
     {
@@ -28,7 +28,43 @@
     "branch": "main"
   },
   "work": [],
-  "projects": [],
+  "projects": [
+    {
+      "name": "AntiVE-BehaviorWatch",
+      "tag": "AV/Sandbox Evasion",
+      "desc": "AI-powered anti-analysis tool detecting sandboxes and VMs via real-time mouse behavior.",
+      "long": "Built an AI-powered anti-analysis tool using an embedded GRU neural network to detect sandboxes and VMs through real-time mouse behavior analysis, running fully offline within a single Windows binary.",
+      "stack": ["C++", "GRU Neural Net", "Windows"]
+    },
+    {
+      "name": "NOW",
+      "tag": "Shellcode Obfuscation",
+      "desc": "Shellcode encoder turning raw payloads into natural-looking English prose.",
+      "long": "NØW — Developed a shellcode encoder that transforms raw shellcode into natural-looking English prose using RC4/AES-256-CTR stream ciphers with in-memory execution via VirtualAlloc + CreateThread.",
+      "stack": ["C++", "RC4", "AES-256-CTR", "WinAPI"]
+    },
+    {
+      "name": "SpotifyC2",
+      "tag": "C2 Framework",
+      "desc": "Covert C2 implant abusing Spotify oEmbed for commands and Telegram Bot API for exfiltration.",
+      "long": "Built a C2 implant using Spotify's oEmbed endpoint as a covert command channel and Telegram Bot API for output exfiltration, demonstrating cloud service abuse for detection evasion.",
+      "stack": ["Python", "Spotify oEmbed", "Telegram API"]
+    },
+    {
+      "name": "ThreatX",
+      "tag": "Threat Intelligence",
+      "desc": "Self-hosted threat intelligence monitoring platform collecting public security feeds.",
+      "long": "Built a self-hosted threat intelligence dashboard using Python, FastAPI, and Telethon to collect and analyze publicly available security-related information.",
+      "stack": ["Python", "FastAPI", "Telethon"]
+    },
+    {
+      "name": "APK Analyzer",
+      "tag": "Mobile Security",
+      "desc": "AI-enhanced Android APK static analysis, permission audit, and security reporting.",
+      "long": "AI-enhanced Android APK security analysis platform using FastAPI, React, and local LLM integration. Implemented static analysis, permission assessment, code understanding, and security reporting features.",
+      "stack": ["FastAPI", "React", "Local LLM"]
+    }
+  ],
   "talks": [],
   "wallRepos": [],
   "siteStack": [
@@ -41,5 +77,80 @@
       "via": "intro + ink wheel"
     }
   ],
-  "pages": []
+  "pages": [
+    {
+      "id": "certs",
+      "label": "certs/",
+      "blurb": "Offensive security certifications and vulnerability disclosure acknowledgments.",
+      "items": [
+        {
+          "when": "TryHackMe",
+          "title": "Jr Penetration Tester (PT1)",
+          "desc": "Hands-on network, web, and privilege escalation penetration testing."
+        },
+        {
+          "when": "Cyberwarfare Labs",
+          "title": "Certified Red Team CredOps Infiltrator (CRT-COI)",
+          "desc": "Credential operations, Active Directory attacks, and red team infiltration."
+        },
+        {
+          "when": "Cyberwarfare Labs",
+          "title": "Certified Web Red Team Analyst (Web-RTA)",
+          "desc": "Offensive web application exploitation and red team analysis."
+        },
+        {
+          "when": "NASA",
+          "title": "Hall of Fame (HOF)",
+          "desc": "Security vulnerability disclosure acknowledgment."
+        },
+        {
+          "when": "CERT-In",
+          "title": "Security Vulnerability Acknowledgment",
+          "desc": "Indian Computer Emergency Response Team vulnerability disclosure recognition."
+        },
+        {
+          "when": "ISRO (IIRS)",
+          "title": "Geo-data Sharing and Cyber Security",
+          "desc": "Indian Institute of Remote Sensing cybersecurity certification."
+        },
+        {
+          "when": "ATD Tools",
+          "title": "Security Research Recognition",
+          "desc": "Acknowledged for responsible security vulnerability research."
+        }
+      ]
+    },
+    {
+      "id": "skills",
+      "label": "skills/",
+      "blurb": "Core security domains, malware tradecraft, languages, and daily toolset.",
+      "items": [
+        {
+          "when": "Security Domains",
+          "title": "Malware Dev · Windows Internals · Offensive Security",
+          "desc": "Web Application Security, Active Directory Security, Network Security, VAPT, OSINT."
+        },
+        {
+          "when": "Malware & System",
+          "title": "Process Injection · AV/EDR Evasion · Reverse Engineering",
+          "desc": "PE Manipulation, API Hooking, Anti-Analysis & Anti-VM, Static & Dynamic Malware Analysis."
+        },
+        {
+          "when": "Programming",
+          "title": "C · C++ · Python · JavaScript · PHP · React.js · Bash",
+          "desc": "Low-level Windows tooling, implants, automation, and full-stack security dashboards."
+        },
+        {
+          "when": "Security Tools",
+          "title": "Burp Suite · Nmap · Nessus · Wireshark · Metasploit",
+          "desc": "MobSF, x64dbg, Ghidra, IDA Pro."
+        },
+        {
+          "when": "Operating Systems",
+          "title": "Windows (Primary) · Kali Linux",
+          "desc": "Internals research, exploit/implant testing, and offensive operations."
+        }
+      ]
+    }
+  ]
 }

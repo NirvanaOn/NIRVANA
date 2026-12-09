@@ -163,7 +163,7 @@ function monthParts(step) {
   const parts = [syn("("), syn(`"${step.month}"`), syn(", { ")];
   step.top.forEach((item, k) => {
     if (k) parts.push(syn(", "));
-    parts.push([JSON.stringify(item.owner && item.owner !== "kaal" ? `${item.owner}/${item.repo}` : item.repo), ""], syn(": "), [String(item.commits), ""]);
+    parts.push([JSON.stringify(item.owner && item.owner !== "NirvanaOn" ? `${item.owner}/${item.repo}` : item.repo), ""], syn(": "), [String(item.commits), ""]);
   });
   parts.push(syn(" });"), [" // public commits", ""]);
   return parts;

@@ -1,18 +1,212 @@
 {
- "owner": "kaal",
- "fetchedAt": "2026-12-09T17:51:39.540Z",
+ "owner": "NirvanaOn",
+ "fetchedAt": "2026-12-09T18:00:11.661Z",
  "about": {
-  "repo": "kaal",
+  "repo": "NirvanaOn",
   "lines": [
    "# KAAL",
    "",
-   "NIRVANA — KAAL's workspace for security research, field notes, and Linux & pentesting command references.",
+   "Cybersecurity Researcher specializing in Malware Development, Windows Internals, and Offensive Security Research, with hands-on experience building security tools, malware research frameworks, and C2 architectures. Proficient in C/C++ and Python, with practical knowledge of process injection, AV/EDR evasion, reverse engineering, and behavioral analysis.",
+   "",
+   "Also experienced in Web Application Security, VAPT, Active Directory security assessments, Network Security, and OSINT — passionate about exploring Windows internals, analyzing security weaknesses, and developing offensive security solutions through practical research.",
    "",
    "[linkedin](https://www.linkedin.com/in/omnir)",
    "[github](https://github.com/NirvanaOn)"
   ]
  },
- "projects": [],
+ "projects": [
+  {
+   "repo": "antive-behaviorwatch",
+   "url": null,
+   "description": "AI-powered anti-analysis tool detecting sandboxes and VMs via real-time mouse behavior.",
+   "tag": "AV/Sandbox Evasion",
+   "stars": null,
+   "language": "C++",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "C++",
+    "GRU Neural Net",
+    "Windows"
+   ],
+   "images": [],
+   "lines": [
+    "# AntiVE-BehaviorWatch",
+    "",
+    "",
+    "### AI-powered anti-analysis tool detecting sandboxes and VMs via real-time mouse behavior.",
+    "",
+    "Built an AI-powered anti-analysis tool using an embedded GRU neural network",
+    "to detect sandboxes and VMs through real-time mouse behavior analysis,",
+    "running fully offline within a single Windows binary.",
+    "",
+    "Built with C++ · GRU Neural Net · Windows",
+    ""
+   ]
+  },
+  {
+   "repo": "now",
+   "url": null,
+   "description": "Shellcode encoder turning raw payloads into natural-looking English prose.",
+   "tag": "Shellcode Obfuscation",
+   "stars": null,
+   "language": "C++",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "C++",
+    "RC4",
+    "AES-256-CTR",
+    "WinAPI"
+   ],
+   "images": [],
+   "lines": [
+    "# NOW",
+    "",
+    "",
+    "### Shellcode encoder turning raw payloads into natural-looking English prose.",
+    "",
+    "NØW — Developed a shellcode encoder that transforms raw shellcode into",
+    "natural-looking English prose using RC4/AES-256-CTR stream ciphers with",
+    "in-memory execution via VirtualAlloc + CreateThread.",
+    "",
+    "Built with C++ · RC4 · AES-256-CTR · WinAPI",
+    ""
+   ]
+  },
+  {
+   "repo": "spotifyc2",
+   "url": null,
+   "description": "Covert C2 implant abusing Spotify oEmbed for commands and Telegram Bot API for exfiltration.",
+   "tag": "C2 Framework",
+   "stars": null,
+   "language": "Python",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "Python",
+    "Spotify oEmbed",
+    "Telegram API"
+   ],
+   "images": [],
+   "lines": [
+    "# SpotifyC2",
+    "",
+    "",
+    "### Covert C2 implant abusing Spotify oEmbed for commands and Telegram Bot API for exfiltration.",
+    "",
+    "Built a C2 implant using Spotify's oEmbed endpoint as a covert command",
+    "channel and Telegram Bot API for output exfiltration, demonstrating cloud",
+    "service abuse for detection evasion.",
+    "",
+    "Built with Python · Spotify oEmbed · Telegram API",
+    ""
+   ]
+  },
+  {
+   "repo": "threatx",
+   "url": null,
+   "description": "Self-hosted threat intelligence monitoring platform collecting public security feeds.",
+   "tag": "Threat Intelligence",
+   "stars": null,
+   "language": "Python",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "Python",
+    "FastAPI",
+    "Telethon"
+   ],
+   "images": [],
+   "lines": [
+    "# ThreatX",
+    "",
+    "",
+    "### Self-hosted threat intelligence monitoring platform collecting public security feeds.",
+    "",
+    "Built a self-hosted threat intelligence dashboard using Python, FastAPI, and",
+    "Telethon to collect and analyze publicly available security-related",
+    "information.",
+    "",
+    "Built with Python · FastAPI · Telethon",
+    ""
+   ]
+  },
+  {
+   "repo": "apk-analyzer",
+   "url": null,
+   "description": "AI-enhanced Android APK static analysis, permission audit, and security reporting.",
+   "tag": "Mobile Security",
+   "stars": null,
+   "language": "FastAPI",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "FastAPI",
+    "React",
+    "Local LLM"
+   ],
+   "images": [],
+   "lines": [
+    "# APK Analyzer",
+    "",
+    "",
+    "### AI-enhanced Android APK static analysis, permission audit, and security reporting.",
+    "",
+    "AI-enhanced Android APK security analysis platform using FastAPI, React, and",
+    "local LLM integration. Implemented static analysis, permission assessment,",
+    "code understanding, and security reporting features.",
+    "",
+    "Built with FastAPI · React · Local LLM",
+    ""
+   ]
+  }
+ ],
  "palettes": [
   {
    "name": "Blackmoney",
@@ -348,7 +542,82 @@
  },
  "work": [],
  "talks": [],
- "pages": [],
+ "pages": [
+  {
+   "id": "certs",
+   "label": "certs/",
+   "blurb": "Offensive security certifications and vulnerability disclosure acknowledgments.",
+   "items": [
+    {
+     "when": "TryHackMe",
+     "title": "Jr Penetration Tester (PT1)",
+     "desc": "Hands-on network, web, and privilege escalation penetration testing."
+    },
+    {
+     "when": "Cyberwarfare Labs",
+     "title": "Certified Red Team CredOps Infiltrator (CRT-COI)",
+     "desc": "Credential operations, Active Directory attacks, and red team infiltration."
+    },
+    {
+     "when": "Cyberwarfare Labs",
+     "title": "Certified Web Red Team Analyst (Web-RTA)",
+     "desc": "Offensive web application exploitation and red team analysis."
+    },
+    {
+     "when": "NASA",
+     "title": "Hall of Fame (HOF)",
+     "desc": "Security vulnerability disclosure acknowledgment."
+    },
+    {
+     "when": "CERT-In",
+     "title": "Security Vulnerability Acknowledgment",
+     "desc": "Indian Computer Emergency Response Team vulnerability disclosure recognition."
+    },
+    {
+     "when": "ISRO (IIRS)",
+     "title": "Geo-data Sharing and Cyber Security",
+     "desc": "Indian Institute of Remote Sensing cybersecurity certification."
+    },
+    {
+     "when": "ATD Tools",
+     "title": "Security Research Recognition",
+     "desc": "Acknowledged for responsible security vulnerability research."
+    }
+   ]
+  },
+  {
+   "id": "skills",
+   "label": "skills/",
+   "blurb": "Core security domains, malware tradecraft, languages, and daily toolset.",
+   "items": [
+    {
+     "when": "Security Domains",
+     "title": "Malware Dev · Windows Internals · Offensive Security",
+     "desc": "Web Application Security, Active Directory Security, Network Security, VAPT, OSINT."
+    },
+    {
+     "when": "Malware & System",
+     "title": "Process Injection · AV/EDR Evasion · Reverse Engineering",
+     "desc": "PE Manipulation, API Hooking, Anti-Analysis & Anti-VM, Static & Dynamic Malware Analysis."
+    },
+    {
+     "when": "Programming",
+     "title": "C · C++ · Python · JavaScript · PHP · React.js · Bash",
+     "desc": "Low-level Windows tooling, implants, automation, and full-stack security dashboards."
+    },
+    {
+     "when": "Security Tools",
+     "title": "Burp Suite · Nmap · Nessus · Wireshark · Metasploit",
+     "desc": "MobSF, x64dbg, Ghidra, IDA Pro."
+    },
+    {
+     "when": "Operating Systems",
+     "title": "Windows (Primary) · Kali Linux",
+     "desc": "Internals research, exploit/implant testing, and offensive operations."
+    }
+   ]
+  }
+ ],
  "links": [
   {
    "label": "linkedin",
