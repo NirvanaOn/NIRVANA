@@ -53,10 +53,7 @@
    "desc": "Static and dynamic analysis of mobile apps."
   }
  ],
- "posts": [
-  "kali-setup-kaal",
-  "pentest-field-notes"
- ],
+ "posts": [],
  "notesRepo": {
   "owner": "",
   "repo": "",

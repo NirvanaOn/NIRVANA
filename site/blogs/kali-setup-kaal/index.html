@@ -36,27 +36,27 @@
     <div class="blog-article-body">
       <p class="blog-p">My personal Kali setup with i3, Alacritty, zsh and a purple theme, in the order it is applied.</p>
       <h2 class="blog-h2">1. Update the system</h2>
-      <div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">Update &amp; upgrade packages</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code>sudo apt update &amp;&amp; sudo apt upgrade</code></pre></div>
+      <div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">bash</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code>sudo apt update &amp;&amp; sudo apt upgrade</code></pre></div>
       <h2 class="blog-h2">2. Create the new user</h2>
-      <div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">Create user kaal with sudo access</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code>sudo useradd kaal
+      <div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">bash</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code>sudo useradd kaal
 sudo usermod -aG sudo kaal</code></pre></div>
       <h2 class="blog-h2">3. Fix the hostname</h2>
       <p class="blog-p">Edit the hosts file and change the entry for kali to kaal at 127.0.1.1.</p>
-      <div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">Edit /etc/hosts</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code>sudo nano /etc/hosts</code></pre></div>
+      <div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">bash</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code>sudo nano /etc/hosts</code></pre></div>
       <h2 class="blog-h2">4. Set the timezone</h2>
-      <div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">Set timezone to Asia/Kolkata</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code>sudo timedatectl set-timezone Asia/Kolkata</code></pre></div>
+      <div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">bash</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code>sudo timedatectl set-timezone Asia/Kolkata</code></pre></div>
       <h2 class="blog-h2">5. Install the base setup</h2>
       <p class="blog-p">Log in as the new user first, then run:</p>
-      <div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">Install kali-clean base</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code>git clone https://github.com/xct/kali-clean.git
+      <div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">bash</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code>git clone https://github.com/xct/kali-clean.git
 cd kali-clean
 sudo ./install.sh</code></pre></div>
       <h2 class="blog-h2">6. i3 keybinding changes</h2>
       <p class="blog-p">Edit ~/.config/i3/config and change these two lines to remove the conflict, then reload i3 with $mod+Shift+R:</p>
-      <div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">~/.config/i3/config</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code>bindsym $mod+shift+q kill      -&gt;  bindsym $mod+w kill
+      <div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">code</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code>bindsym $mod+shift+q kill      -&gt;  bindsym $mod+w kill
 bindsym $mod+w layout tabbed   -&gt;  bindsym $mod+t layout tabbed</code></pre></div>
       <h2 class="blog-h2">7. Alacritty config</h2>
       <p class="blog-p">File: ~/.config/alacritty/alacritty.yml — Transparent, soft purple theme, minimal padding, no title bar. Transparency needs picom running.</p>
-      <div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">~/.config/alacritty/alacritty.yml</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code># Alacritty config: transparent, soft purple, minimal padding, no title bar
+      <div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">yaml</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code># Alacritty config: transparent, soft purple, minimal padding, no title bar
 # Place at: ~/.config/alacritty/alacritty.yml
 
 window:
@@ -283,7 +283,7 @@ key_bindings:
   - { key: NumpadEnter,             chars: &quot;\n&quot;                              }</code></pre></div>
       <h2 class="blog-h2">8. i3 window borders</h2>
       <p class="blog-p">In ~/.config/i3/config, replace any existing border and client.* lines with:</p>
-      <div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">~/.config/i3/config (purple borders)</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code># Thin borders
+      <div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">code</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code># Thin borders
 default_border pixel 1
 default_floating_border pixel 1
 hide_edge_borders smart
@@ -296,7 +296,7 @@ client.unfocused        #2a2640 #1e1b2e #8a82a6 #2a2640   #2a2640
 client.urgent           #f38ba8 #1e1b2e #d8c8f5 #f38ba8   #f38ba8</code></pre></div>
       <h2 class="blog-h2">9. i3 status bar</h2>
       <p class="blog-p">In ~/.config/i3/config, keep a single bar { } block (font size 7.5 for compact, 10 for larger):</p>
-      <div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">~/.config/i3/config (bar block)</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code>bar {
+      <div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">code</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code>bar {
     status_command i3blocks -c ~/.config/i3/i3blocks.conf
         i3bar_command i3bar -t
         position top
@@ -312,13 +312,13 @@ client.urgent           #f38ba8 #1e1b2e #d8c8f5 #f38ba8   #f38ba8</code></pre></
       <h2 class="blog-h2">10. i3blocks tweak</h2>
       <p class="blog-p">File: /home/kaal/.config/i3/i3blocks.conf — Add a space after the clock symbol.</p>
       <h2 class="blog-h2">11. Wallpaper</h2>
-      <div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">~/.fehbg</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code>#!/bin/sh
+      <div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">bash</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code>#!/bin/sh
 feh --no-fehbg --bg-max /home/kaal/Wallpaper/ZORO.jpg</code></pre></div>
       <h2 class="blog-h2">12. Zsh plugins and fzf</h2>
       <p class="blog-p">One command that installs fzf, the two plugins, enables them in ~/.zshrc, and reloads:</p>
-      <div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">Install zsh-syntax-highlighting, zsh-autosuggestions &amp; fzf</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code>sudo apt update &amp;&amp; sudo apt install -y fzf zsh-syntax-highlighting zsh-autosuggestions bat fd-find &amp;&amp; git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting 2&gt;/dev/null; git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions 2&gt;/dev/null; sed -i 's/^plugins=(.*)/plugins=(git zsh-autosuggestions zsh-syntax-highlighting)/' ~/.zshrc &amp;&amp; grep -q &quot;key-bindings.zsh&quot; ~/.zshrc || printf '\nsource /usr/share/doc/fzf/examples/key-bindings.zsh\nsource /usr/share/doc/fzf/examples/completion.zsh\nZSH_AUTOSUGGEST_HIGHLIGHT_STYLE=&quot;fg=#6c6486&quot;\n' &gt;&gt; ~/.zshrc; source ~/.zshrc</code></pre></div>
+      <div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">bash</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code>sudo apt update &amp;&amp; sudo apt install -y fzf zsh-syntax-highlighting zsh-autosuggestions bat fd-find &amp;&amp; git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting 2&gt;/dev/null; git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions 2&gt;/dev/null; sed -i 's/^plugins=(.*)/plugins=(git zsh-autosuggestions zsh-syntax-highlighting)/' ~/.zshrc &amp;&amp; grep -q &quot;key-bindings.zsh&quot; ~/.zshrc || printf '\nsource /usr/share/doc/fzf/examples/key-bindings.zsh\nsource /usr/share/doc/fzf/examples/completion.zsh\nZSH_AUTOSUGGEST_HIGHLIGHT_STYLE=&quot;fg=#6c6486&quot;\n' &gt;&gt; ~/.zshrc; source ~/.zshrc</code></pre></div>
       <p class="blog-p">Manual alternative (inside ~/.zshrc), then run source ~/.zshrc:</p>
-      <div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">~/.zshrc plugins</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code>plugins=(git zsh-autosuggestions zsh-syntax-highlighting)
+      <div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">bash</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code>plugins=(git zsh-autosuggestions zsh-syntax-highlighting)
 source ~/.zshrc</code></pre></div>
     </div>
   </main>
