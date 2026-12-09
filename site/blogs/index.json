@@ -51,6 +51,11 @@
    "id": "android",
    "name": "Android",
    "desc": "Static and dynamic analysis of mobile apps."
+  },
+  {
+   "id": "wireless",
+   "name": "Wireless",
+   "desc": "Wi-Fi, WPA2/WPA3, handshakes, and wireless attacks."
   }
  ],
  "posts": [],
@@ -114,6 +119,19 @@
     "canvas"
    ],
    "summary": "Implementation (171 cards, 64 photos, 115 links)"
+  },
+  {
+   "slug": "wifi",
+   "type": "canvas",
+   "branch": "wireless",
+   "title": "Wifi",
+   "date": "2026-12-09",
+   "readTime": "90 cards",
+   "tags": [
+    "wireless",
+    "canvas"
+   ],
+   "summary": "Wi-Fi Channels by Frequency Band | Feature | 2.4 GHz | 5 GHz | 6 GHz | | ---------------------------- | ----------------------------- | ---- (90 cards, 26 photos, 90 links)"
   }
  ]
 }

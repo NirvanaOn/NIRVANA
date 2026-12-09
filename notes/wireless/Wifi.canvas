@@ -1,0 +1,1556 @@
+{
+  "nodes": [
+    {
+      "id": "abf46b84cdee2a9c",
+      "type": "group",
+      "x": -5309,
+      "y": -1228,
+      "width": 2060,
+      "height": 2240,
+      "label": "WPA2-PSK"
+    },
+    {
+      "id": "bb05fe7badbcb375",
+      "type": "group",
+      "x": -5251,
+      "y": -1148,
+      "width": 1955,
+      "height": 1380,
+      "label": "PMK"
+    },
+    {
+      "id": "e072422c7b82dc00",
+      "type": "group",
+      "x": -2219,
+      "y": 1792,
+      "width": 1740,
+      "height": 1160,
+      "label": "Cracking Handshake"
+    },
+    {
+      "id": "9df3b3ef54fba023",
+      "type": "group",
+      "x": -2249,
+      "y": 552,
+      "width": 1800,
+      "height": 1100,
+      "label": "4-WayHandShake\nCapture"
+    },
+    {
+      "id": "2cb81b6615300d9f",
+      "type": "text",
+      "text": "## Wi-Fi Channels by Frequency Band\n\n| Feature                      | **2.4 GHz**                   | **5 GHz**                      | **6 GHz**                              |\n| ---------------------------- | ----------------------------- | ------------------------------ | -------------------------------------- |\n| **Frequency range**          | 2.400 to 2.4835 GHz           | 5.150 to 5.825 GHz             | 5.925 to 7.125 GHz                     |\n| **Channels**                 | 1 to 13                       | 36 to 165                      | 1 to 233                               |\n| **Non-overlapping channels** | 3 (1, 6, 11)                  | Up to 25                       | Up to 59                               |\n| **Channel width**            | 20, 40 MHz                    | 20, 40, 80, 160 MHz            | 20 to 320 MHz                          |\n| **Range**                    | Longest                       | Medium                         | Shortest                               |\n| **Speed**                    | Lowest                        | High                           | Highest                                |\n| **Interference**             | Very high                     | Moderate                       | Very low                               |\n| **Wi-Fi standards**          | Wi-Fi 4, 5, 6                 | Wi-Fi 4, 5, 6, 7               | Wi-Fi 6E, 7                            |\n| **Best for**                 | Far rooms, smart home devices | Streaming, gaming, video calls | Heavy, low-latency use near the router |",
+      "x": 419,
+      "y": -23,
+      "width": 784,
+      "height": 431
+    },
+    {
+      "id": "838c595be168f969",
+      "type": "file",
+      "file": "images/Pasted image 20261123121218.png",
+      "x": -829,
+      "y": -128,
+      "width": 1003,
+      "height": 560
+    },
+    {
+      "id": "8b9152c338732abd",
+      "type": "text",
+      "text": "## Wi-Fi (Wireless Fidelity)\n\n**Wi-Fi** is a wireless networking technology that lets devices such as phones, laptops and smart TVs connect to a network and the internet using radio waves instead of cables. It is based on the **IEEE 802.11** family of standards. Its main objective is to provide wireless access to a Local Area Network (LAN), so devices can communicate within a limited area without physical wiring.\n\n**Key points to remember:**\n\n- Wi-Fi transmits data as radio signals, mainly in the 2.4 GHz, 5 GHz and 6 GHz bands.\n- Wi-Fi is the wireless link between your device and the router. The internet itself comes from your ISP.\n- \"Wireless Fidelity\" is a popular expansion, but Wi-Fi is actually a brand name of the Wi-Fi Alliance and not a formal acronym.\n- Devices connect to a network identified by its **SSID** (network name) and protected by a password.\n\n#### Example\n\nConsider a home network named **`Home_WiFi`** with one router connected to the internet and a few devices.\n\n**Devices on `Home_WiFi`:**\n\n|Device|Type|IP Address (assigned)|Connection|\n|---|---|---|---|\n|Router|Access point + gateway|192.168.1.1|Wired to ISP|\n|Amit's Phone|Mobile|192.168.1.10|Wi-Fi|\n|Priya's Laptop|Computer|192.168.1.11|Wi-Fi|\n|Smart TV|Entertainment|192.168.1.12|Wi-Fi|\n\n**Mapping:**\n\n- Router → Central point that broadcasts the Wi-Fi signal\n- Device → Client that connects to the router\n- Router's DHCP service → Assigns each device its IP address\n\n#### Wired vs Wireless connection\n\n|Feature|Without Wi-Fi (Ethernet cable)|With Wi-Fi|\n|---|---|---|\n|**Connection**|Cable plugged into each device|Radio signal, no cable needed|\n|**Mobility**|Device stays near the cable|Move freely within range|\n|**Setup**|Requires wiring and ports|Just select the SSID and enter the password|\n|**Speed and stability**|Usually faster and more stable|Can drop with distance, walls or interference|\n|**Security**|Physical access needed|Needs encryption (WPA2/WPA3)|\n\nThe user only selects the network and enters the password. The router and the device's network card handle the radio signals, addressing and data transfer internally.\n\n#### How a Wi-Fi connection works\n\n1. The router continuously broadcasts its **SSID**.\n2. The device scans and finds the network.\n3. The user enters the password, and the device is **authenticated** (WPA2/WPA3).\n4. The router's **DHCP** server assigns the device an IP address.\n5. Data now travels as radio signals between the device and the router, and the router forwards it to the internet.\n\n#### Example with frequency bands\n\nA router can broadcast on multiple bands, and each suits a different need:\n\n|Band|Range|Speed|Best for|\n|---|---|---|---|\n|**2.4 GHz**|Longer, passes walls better|Lower|Far rooms, smart home devices|\n|**5 GHz**|Shorter|Higher|Streaming, gaming, video calls|\n|**6 GHz** (Wi-Fi 6E/7)|Shortest|Highest, least interference|Heavy, low-latency use near the router|\n\n**Common Wi-Fi standards:**\n\n| Name         | Standard | Year introduced |\n| ------------ | -------- | --------------- |\n| Wi-Fi 4      | 802.11n  | 2009            |\n| Wi-Fi 5      | 802.11ac | 2014            |\n| Wi-Fi 6 / 6E | 802.11ax | 2019 / 2021     |\n| Wi-Fi 7      | 802.11be | 2024            |\n\nYour phone, for instance, might connect to the 5 GHz band while sitting next to the router, then switch to 2.4 GHz when you move to a far room, trading speed for coverage.",
+      "x": 471,
+      "y": -1035,
+      "width": 680,
+      "height": 787,
+      "color": "6"
+    },
+    {
+      "id": "747495f02ac0a7e8",
+      "type": "text",
+      "text": "## Router vs Access Point (AP) vs Station (STA)\n\n|Feature|**Router**|**Access Point (AP)**|**Station (STA)**|\n|---|---|---|---|\n|**Definition**|Device that connects different networks and forwards data between them|Device that creates a Wi-Fi network by connecting wireless devices to a wired network|Any device with a Wi-Fi adapter that connects to an AP|\n|**Main function**|Routing, IP assignment (DHCP), NAT, firewall|Broadcasting the Wi-Fi signal (SSID) and bridging wireless devices to the wired network|Sending and receiving data over Wi-Fi|\n|**OSI layer**|Layer 3 (Network layer)|Layer 2 (Data Link layer)|Layers 1 to 7 (a complete end device)|\n|**Connects to**|ISP (WAN) and local network (LAN)|Router or switch through an Ethernet cable|An AP (or a Wi-Fi router acting as an AP)|\n|**Assigns IP address?**|Yes, through DHCP|No, it only passes traffic along|No, it receives an IP address|\n|**Gives internet access?**|Yes, it is the gateway to the internet|No, it only extends the network wirelessly|No, it only uses the internet|\n|**Role in network**|Gateway (decides where data goes)|Connector (links wireless devices to the wired network)|Client (end user of the network)|\n|**Number needed**|Usually 1 per network|Many, to cover a larger area|As many as there are devices|\n|**Needs Wi-Fi to work?**|No, it can be fully wired|Yes, its job is to provide Wi-Fi|Yes, to connect wirelessly|\n|**Real device examples**|TP-Link Archer C6, Jio Fiber router, Cisco ISR|Ubiquiti UniFi AP, Cisco Aironet AP, ceiling AP in an office|Smartphone, laptop, smart TV, tablet, printer|\n|**Real-life analogy**|Traffic police at a city junction who directs vehicles|A bridge that lets vehicles reach the road|The vehicles travelling on the road|",
+      "x": -769,
+      "y": -1015,
+      "width": 849,
+      "height": 747
+    },
+    {
+      "id": "c18d861bb81b5c50",
+      "type": "file",
+      "file": "images/Pasted image 20261125113821.png",
+      "x": -1387,
+      "y": 623,
+      "width": 400,
+      "height": 275
+    },
+    {
+      "id": "7dd015f9580921a2",
+      "type": "text",
+      "text": "## WPA3 (Wi-Fi Protected Access 3)\n\n| Point                           | Explanation                                                                                                                      |\n| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |\n| **Full form**                   | Wi-Fi Protected Access 3                                                                                                         |\n| **Year**                        | 2018                                                                                                                             |\n| **Why made**                    | To remove WPA2's remaining weaknesses, mainly offline handshake cracking and unprotected management frames                       |\n| **Cipher**                      | AES-128/192, or GCMP-256 for enterprise/high-security mode                                                                       |\n| **Authentication**              | SAE (Simultaneous Authentication of Equals), also called the **Dragonfly Handshake**, replaces the 4-way handshake               |\n| **What SAE improved**           | Every password guess needs a **live, active interaction** with the router. A captured handshake alone is useless offline         |\n| **Forward secrecy**             | Yes. Even if the password is discovered later, past captured traffic still cannot be decrypted                                   |\n| **Management frame protection** | **Mandatory** PMF (Protected Management Frames), so deauthentication/disassociation frames are encrypted and cannot be spoofed   |\n| **Open network protection**     | **OWE (Opportunistic Wireless Encryption)**, which encrypts traffic on open networks (like public Wi-Fi) even without a password |\n| **The flaw**                    | Still new, so weaker devices and transition modes (WPA2/WPA3 mixed networks) can sometimes be downgraded or misconfigured        |\n| **Status**                      | Current gold standard, recommended wherever supported                                                                            |",
+      "x": -1640,
+      "y": -229,
+      "width": 700,
+      "height": 621
+    },
+    {
+      "id": "26cda687788b49dd",
+      "type": "text",
+      "text": "## WIFI",
+      "x": -969,
+      "y": -666,
+      "width": 107,
+      "height": 50
+    },
+    {
+      "id": "af14b56a5ddfd341",
+      "type": "text",
+      "text": "A **channel** is a small slice of a frequency band that your Wi-Fi network uses to send data. Think of the band as a road and each channel as a lane.\n\n|Point|**Explanation**|\n|---|---|\n|**What is a channel?**|A numbered slice of the band. Different networks use different channels so they do not disturb each other.|\n|**Channel number**|Just a label, not a count. Channel 1 = 2412 MHz, channel 6 = 2437 MHz.|\n|**Step between channels**|Each number moves the frequency by 5 MHz.|\n|**Width of one channel**|About 20 MHz (2.4 GHz channels are about 22 MHz wide).|\n|**Why overlap happens**|Channels are only 5 MHz apart but 20+ MHz wide, so neighbouring channels share the same space.|\n|**Rule to avoid overlap**|Pick channels at least 5 numbers apart.|\n\n#### Why overlap happens (simple example)\n\nImagine 3 people standing 5 steps apart, each stretching their arms 20 steps wide. Their arms will cross each other.\n\n|Channel pair|Gap|Overlap?|\n|---|---|---|\n|1 and 2|1 step (5 MHz)|Yes, almost fully|\n|1 and 3|2 steps (10 MHz)|Yes|\n|1 and 6|5 steps (25 MHz)|**No**|\n|6 and 11|5 steps (25 MHz)|**No**|\n\nThat is why **1, 6 and 11** are the usual choice on 2.4 GHz. If you use channel 3, it overlaps with both channel 1 and channel 6.\n\n#### Why 5 GHz has no overlap problem\n\n|Band|Step|Channel width|Result|\n|---|---|---|---|\n|**2.4 GHz**|5 MHz|~22 MHz|Overlap, so only 3 clean channels|\n|**5 GHz**|20 MHz (every 4th number: 36, 40, 44...)|20 MHz|No overlap, so many clean channels|",
+      "x": -283,
+      "y": 688,
+      "width": 880,
+      "height": 440
+    },
+    {
+      "id": "a483c6c4db78bc01",
+      "type": "text",
+      "text": "## Wi-Fi Security Standards",
+      "x": -1449,
+      "y": -808,
+      "width": 318,
+      "height": 50
+    },
+    {
+      "id": "0b3df433febb901b",
+      "type": "text",
+      "text": "\n\n| Step   | Command                                                                     | Purpose                                                                                          |\n| ------ | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |\n| **1**  | `airmon-ng start wlan0`                                                     | Enable monitor mode → creates `wlan0mon`                                                         |\n| **2**  | `airodump-ng wlan0mon`                                                      | Scan all networks, find target's **BSSID** and **channel**                                       |\n| **3**  | `airodump-ng -c <channel> --bssid <BSSID> -w capture wlan0mon`              | Lock onto target AP, capture traffic on that channel, save to file `capture` (keep this running) |\n| **4a** | `aireplay-ng --deauth 0 -a <BSSID> -c <Client MAC> wlan0mon`                | Deauth a **specific client** to force a reconnect                                                |\n| **4b** | `aireplay-ng --deauth 0 -a <BSSID> wlan0mon`                                | Deauth **all clients** on that AP (no `-c`, sent as broadcast)                                   |\n| **5**  | Check step 3's terminal for **\"WPA handshake: <BSSID>\"** (top right corner) | Confirms the handshake was captured                                                              |",
+      "x": -2187,
+      "y": 1022,
+      "width": 845,
+      "height": 321
+    },
+    {
+      "id": "3b4663d428acb25b",
+      "type": "file",
+      "file": "images/Pasted image 20261125113706.png",
+      "x": -1970,
+      "y": 598,
+      "width": 411,
+      "height": 300
+    },
+    {
+      "id": "0941ff8546534d51",
+      "type": "text",
+      "text": "A **Wi-Fi card** (also called a **wireless adapter** or **network interface card, NIC**) is the hardware in your device that sends and receives Wi-Fi radio signals. Without it, your device cannot connect to a Wi-Fi network.\n\n| Point                 | Explanation                                                                               |\n| --------------------- | ----------------------------------------------------------------------------------------- |\n| **What it is**        | Hardware (a chip with an antenna) that talks to Wi-Fi networks                            |\n| **Job**               | Converts data into radio signals to send, and radio signals back into data when receiving |\n| **Where it is found** | Built into laptops, phones and smart TVs, or added as a USB adapter                       |\n| **Name in Linux**     | Shown as an interface such as `wlan0`                                                     |\n| **Controlled by**     | A driver and software (NetworkManager, wpa_supplicant, airmon-ng)                         |\n\n|Type|Description|Example|\n|---|---|---|\n|**Built-in**|Fixed inside the laptop or phone|Laptop's internal Wi-Fi chip|\n|**USB adapter**|Plugged in from outside, often used for security testing|Alfa USB Wi-Fi adapter|",
+      "x": 1527,
+      "y": -75,
+      "width": 680,
+      "height": 535
+    },
+    {
+      "id": "63d3c7c73395fdc3",
+      "type": "text",
+      "text": "## BSSID 1                 : 5c:a4:f4:24:b4:63",
+      "x": 1686,
+      "y": -463,
+      "width": 352,
+      "height": 50
+    },
+    {
+      "id": "0e7da1264da61607",
+      "type": "text",
+      "text": "## SSID 1 : MADHAV 1",
+      "x": 1722,
+      "y": -879,
+      "width": 280,
+      "height": 50
+    },
+    {
+      "id": "0696d35bd9873b1a",
+      "type": "text",
+      "text": "#### Managed Mode\n\n|Point|Explanation|\n|---|---|\n|**What it is**|The default mode, where the card works as a normal client|\n|**Connected to**|One AP only|\n|**Frames kept**|Only frames addressed to you|\n|**Other frames**|Discarded|\n|**Used for**|Everyday internet use|\n|**Good for recon?**|No, you see only a filtered part of the traffic|\n|**Check**|`iw dev` shows `type managed`|\n|**Analogy**|Tuning a radio to one station and ignoring the rest|",
+      "x": 1730,
+      "y": 1074,
+      "width": 448,
+      "height": 432
+    },
+    {
+      "id": "5030074cfe7e0161",
+      "type": "file",
+      "file": "images/Pasted image 20261123124001.png",
+      "x": 843,
+      "y": 1058,
+      "width": 786,
+      "height": 314
+    },
+    {
+      "id": "7f1af9316976a15c",
+      "type": "file",
+      "file": "images/Pasted image 20261125114708.png",
+      "x": -987,
+      "y": 1071,
+      "width": 482,
+      "height": 171
+    },
+    {
+      "id": "9fd8da2c40d10719",
+      "type": "text",
+      "text": "## A **mode** is the way your Wi-Fi card behaves: as a client (managed), a listener (monitor), an access point (master) or a direct peer (ad-hoc).",
+      "x": 2311,
+      "y": 672,
+      "width": 827,
+      "height": 100
+    },
+    {
+      "id": "5fcf8cfb2d479621",
+      "type": "text",
+      "text": "## WPA2 (Wi-Fi Protected Access 2)\n\n| Point                               | Explanation                                                                                                                                                                                           |\n| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| **Full form**                       | Wi-Fi Protected Access 2                                                                                                                                                                              |\n| **Year**                            | 2004                                                                                                                                                                                                  |\n| **Why made**                        | Permanent, proper replacement for WPA, built on the full 802.11i standard                                                                                                                             |\n| **Cipher**                          | AES (Advanced Encryption Standard), inside a protocol called CCMP                                                                                                                                     |\n| **Also written as**                 | WPA2-AES or WPA2-CCMP. WPA2 can also run TKIP for old-device compatibility, so the cipher name matters here (unlike WPA)                                                                              |\n| **Authentication**                  | 4-Way Handshake using a Pre-Shared Key (PSK)                                                                                                                                                          |\n| **What AES improved over TKIP/RC4** | A much stronger, modern block cipher with no known practical key-recovery attack                                                                                                                      |\n| **The flaw**                        | The 4-way handshake can be **captured** and cracked **offline** using a wordlist if the password is weak; management (deauth) frames are unencrypted; KRACK (2017) exploited handshake retransmission |\n| **What the flaw allows**            | Capturing the handshake once lets an attacker test passwords endlessly offline, with no need to stay connected or be detected                                                                         |\n| **Status**                          | Current industry baseline, secure as long as AES is used with a strong password                                                                                                                       |\n",
+      "x": -2649,
+      "y": -268,
+      "width": 680,
+      "height": 660
+    },
+    {
+      "id": "02313ab7baae64eb",
+      "type": "text",
+      "text": "## WPA (Wi-Fi Protected Access)\n\n| Point                           | Explanation                                                                                                   |\n| ------------------------------- | ------------------------------------------------------------------------------------------------------------- |\n| **Full form**                   | Wi-Fi Protected Access                                                                                        |\n| **Year**                        | 2003                                                                                                          |\n| **Why made**                    | Emergency fix for WEP, designed to run on the same old hardware without needing new devices                   |\n| **Cipher**                      | TKIP (Temporal Key Integrity Protocol), still built on RC4                                                    |\n| **Also written as**             | WPA-TKIP (TKIP is the only cipher WPA uses, so the two names mean the same thing)                             |\n| **What TKIP improved over WEP** | Changes the key for every packet instead of reusing a fixed key, making simple IV-reuse attacks harder        |\n| **The flaw**                    | Still based on the weak RC4 cipher, plus a weak integrity check called **Michael (MIC)**                      |\n| **What the flaw allows**        | Attackers can forge and inject packets, and partially recover keystream data (Beck-Tews and ChopChop attacks) |\n| **Status**                      | Obsolete, officially deprecated by the Wi-Fi Alliance in 2012                                                 |",
+      "x": -2804,
+      "y": -921,
+      "width": 615,
+      "height": 560
+    },
+    {
+      "id": "47ebeaa3bc13dfce",
+      "type": "text",
+      "text": "## WEP (Wired Equivalent Privacy)\n\n|Point|Explanation|\n|---|---|\n|**Full form**|Wired Equivalent Privacy|\n|**Year**|1997|\n|**Cipher**|RC4 with a 24-bit IV|\n|**What is an IV?**|A small random value added to the key so the same password produces a different-looking output each time|\n|**The flaw**|The IV is only 24 bits, giving about 16.7 million possible values. On a busy network, this small set runs out and the **same IV gets reused within minutes**|\n|**Why reuse is dangerous**|When two packets use the same IV, they were encrypted with the same keystream. An attacker compares those packets mathematically and cancels out the unknowns, which exposes enough information to recover the secret key|\n|**Crack time**|Under 5 minutes, using tools like Aircrack-ng|\n|**Does password strength help?**|No, the cipher design itself is broken, not the password|\n|**Status**|Completely broken, never use|",
+      "x": -2409,
+      "y": -1555,
+      "width": 620,
+      "height": 560
+    },
+    {
+      "id": "983eabc7462eec44",
+      "type": "text",
+      "text": "## ESSID Extended Service Set Identifier",
+      "x": 1629,
+      "y": -1203,
+      "width": 465,
+      "height": 60
+    },
+    {
+      "id": "36f30cc2df7bbd72",
+      "type": "text",
+      "text": "##### Every message a Wi-Fi device sends is called a frame. Frames come in three types, and each type has a different job.",
+      "x": 362,
+      "y": -1248,
+      "width": 898,
+      "height": 60
+    },
+    {
+      "id": "9bbe739fb7de668f",
+      "type": "text",
+      "text": "#### Probe Response\n\n|Point|Explanation|\n|---|---|\n|**Type**|Management frame|\n|**Sent by**|The AP that hosts the requested network|\n|**When**|In reply to a probe request|\n|**Meaning**|\"Yes, I am that network, here are my details.\"|\n|**Contains**|Much the same information as a beacon|",
+      "x": -889,
+      "y": -1470,
+      "width": 432,
+      "height": 297
+    },
+    {
+      "id": "b9113f6224584abe",
+      "type": "text",
+      "text": "#### Monitor Mode\n\n|Point|Explanation|\n|---|---|\n|**What it is**|A mode where the card passively listens to everything|\n|**Connected to**|Nothing|\n|**Frames kept**|Every 802.11 frame on its current channel|\n|**What you can see**|Beacons, probe requests, handshakes and data frames of other networks and devices|\n|**Used for**|Recon and packet capture|\n|**Good for recon?**|Yes|\n|**Wired equivalent**|Promiscuous mode|\n|**Check**|`iw dev` shows `type monitor`|\n|**Analogy**|Listening to every station in range at once|",
+      "x": 2366,
+      "y": 1256,
+      "width": 506,
+      "height": 485
+    },
+    {
+      "id": "c7adff47a5dc7916",
+      "type": "file",
+      "file": "images/Pasted image 20261125114521.png",
+      "x": -1434,
+      "y": 1403,
+      "width": 494,
+      "height": 180
+    },
+    {
+      "id": "bac8090782d7770f",
+      "type": "file",
+      "file": "images/Pasted image 20261125115022.png",
+      "x": -2012,
+      "y": 1432,
+      "width": 495,
+      "height": 151
+    },
+    {
+      "id": "b44f4a6f784ab1f1",
+      "type": "file",
+      "file": "images/Pasted image 20261123121618.png",
+      "x": 2471,
+      "y": -166,
+      "width": 1000,
+      "height": 559
+    },
+    {
+      "id": "8b2f21c0c2d4d21d",
+      "type": "file",
+      "file": "images/Pasted image 20261123111913.png",
+      "x": 2619,
+      "y": -940,
+      "width": 704,
+      "height": 527
+    },
+    {
+      "id": "0884399362512f42",
+      "type": "text",
+      "text": "#### Data Frame\n\n|Point|Explanation|\n|---|---|\n|**What it is**|A frame that carries the real content of the network|\n|**Job**|Deliver web pages, videos, messages|\n|**Encrypted?**|Payload yes, header no|\n|**Analogy**|The parcel being delivered|\n|**Why it matters**|The visible header still shows who is talking to whom|",
+      "x": 1151,
+      "y": -1807,
+      "width": 478,
+      "height": 314
+    },
+    {
+      "id": "0818a3cc27c7fdb6",
+      "type": "text",
+      "text": "#### Probe Request\n\n|Point|Explanation|\n|---|---|\n|**Type**|Management frame|\n|**Sent by**|Client device (station)|\n|**When**|When the device actively searches for a network|\n|**Meaning**|\"Is my network (like `Home-2G`) nearby?\"|\n|**Contains**|Usually the name of a network the device joined before|\n|**Scanning type**|Active: the device asks out loud|\n|**Why it matters**|The phone reveals its saved network names to anyone in range|",
+      "x": -1113,
+      "y": -1961,
+      "width": 534,
+      "height": 406
+    },
+    {
+      "id": "24aa130b15a3d06d",
+      "type": "text",
+      "text": "#### Control Frame\n\n|Point|Explanation|\n|---|---|\n|**What it is**|A short frame that decides who may transmit and when|\n|**Job**|Stops two devices from talking at the same time|\n|**Examples**|RTS, CTS, ACK|\n|**Encrypted?**|No|\n|**Analogy**|Traffic signal|\n|**Why it matters**|Keeps the shared channel orderly|",
+      "x": 511,
+      "y": -1830,
+      "width": 448,
+      "height": 360
+    },
+    {
+      "id": "12d26cd989e31f5c",
+      "type": "text",
+      "text": "#### Management Frame\n\n|Point|Explanation|\n|---|---|\n|**What it is**|A frame that sets up and maintains the connection between a device and an AP|\n|**Job**|Finding networks, joining them, leaving them|\n|**Examples**|Beacon, Probe Request, Probe Response, Authentication, Association, Deauthentication|\n|**Encrypted?**|No, in older standards|\n|**Analogy**|Knocking and introducing yourself at a door|\n|**Why it matters**|Anyone nearby can read or fake these frames|",
+      "x": -152,
+      "y": -1888,
+      "width": 464,
+      "height": 430
+    },
+    {
+      "id": "4877b60ab983f0f5",
+      "type": "file",
+      "file": "images/Pasted image 20261123130526.png",
+      "x": -2354,
+      "y": -1977,
+      "width": 923,
+      "height": 340
+    },
+    {
+      "id": "042a3c036eb9ca09",
+      "type": "text",
+      "text": "## Handshake Cracking — Commands in Order\n\n|Step|Command|Purpose|\n|---|---|---|\n|**1**|_(from earlier steps)_ `.cap` file with a captured handshake (e.g. `home2g-01.cap`)|Starting point, the handshake is captured but contains no passphrase|\n\n#### Route A: `aircrack-ng` (reads `.cap` directly)\n\n|Step|Command|Purpose|\n|---|---|---|\n|**2a**|`sudo aircrack-ng -w /home/user/wordlists/wifi-passwords.txt -b <BSSID> home2g-01.cap`|Run the wordlist against the handshake. `-w` = wordlist, `-b` = target BSSID (needed if the capture has multiple networks)|\n\n#### Route B: `hashcat` (needs conversion first)\n\n| Step   | Command                                                                 | Purpose                                                                                   |\n| ------ | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |\n| **2b** | `sudo hcxpcapngtool -o home2g.22000 home2g-01.cap`                      | Convert `.cap` into hashcat's hash format (`-o` names the output file)                    |\n| **3b** | `hashcat -m 22000 home2g.22000 /home/user/wordlists/wifi-passwords.txt` | Crack it. `-m 22000` = WPA/WPA2 mode (WPA-PBKDF2-PMKID+EAPOL)                             |\n| **4b** | `hashcat -m 22000 home2g.22000 --show`                                  | Show the cracked result from hashcat's potfile (MIC, BSSID, client MAC, SSID, passphrase) |",
+      "x": -1359,
+      "y": 1852,
+      "width": 695,
+      "height": 417
+    },
+    {
+      "id": "49c1a55e01d7bc47",
+      "type": "file",
+      "file": "images/Pasted image 20261124095919.png",
+      "x": 859,
+      "y": 1709,
+      "width": 753,
+      "height": 279
+    },
+    {
+      "id": "96d56adbd686e03b",
+      "type": "text",
+      "text": "#### Master Mode (AP Mode)\n\n|Point|Explanation|\n|---|---|\n|**What it is**|A mode where the card acts as an access point|\n|**Connected to**|Many clients connect to it|\n|**Frames kept**|Frames for its own network|\n|**Used for**|Hotspot, creating a Wi-Fi network|\n|**Check**|`iw dev` shows `type AP`|\n|**Analogy**|Becoming the radio station that others tune into|",
+      "x": 2994,
+      "y": 1176,
+      "width": 477,
+      "height": 360
+    },
+    {
+      "id": "53dde23812240a87",
+      "type": "text",
+      "text": "The 4-way handshake happens every time a device joins a WPA2-PSK network. Its messages travel through the air **unencrypted**, so anyone in range with a Wi-Fi card in **monitor mode** can record them. The attacker is not breaking anything at this stage. They are only **listening**. The goal is to collect the \"public ingredients\" needed to test password guesses later, **offline**.\n\n#### What is captured?\n\n|Message|Direction|What the attacker gets|Useful for the attack?|\n|---|---|---|---|\n|**1**|AP → Client|**ANonce** (AP's random number)|**Yes**, needed to rebuild the PTK|\n|**2**|Client → AP|**SNonce** (client's random number) + **MIC**|**Yes**, the SNonce is needed for the PTK, and the MIC is the value to compare against|\n|**3**|AP → Client|**GTK** (encrypted) + MIC|**No**, the GTK is encrypted under the PTK, so it is useless without the key|\n|**4**|Client → AP|**ACK**|**No**, no secret inside|\n\n#### Other information collected\n\n|Item|Where it comes from|Why it is needed|\n|---|---|---|\n|**AP MAC** and **Client MAC**|The headers of the handshake frames|Both are inputs to the PTK formula|\n|**SSID**|Beacon or probe frames|It is the **salt** for PBKDF2, so the PMK cannot be calculated without it|\n|**Full message 2 frame**|The captured frame itself|The MIC was calculated over this exact frame, so it is needed to recompute and compare|\n\n#### The minimum needed to attack\n\n**SSID + AP MAC + Client MAC + ANonce + SNonce + MIC (with the message 2 frame)**\n\nThis is why **messages 1 and 2 are enough**.\n\n#### What is NOT captured\n\nThe **passphrase**, the **PMK**, and the **PTK**. They are never sent over the air. That is the whole point of the handshake.\n\n#### What the attacker does with it\n\n1. **Guess** a passphrase from a wordlist.\n2. Run it with the SSID through **PBKDF2** to get a trial **PMK**.\n3. Combine the PMK with the captured nonces and MACs to get a trial **PTK**.\n4. Use the PTK to calculate a trial **MIC** over the message 2 frame.\n5. **Compare** it with the captured MIC. A **match means the guess is the real passphrase**. If not, try the next guess.\n\nAll of this happens **offline**, with unlimited guesses and no contact with the network.",
+      "x": -3122,
+      "y": 742,
+      "width": 628,
+      "height": 880
+    },
+    {
+      "id": "3275159e5947cac8",
+      "type": "text",
+      "text": "## PMK + ANonce + SNonce + AP MAC + Client MAC → PTK",
+      "x": -3169,
+      "y": 508,
+      "width": 723,
+      "height": 61
+    },
+    {
+      "id": "9ef674f1d64bada7",
+      "type": "text",
+      "text": "## WPA2-PSK",
+      "x": -3129,
+      "y": -109,
+      "width": 174,
+      "height": 50
+    },
+    {
+      "id": "a1aa30bdc284c659",
+      "type": "file",
+      "file": "images/Pasted image 20261125114521.png",
+      "x": 2532,
+      "y": -1905,
+      "width": 494,
+      "height": 180
+    },
+    {
+      "id": "be9145829eb5e633",
+      "type": "text",
+      "text": "|Method|Step|Command|\n|---|---|---|\n|**Method 1: airmon-ng (easy)**|1|`sudo airmon-ng check kill`|\n||2|`sudo airmon-ng start wlan0`|\n||3|`iwconfig` (verify `Mode:Monitor`)|\n|**Method 2: Manual**|1|`sudo ip link set wlan0 down`|\n||2|`sudo iw dev wlan0 set type monitor`|\n||3|`sudo ip link set wlan0 up`|\n||4|`iwconfig` (verify `Mode:Monitor`)|",
+      "x": 1739,
+      "y": 1969,
+      "width": 618,
+      "height": 278
+    },
+    {
+      "id": "2ba3d7ab3bc391b6",
+      "type": "text",
+      "text": "## airodump-ng\n\n|Point|Explanation|\n|---|---|\n|**What it is**|A scanner from the aircrack-ng suite|\n|**Needs**|Card in monitor mode (`wlan0mon`)|\n|**Job**|Reads raw frames and shows them as a readable list of APs and clients|\n|**Access Point list**|Nearby networks, built mainly from beacons|\n|**Station list**|Nearby client devices, built mainly from probe requests and data frames|\n|**Channel hopping**|The card hears only one channel at a time, so it jumps between channels several times per second|\n|**Scan time**|Run 30 to 60 seconds, stop with Ctrl+C|\n|**Basic command**|`sudo airodump-ng wlan0mon`|\n|**Band options**|`--band bg` for 2.4 GHz, `--band a` for 5 GHz|\n|**Lock to one target**|`-c <channel> --bssid <MAC> -w <file>` (stops hopping, watches one AP, saves frames)|",
+      "x": 3371,
+      "y": 1741,
+      "width": 600,
+      "height": 540
+    },
+    {
+      "id": "bfb60c693783cc93",
+      "type": "file",
+      "file": "images/Pasted image 20261125120507.png",
+      "x": -2139,
+      "y": 2026,
+      "width": 580,
+      "height": 69
+    },
+    {
+      "id": "a80a80fed585b491",
+      "type": "text",
+      "text": "## Pairwise Transient Key (PTK)",
+      "x": -3872,
+      "y": 159,
+      "width": 366,
+      "height": 50
+    },
+    {
+      "id": "41783c8d373d65d4",
+      "type": "text",
+      "text": "## SSID (Wifi Name)",
+      "x": -3825,
+      "y": -747,
+      "width": 273,
+      "height": 71
+    },
+    {
+      "id": "d964de9ad09cc803",
+      "type": "file",
+      "file": "images/Pasted image 20261125113821.png",
+      "x": 3216,
+      "y": -2039,
+      "width": 521,
+      "height": 358
+    },
+    {
+      "id": "ebc4e1a926c69132",
+      "type": "text",
+      "text": "#### ACK (Acknowledgement)\n\n|Point|Explanation|\n|---|---|\n|**Type**|Control frame|\n|**Sent by**|The receiver after getting a frame|\n|**Meaning**|\"I received your frame correctly.\"|",
+      "x": 1451,
+      "y": -2273,
+      "width": 395,
+      "height": 234
+    },
+    {
+      "id": "c71f35642bf854e2",
+      "type": "file",
+      "file": "images/Pasted image 20261125115524.png",
+      "x": 1991,
+      "y": -2085,
+      "width": 400,
+      "height": 180
+    },
+    {
+      "id": "f568bfb0171de77b",
+      "type": "text",
+      "text": "#### Beacon Frame\n\n|Point|Explanation|\n|---|---|\n|**Type**|Management frame|\n|**Sent by**|Access Point|\n|**When**|Continuously, about 10 times per second|\n|**Meaning**|\"I am here, this is my network.\"|\n|**Contains**|BSSID, network name (ESSID), channel, speeds, security type|\n|**Scanning type**|Passive: devices just listen, no transmitting|\n|**Why it matters**|Anyone can discover nearby networks without sending anything|",
+      "x": -889,
+      "y": -2440,
+      "width": 486,
+      "height": 401
+    },
+    {
+      "id": "120a37e79cd3fa24",
+      "type": "text",
+      "text": "#### RTS (Request to Send)\n\n|Point|Explanation|\n|---|---|\n|**Type**|Control frame|\n|**Sent by**|A device that wants to transmit|\n|**Meaning**|\"I want to send data, please keep the channel free.\"|",
+      "x": 482,
+      "y": -2282,
+      "width": 369,
+      "height": 243
+    },
+    {
+      "id": "5c452691c91fc691",
+      "type": "text",
+      "text": "| Method        | Command                                                                                                    |\n| ------------- | ---------------------------------------------------------------------------------------------------------- |\n| **airmon-ng** | `sudo airmon-ng stop wlan0mon`, then `sudo systemctl start NetworkManager`                                 |\n| **Manual**    | `sudo ip link set wlan0 down`, then `sudo iw dev wlan0 set type managed`, then `sudo ip link set wlan0 up` |",
+      "x": 1179,
+      "y": 2245,
+      "width": 317,
+      "height": 294
+    },
+    {
+      "id": "230e184494540551",
+      "type": "text",
+      "text": "|Frame|Captured in monitor mode?|\n|---|---|\n|**Beacon** (from APs)|Yes|\n|**Probe Request** (from clients)|Yes|\n|**Probe Response** (from APs)|Yes|\n|**Authentication / Association / Deauthentication**|Yes|\n|**Control frames** (RTS, CTS, ACK)|Yes|\n|**Data frames**|Yes (payload stays encrypted on protected networks)|",
+      "x": 2391,
+      "y": 2272,
+      "width": 622,
+      "height": 280
+    },
+    {
+      "id": "3e30ae12cd6569b8",
+      "type": "file",
+      "file": "images/Pasted image 20261124100006.png",
+      "x": 219,
+      "y": 2149,
+      "width": 723,
+      "height": 192
+    },
+    {
+      "id": "859ffab8f9cfe93e",
+      "type": "text",
+      "text": "#### Ad-hoc Mode\n\n|Point|Explanation|\n|---|---|\n|**What it is**|A mode where devices connect directly to each other, with no AP|\n|**Connected to**|Other devices (peers)|\n|**Frames kept**|Frames from peers|\n|**Used for**|Small direct device-to-device network|\n|**Check**|`iw dev` shows `type IBSS`|\n|**Analogy**|Two walkie-talkies talking directly, with no tower in between|",
+      "x": 3671,
+      "y": 1074,
+      "width": 502,
+      "height": 365
+    },
+    {
+      "id": "98226d382f8ad681",
+      "type": "file",
+      "file": "images/Pasted image 20261123121955.png",
+      "x": 3619,
+      "y": -320,
+      "width": 918,
+      "height": 355
+    },
+    {
+      "id": "293cffd2b6435f4b",
+      "type": "text",
+      "text": "This difference matters when scanning Wi-Fi networks. One Wi-Fi name, like **CorpNet**, can be broadcast by multiple routers across a building so you never lose signal, with each router having its own unique hardware ID (**BSSID**). So, counting BSSIDs tells you how many physical routers exist, while counting network names (**ESSIDs**) tells you how many distinct Wi-Fi networks exist. While external scanners might confuse this setup with an **Evil Twin** attack—where a hacker fakes the same Wi-Fi name using a rogue BSSID—enterprise networks prevent false alerts by automatically verifying their own registered BSSIDs against their central controller and wired switches. (Whitelisting)",
+      "x": 3778,
+      "y": -800,
+      "width": 600,
+      "height": 248
+    },
+    {
+      "id": "6e59fb20e430c444",
+      "type": "text",
+      "text": "#### CTS (Clear to Send)\n\n|Point|Explanation|\n|---|---|\n|**Type**|Control frame|\n|**Sent by**|The receiver, in reply to RTS|\n|**Meaning**|\"Go ahead, the channel is reserved for you.\"|",
+      "x": 949,
+      "y": -2372,
+      "width": 404,
+      "height": 240
+    },
+    {
+      "id": "12854fe511d161ba",
+      "type": "text",
+      "text": "\n\n|Step|Command|Purpose|\n|---|---|---|\n|**1**|`airmon-ng start wlan0`|Enable monitor mode → creates `wlan0mon`|\n|**2**|`airodump-ng wlan0mon`|Scan networks, find target's **BSSID** and **channel**|\n|**3a**|`aireplay-ng --deauth 0 -a <BSSID> -c <Client MAC> wlan0mon`|Deauth a **specific client**|\n|**3b**|`aireplay-ng --deauth 0 -a <BSSID> wlan0mon`|Deauth **all clients** on that AP (broadcast, no `-c`)|",
+      "x": 2311,
+      "y": -2562,
+      "width": 645,
+      "height": 280
+    },
+    {
+      "id": "37f12047bbf9bad2",
+      "type": "text",
+      "text": "## Authentication, Association, Deauthentication",
+      "x": -206,
+      "y": -2312,
+      "width": 573,
+      "height": 60
+    },
+    {
+      "id": "52271c3747d0a5b9",
+      "type": "file",
+      "file": "images/Pasted image 20261125113706.png",
+      "x": 3271,
+      "y": -2572,
+      "width": 411,
+      "height": 300
+    },
+    {
+      "id": "ed6ea7b1482ca889",
+      "type": "file",
+      "file": "images/Pasted image 20261125120831.png",
+      "x": -2109,
+      "y": 2432,
+      "width": 400,
+      "height": 280
+    },
+    {
+      "id": "ad71091000377dd8",
+      "type": "text",
+      "text": "## 4-Way Handshake\n\nThe **4-way handshake** is a 4-message exchange between the **router (AP)** and a **device (client)** that happens **every time a device connects**, after authentication and association and before any encrypted data is sent. Both sides already have the same **PMK**, calculated separately from the passphrase + SSID. The handshake uses it to prove the passphrase is known **without ever sending it**.\n\n**Purpose:**\n\n- Prove both sides hold the same **PMK** (same passphrase)\n- Create a fresh, unique session key (**PTK**) for this device and this connection\n- Deliver the **GTK** (group key) for broadcast and multicast traffic\n\n#### The 4 Messages\n\n| Message | Direction   | Carries                   | What happens                                                                                                     |\n| ------- | ----------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------- |\n| **1**   | AP → Client | **ANonce**                | The AP sends its random number. The client can now build the PTK                                                 |\n| **2**   | Client → AP | **SNonce + MIC**          | The client sends its random number and a MIC as proof it knows the PMK. The AP builds the PTK and checks the MIC |\n| **3**   | AP → Client | **GTK (encrypted) + MIC** | The AP confirms, delivers the group key, and tells the client to install the keys                                |\n| **4**   | Client → AP | **ACK**                   | The client confirms. Both sides install the keys and encryption starts                                           |\n\n#### How the PTK is built\n\nA **nonce** is a random number used only once. **ANonce** comes from the AP and **SNonce** from the client. Both sides combine them with the PMK and the two MAC addresses:\n\n**PMK + ANonce + SNonce + AP MAC + Client MAC → PTK**\n\nBecause the nonces are fresh every time, the **PTK is new for every connection** even though the PMK stays the same. The PTK is never sent, and it is split into three parts:\n\n|Part|Used for|\n|---|---|\n|**KCK**|Making the **MIC**|\n|**KEK**|Encrypting the **GTK**|\n|**TK**|Encrypting the actual **data**|\n\n#### What if the passphrase is wrong?\n\nDifferent PMK → different PTK → the **MIC in message 2 does not match** → the AP **stops the handshake** and the device is not allowed on the network.\n\n#### What an attacker can see\n\n|Sent in the open|Never sent|\n|---|---|\n|ANonce, SNonce, both MAC addresses, MIC|Passphrase, PMK, PTK|\n\nAn attacker who captures **messages 1 and 2** has everything needed to attack it. They **guess a passphrase**, build PMK → PTK using the captured nonces and MACs, calculate the MIC, and compare it with the captured one. A **match means the guess is correct**. The capture happens by waiting for a device to connect, or by sending a **deauth** to force a reconnect (using `airodump-ng`). After that, cracking is **offline**, with unlimited guesses and no contact with the network.",
+      "x": -4082,
+      "y": 269,
+      "width": 786,
+      "height": 683
+    },
+    {
+      "id": "936db556680c9cf8",
+      "type": "text",
+      "text": "## What an Attacker Captures During the 4-Way Handshake",
+      "x": -4452,
+      "y": 1152,
+      "width": 740,
+      "height": 60
+    },
+    {
+      "id": "d93e80e3c02b947d",
+      "type": "text",
+      "text": "**WPA2-PSK (WPA2-Personal)** is the Wi-Fi security mode for homes and small offices, where **one shared passphrase** (the Wi-Fi password) protects the whole network. A person gives it to each device **beforehand**, and it is **never sent over the air**. The router and each device run the **passphrase + SSID** through **PBKDF2 (4096 rounds)** to compute the same **256-bit PMK**. When a device connects, the **4-way handshake** uses the PMK and fresh **nonces** to prove both sides know the passphrase and to derive a **unique session key (PTK)** for that device. Traffic is then encrypted with **AES-CCMP**. AES itself is strong, but an attacker who captures the handshake can **guess the passphrase offline** with a wordlist, so the security depends entirely on the passphrase being **long and random**. Also, because everyone shares the same passphrase, **one leak exposes the whole network**.",
+      "x": -4229,
+      "y": -240,
+      "width": 644,
+      "height": 305
+    },
+    {
+      "id": "82c82a2f1e809301",
+      "type": "text",
+      "text": "The **passphrase** is the **Wi-Fi password itself**. It is a text of **8 to 63 characters** that the router owner sets on the router. Every device that wants to join must be given the **same passphrase**, which is why the mode is called **Pre-Shared Key**. It is the **only secret** protecting a WPA2-PSK network, so its **length and randomness** decide how secure the network is.",
+      "x": -3974,
+      "y": -537,
+      "width": 570,
+      "height": 158
+    },
+    {
+      "id": "6dfeeb7fa3cfd470",
+      "type": "text",
+      "text": "## PMKDF2",
+      "x": -4311,
+      "y": -627,
+      "width": 164,
+      "height": 50
+    },
+    {
+      "id": "cc14d0e55d1c61d6",
+      "type": "file",
+      "file": "images/Pasted image 20261125102102.png",
+      "x": -4431,
+      "y": -1088,
+      "width": 879,
+      "height": 288
+    },
+    {
+      "id": "cd677411afef8634",
+      "type": "text",
+      "text": "An attacker can learn about Wi-Fi networks in two ways, both by passive listening in monitor mode without transmitting anything. The first is through **beacon frames**, which access points broadcast about ten times per second to announce the networks that are nearby, including the network name (ESSID), BSSID, channel and security type. The second is through **probe requests**, which are sent by client devices that are actively searching for networks they have joined before. Even a device that is connected to nothing keeps asking \"Is `Office-WiFi` here?\", so the attacker learns the network exists and that this device trusts it, even if no access point is broadcasting it nearby. The attacker can then create a rogue access point with that name, and the device may connect to it automatically. In short, a beacon tells what networks are here, while a probe request tells what networks a device remembers.",
+      "x": -2216,
+      "y": -2440,
+      "width": 647,
+      "height": 307
+    },
+    {
+      "id": "456a093c6af0ae5b",
+      "type": "text",
+      "text": "## airodump-ng: Common Commands\n\n|Purpose|Command|Meaning|\n|---|---|---|\n|**Basic scan**|`sudo airodump-ng wlan0mon`|Scan with channel hopping (the default band is 2.4 GHz)|\n|**Scan 2.4 GHz**|`sudo airodump-ng --band bg wlan0mon`|Only 2.4 GHz networks|\n|**Scan 5 GHz**|`sudo airodump-ng --band a wlan0mon`|Only 5 GHz networks|\n|**Scan both bands**|`sudo airodump-ng --band abg wlan0mon`|2.4 GHz and 5 GHz in one scan|\n|**Lock to one channel**|`sudo airodump-ng -c 6 wlan0mon`|Stops hopping and stays on channel 6|\n|**Watch one AP**|`sudo airodump-ng -c 6 --bssid <MAC> wlan0mon`|Shows only that AP and its clients|\n|**Filter by network name**|`sudo airodump-ng --essid <name> wlan0mon`|Shows only that network name|\n|**Save capture to file**|`sudo airodump-ng -c 6 --bssid <MAC> -w capture wlan0mon`|Saves frames to `capture-01.cap` and other files|\n|**Save only the .cap file**|`sudo airodump-ng -c 6 --bssid <MAC> -w capture --output-format pcap wlan0mon`|Writes only the pcap file|\n|**Show manufacturer**|`sudo airodump-ng -M wlan0mon`|Shows the device maker from the MAC address|\n|**Show WPS info**|`sudo airodump-ng -W wlan0mon`|Shows the WPS column|\n|**Show AP uptime**|`sudo airodump-ng -U wlan0mon`|Shows how long the AP has been running|\n|**Stop the scan**|`Ctrl + C`|Ends airodump-ng|",
+      "x": 4311,
+      "y": 1661,
+      "width": 940,
+      "height": 680
+    },
+    {
+      "id": "544b85f4f6798a8d",
+      "type": "file",
+      "file": "images/Pasted image 20261124102431.png",
+      "x": 3471,
+      "y": 2569,
+      "width": 775,
+      "height": 520
+    },
+    {
+      "id": "78f631169d550f92",
+      "type": "file",
+      "file": "images/Pasted image 20261124100224.png",
+      "x": 1612,
+      "y": 2472,
+      "width": 636,
+      "height": 472
+    },
+    {
+      "id": "749bd38217f09dbf",
+      "type": "file",
+      "file": "images/Pasted image 20261125121223.png",
+      "x": -1013,
+      "y": 2534,
+      "width": 448,
+      "height": 355
+    },
+    {
+      "id": "723b458c03673530",
+      "type": "file",
+      "file": "images/Pasted image 20261125121008.png",
+      "x": -1559,
+      "y": 2558,
+      "width": 400,
+      "height": 309
+    },
+    {
+      "id": "d39e8ac43789853b",
+      "type": "text",
+      "text": "**GTK (Group Temporal Key):** one shared key, handed to every device by the AP (encrypted under the PTK), used to encrypt **broadcast and multicast** traffic that all devices must read.\n\n**MIC (Message Integrity Code):** a short signature made with the PTK (KCK part) on handshake messages, proving the sender has the **correct key** and the message was **not changed**.",
+      "x": -5209,
+      "y": 832,
+      "width": 1031,
+      "height": 140
+    },
+    {
+      "id": "94039589348342d2",
+      "type": "file",
+      "file": "images/Pasted image 20261125103724.png",
+      "x": -5160,
+      "y": 392,
+      "width": 932,
+      "height": 389
+    },
+    {
+      "id": "793da8c2a09b3b2e",
+      "type": "text",
+      "text": "## Captive Portal\n\n|Point|Explanation|\n|---|---|\n|**What it is**|A login or agreement page that appears automatically after connecting to certain public Wi-Fi networks|\n|**Where seen**|Airports, hotels, cafes, flights, college Wi-Fi|\n|**Purpose**|Forces the user to log in, accept terms, enter a room number, or view an ad before getting real internet access|\n|**How it works**|The router blocks normal traffic and redirects any website request to its own login page, until the step is completed|\n|**Detection trick**|The device sends a test request to a known URL. If the expected response doesn't come back, it knows no real internet exists yet and opens the portal automatically|\n#### Security angle\n\n|Point|Explanation|\n|---|---|\n|**Often unencrypted**|Many captive portal networks are **open (no password)**, so traffic is unprotected over the air until an HTTPS site is reached|\n|**Spoofing risk**|An attacker can clone a captive portal page (like a fake hotel login) to steal credentials or card details|\n|**Related attack**|This is the basis of an **Evil Twin** attack, where a fake AP presents its own fake captive portal|",
+      "x": -4007,
+      "y": -2568,
+      "width": 636,
+      "height": 680
+    },
+    {
+      "id": "964cc0415606d690",
+      "type": "text",
+      "text": "#### Deauthentication\n\n| Point              | Explanation                                                                                 |\n| ------------------ | ------------------------------------------------------------------------------------------- |\n| **Type**           | Management frame                                                                            |\n| **Sent by**        | Either the station or the AP                                                                |\n| **When**           | When the connection must end                                                                |\n| **Meaning**        | \"This connection is over.\"                                                                  |\n| **Why it matters** | Not authenticated in WPA2, so an attacker can fake the AP's address and disconnect a client |\n| **Fix**            | Management Frame Protection (802.11w)                                                       |",
+      "x": 445,
+      "y": -2918,
+      "width": 443,
+      "height": 368
+    },
+    {
+      "id": "bdf5805168e969bf",
+      "type": "text",
+      "text": "| Field                | Section | Meaning                                          | Attacking angle                                                                        | Example from your scan                                                                       |\n| -------------------- | ------- | ------------------------------------------------ | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |\n| **BSSID**            | AP      | MAC address of the access point                  | Target identifier, used with `--bssid` for a focused capture                           | `BC:22:28:45:14:DC` (dlink-14DC)                                                             |\n| **PWR**              | Both    | Signal strength in dBm (closer to 0 is stronger) | Closer target = attack signal reaches it better                                        | `-50` (MADHAV 1 and MADHAV 2) are the closest; `-98` (Gadhiya) is too far to attack reliably |\n| **Beacons**          | AP      | Beacon frames received                           | High and rising = AP is live and stable to target                                      | `54` on dlink-14DC confirms a steady, real AP                                                |\n| **# Data**           | AP      | Data frames captured                             | High value = active users, better chance of catching real traffic or a handshake       | `0` on every AP row here means no active data traffic was seen yet                           |\n| **# /s**             | AP      | Data frames per second now                       | Shows live activity, useful to time an attack                                          | `0` on all rows means nothing is happening at this instant                                   |\n| **CH**               | AP      | Channel the AP uses                              | Needed to lock the radio with `-c` before any targeted capture                         | `CH 1` on dlink-14DC, so you would run `-c 1 --bssid BC:22:28:45:14:DC`                      |\n| **ENC/CIPHER/AUTH**  | AP      | Security type                                    | Decides which attack applies                                                           | `WPA2 CCMP PSK` on every row means handshake capture is the method here                      |\n| **ESSID**            | AP      | Network name                                     | Needed to clone it (rogue AP) or crack the password after capture                      | `ARJUN`, `Pramukh`, `MADHAV 1`                                                               |\n| **MANUFACTURER**     | AP      | Vendor from MAC                                  | Hints at device type, sometimes default settings                                       | `TP-Link`, `D-Link International`, `Nokia Solutions`                                         |\n| **`<length: 0>`**    | AP      | Hidden network                                   | Worth investigating, since hiding a name is not real protection                        | `92:03:2E:C8:4D:69`                                                                          |\n| **STATION**          | Client  | Client's MAC address                             | Identifies a specific device to target for deauth                                      | `9C:95:61:61:6C:48` connected to MADHAV 2                                                    |\n| **(not associated)** | Client  | Connected to nothing                             | Still reveals trusted network names through probing                                    | `24:D7:EB:DF:99:E8` and `24:D7:EB:DF:8B:80`                                                  |\n| **Rate**             | Client  | Data rate                                        | Low/odd rate shows a weak link, which may reconnect on its own                         | `1e- 1` on the MADHAV 2 client shows a weak uplink                                           |\n| **Lost**             | Client  | Frames missed from this client                   | High value = unstable connection, a good deauth candidate since it already drops often | `23` on the client probing `Mahir Textile`                                                   |\n| **Frames**           | Client  | Frames captured from this client                 | High value = active client, better capture chance                                      | `47` on the MADHAV 2 client, the most active one here                                        |\n| **Probes**           | Client  | Networks the client remembers                    | Reveals a name to clone for a rogue AP if no matching AP exists nearby                 | `Mahir Textile` and `Purv 4G`, requested by unassociated clients                             |",
+      "x": 4391,
+      "y": 2471,
+      "width": 919,
+      "height": 716
+    },
+    {
+      "id": "87dab8eaad1f30d2",
+      "type": "text",
+      "text": "#### Authentication\n\n|Point|Explanation|\n|---|---|\n|**Type**|Management frame|\n|**Sent by**|Station first, then the AP replies|\n|**When**|Step 1 of joining a network|\n|**Meaning**|\"Hello, I would like to join.\"|\n|**Result**|Station and AP recognise each other|",
+      "x": -646,
+      "y": -2879,
+      "width": 398,
+      "height": 291
+    },
+    {
+      "id": "56c6d6b3bc3d0bbc",
+      "type": "text",
+      "text": "|Security type|Deauthentication protected?|\n|---|---|\n|**Open (no password)**|No|\n|**WEP**|No|\n|**WPA**|No|\n|**WPA2**|No by default. Optional with 802.11w (often called \"PMF\" in router settings)|\n|**WPA3**|Yes, MFP is mandatory|",
+      "x": 1429,
+      "y": -2868,
+      "width": 440,
+      "height": 280
+    },
+    {
+      "id": "0278da0451dc412d",
+      "type": "text",
+      "text": "#### Association\n\n|Point|Explanation|\n|---|---|\n|**Type**|Management frame|\n|**Sent by**|Station first, then the AP replies|\n|**When**|Step 2 of joining, after authentication|\n|**Meaning**|\"Please register me as a member of your network.\"|\n|**Result**|Station is officially connected to the AP|",
+      "x": -136,
+      "y": -2968,
+      "width": 434,
+      "height": 297
+    },
+    {
+      "id": "d8b5a301befaf3cc",
+      "type": "text",
+      "text": "Sending a spoofed deauth needs crafting and injecting a raw 802.11 frame with a chosen source MAC, something **Managed mode** can't do since it only lets the card talk as itself through the OS network stack. **Monitor mode** gives direct access to raw frames, for both **capturing** (sniffing the air to get the handshake) and **injecting** (sending forged frames like the deauth). It also needs **injection support**, a separate hardware/driver capability, since not every monitor-capable card can inject. Enabled with `airmon-ng start wlan0`, which creates `wlan0mon`.",
+      "x": 2456,
+      "y": -2868,
+      "width": 650,
+      "height": 210
+    },
+    {
+      "id": "ed201cca78e07fa1",
+      "type": "text",
+      "text": "## PMK (Pairwise Master Key)\n\n|Point|Explanation|\n|---|---|\n|**Full form**|Pairwise Master Key|\n|**What it is**|The 256-bit master key calculated from the passphrase|\n|**How it's made**|Passphrase + SSID → PBKDF2 (4096 rounds) → PMK|\n|**Who has it**|The router and every device on the network have the **same PMK**|\n|**Where it is calculated**|Separately on each side. It **never crosses the air**|\n|**What it is used for**|Not used to encrypt data directly. It is the base for building the session key (**PTK**) in the 4-way handshake|\n|**Proof of passphrase**|Only the right passphrase gives the right PMK, so a correct handshake proves the passphrase is known|\n|**Wrong passphrase**|Different PMK, so the handshake fails|\n|**Key point**|The passphrase is never the key. It is the **input**, and the **PMK** is the key|\n|**Attack link**|An attacker guesses a passphrase, computes a trial PMK with the SSID, and checks it against the captured handshake|",
+      "x": -5203,
+      "y": -379,
+      "width": 640,
+      "height": 563
+    },
+    {
+      "id": "b5107ff2b0033315",
+      "type": "text",
+      "text": "## PBKDF2 (Password-Based Key Derivation Function 2)\n\n|Point|Explanation|\n|---|---|\n|**Full form**|Password-Based Key Derivation Function 2|\n|**What it is**|A function (a recipe) that turns a password into a strong key|\n|**Why needed**|The passphrase is human-typed text, not a proper key. It must be converted into a fixed-size, strong key|\n|**Input**|Passphrase + SSID (as salt)|\n|**Output**|256-bit PMK|\n|**Salt**|Extra input mixed in with the password. In WPA2, the **SSID** is the salt (here, \"Home-2G\")|\n|**Why salt**|The same passphrase on a differently named network gives a **different PMK**, so attackers cannot reuse one precomputed table for all networks|\n|**4096 iterations**|The hashing is repeated 4096 times, so one password check costs 4096 rounds of work|\n|**Why slow**|A device needs it only once per connection, so the delay is unnoticeable. An attacker guessing millions of passwords pays that cost on **every guess**|\n|**Deterministic**|Same passphrase + same SSID always gives the same output. This lets the router and device agree without talking|\n|**Where it runs**|Separately on the router and on each device. Nothing is sent over the air|",
+      "x": -5217,
+      "y": -1088,
+      "width": 667,
+      "height": 634
+    },
+    {
+      "id": "24164913d5ebc209",
+      "type": "text",
+      "text": "A hidden network just removes its **name** from beacons. Everything else (BSSID, channel, encryption, even the **name's length**) still leaks. So \"hidden\" gives almost no real protection.\n\n|Point|Explanation|\n|---|---|\n|**What cloaking does**|Removes the ESSID text from beacon frames|\n|**What it does NOT hide**|BSSID, channel, encryption type, and even the name's length|\n|**How it looks in airodump-ng**|ESSID shows `<length: 9>` instead of a name|\n|**Where the name still travels**|In connection frames (probe/association) when a client joins|\n#### The 2 ways to recover the name\n\n| Method      | When to use                      | Logic                                                                                   |\n| ----------- | -------------------------------- | --------------------------------------------------------------------------------------- |\n| **Passive** | If a client is already connected | Deauth the client → it reconnects → its probe/association request carries the real name |\n| **Active**  | If no client is connected        | Send guessed names (dictionary) → AP only replies when the guess is correct             |\n\n|Step|Command|Why|\n|---|---|---|\n|**1. Lock to target's channel**|`sudo iw dev wlan0mon set channel 11`|So the scan doesn't hop away|\n|**2. Guess the hidden name (active method)**|`sudo mdk4 wlan0mon p -t <BSSID> -f wordlist.txt`|`p` = probing mode, `-t` = target, `-f` = wordlist|\n|**3. Result**|mdk4 shows the matched name once the AP replies|Only the correct guess gets a response|",
+      "x": 2531,
+      "y": 2772,
+      "width": 780,
+      "height": 740
+    },
+    {
+      "id": "633f2ffa7b5c51dc",
+      "type": "text",
+      "text": "## Deauthentication Attack\n\n#### Why it's possible\n\nWPA2 (basic, without **802.11w/PMF**) does **not protect management frames**. Only **data frames** get encrypted, and only after the 4-way handshake completes. **Deauthentication is a management frame**, so it travels **in plain text with no signature**, and anyone can forge one. The receiver has no way to verify who really sent it; it only checks the source MAC address, which **can be faked (spoofed)**. This single flaw is what makes the whole attack possible.\n\n#### Who can send it\n\n|Direction|Real use case|Can be spoofed by attacker?|\n|---|---|---|\n|**AP → Client**|Router kicks off a device (e.g. misbehaving, or network full)|**Yes.** Attacker spoofs the AP's MAC (BSSID) as the source, sends to the client|\n|**Client → AP**|Device leaving the network properly (e.g. Wi-Fi turned off)|**Yes.** Attacker spoofs the client's MAC as the source, sends to the AP|\n\nDeauth is a **two-way mechanism**, and an attacker can **forge either direction**, because neither side verifies the sender.\n\n#### Default direction: `aireplay-ng -0`\n\n|Point|Explanation|\n|---|---|\n|**Default command**|`aireplay-ng --deauth 0 -a <BSSID> -c <client MAC> wlan0mon`|\n|**What it spoofs**|Source = AP's BSSID, Destination = client|\n|**Why this direction is chosen**|The goal is to **force the client to reconnect**, so the handshake happens again and can be captured|\n|**Can be broadcast too**|Omit `-c` to send to the broadcast address, deauthing **every client** on that AP at once|\n\n#### Reversed direction: client → AP\n\nYou can also swap the roles: source spoofed as the **client's MAC**, destination the **AP**.\n\n|Point|Explanation|\n|---|---|\n|**Possible?**|Yes, the frame format allows it|\n|**Does the AP accept it?**|Yes, the same flaw applies: the AP doesn't verify the sender either|\n|**Immediate effect**|The AP removes the client from its association table. The client itself does **not see this frame**, so it still believes it's connected|\n|**Why rarely used alone**|It doesn't force an **instant** reconnect. The client only notices once its traffic starts failing (no ACKs, timeouts), so it is slower and less reliable than the AP → Client direction|\n\n#### Does the handshake still get captured either way?\n\n**Yes, both directions eventually lead to a new handshake**, just at different speeds:\n\n|Direction|How it leads to a handshake|\n|---|---|\n|**AP → Client** (spoofed as AP)|Client sees \"disconnected by AP\" and **immediately** reconnects: probe, auth, association, then the 4-way handshake. Fast and reliable|\n|**Client → AP** (spoofed as client)|AP silently drops the client's traffic since it no longer recognizes it as associated. The client eventually notices the failures and **reassociates on its own**, producing a handshake. Slower, but still works|\n\n#### What real tools actually do\n\nIn practice, `aireplay-ng --deauth` doesn't rely on just one direction. Each burst normally sends **both**:\n\n1. A frame spoofed as **AP → Client**\n2. A frame spoofed as **Client → AP**\n\nThis forces the disconnection from **both sides at once**, making the reconnect faster and more reliable than using either direction alone.\n\n#### Summary\n\n|Point|Explanation|\n|---|---|\n|**Root cause**|Management frames are unauthenticated in basic WPA2|\n|**Can deauth be spoofed in both directions?**|Yes|\n|**Which is faster/more reliable?**|AP → Client, since the client reacts immediately|\n|**Which is slower but still works?**|Client → AP, since the client only notices once traffic starts failing|\n|**What real tools do**|Send **both directions together** for speed and reliability|\n|**Fix**|**802.11w (Protected Management Frames)** signs management frames, making this spoofing impossible. Optional in WPA2, mandatory in WPA3|\n\n**In one line:** deauth works in both directions because neither the client nor the AP verifies who sent the frame, so either side can be tricked into dropping the connection, forcing a reconnect and a fresh, capturable handshake.",
+      "x": 1311,
+      "y": -3511,
+      "width": 825,
+      "height": 552
+    },
+    {
+      "id": "f89e7b1bbb7d13a0",
+      "type": "text",
+      "text": "|Purpose|Command|\n|---|---|\n|**Deauth a specific client (forces reconnect, captures handshake)**|`aireplay-ng --deauth 0 -a <BSSID> -c <Client MAC> wlan0mon`|\n|**Deauth all clients on an AP (broadcast)**|`aireplay-ng --deauth 0 -a <BSSID> wlan0mon`|\n|**Send a limited number of deauth bursts (e.g. 10)**|`aireplay-ng --deauth 10 -a <BSSID> -c <Client MAC> wlan0mon`|\n|**Fake authentication (associate with AP when no client is connected)**|`aireplay-ng --fakeauth 0 -a <BSSID> -h <Your MAC> wlan0mon`|\n|**ARP replay attack (generate traffic to capture more IVs, for WEP)**|`aireplay-ng --arpreplay -b <BSSID> -h <Your MAC> wlan0mon`|\n|**Test injection capability of the card**|`aireplay-ng --test wlan0mon`|\n\n**Flags used above:** `-a` = BSSID (AP's MAC), `-c` = client MAC, `-h` = your card's MAC (spoofed as source), `0` = send continuously, a number = send that many bursts then stop.",
+      "x": 2431,
+      "y": -3455,
+      "width": 700,
+      "height": 440
+    },
+    {
+      "id": "bee268354866d711",
+      "type": "text",
+      "text": "```bash\n BSSID              PWR  Beacons    #Data, #/s  CH   MB   ENC CIPHER  AUTH ESSID\n\n F0:9F:C2:11:0A:24  -39      142        0    0  11   54e  WPA3 CCMP   SAE  Mgmt-WiFi\n F0:9F:C2:1A:CA:25  -41      138        4    0  11   54e  WPA3 CCMP   SAE  IT-Admin\n F0:9F:C2:6A:88:26  -37      151        0    0  11   54   OPN              <length:  9>\n 88:15:44:BC:FA:C1  -63       44        0    0  11   54   WPA2 CCMP   PSK  WIFI-JUAN\n```",
+      "x": 1551,
+      "y": 3089,
+      "width": 759,
+      "height": 204
+    },
+    {
+      "id": "604a6ea0b8b9d22f",
+      "type": "file",
+      "file": "images/Pasted image 20261123133222.png",
+      "x": 239,
+      "y": -3511,
+      "width": 855,
+      "height": 360
+    }
+  ],
+  "edges": [
+    {
+      "id": "0de6f40f166d9c2a",
+      "fromNode": "abf46b84cdee2a9c",
+      "fromSide": "bottom",
+      "toNode": "936db556680c9cf8",
+      "toSide": "top",
+      "label": "Attack"
+    },
+    {
+      "id": "3ee01994e952b118",
+      "fromNode": "bb05fe7badbcb375",
+      "fromSide": "bottom",
+      "toNode": "94039589348342d2",
+      "toSide": "top"
+    },
+    {
+      "id": "f92ba201ada07d8a",
+      "fromNode": "9df3b3ef54fba023",
+      "fromSide": "bottom",
+      "toNode": "e072422c7b82dc00",
+      "toSide": "top"
+    },
+    {
+      "id": "b38904267969d348",
+      "fromNode": "2ba3d7ab3bc391b6",
+      "fromSide": "right",
+      "toNode": "456a093c6af0ae5b",
+      "toSide": "left",
+      "label": "Commands"
+    },
+    {
+      "id": "865a1e7caf782c76",
+      "fromNode": "544b85f4f6798a8d",
+      "fromSide": "right",
+      "toNode": "bdf5805168e969bf",
+      "toSide": "left"
+    },
+    {
+      "id": "4edf00bd9156dfab",
+      "fromNode": "24164913d5ebc209",
+      "fromSide": "left",
+      "toNode": "bee268354866d711",
+      "toSide": "right",
+      "label": "Ex"
+    },
+    {
+      "id": "7df5fddac2edf8a8",
+      "fromNode": "2ba3d7ab3bc391b6",
+      "fromSide": "bottom",
+      "toNode": "24164913d5ebc209",
+      "toSide": "top",
+      "label": "Hidden (Cloaked) \nSSID"
+    },
+    {
+      "id": "a6167b5835c21478",
+      "fromNode": "2ba3d7ab3bc391b6",
+      "fromSide": "bottom",
+      "toNode": "544b85f4f6798a8d",
+      "toSide": "top",
+      "label": "Example"
+    },
+    {
+      "id": "ff39ebf67786d005",
+      "fromNode": "be9145829eb5e633",
+      "fromSide": "bottom",
+      "toNode": "78f631169d550f92",
+      "toSide": "top",
+      "label": "Monitor Mode"
+    },
+    {
+      "id": "f05ece03430f7419",
+      "fromNode": "5c452691c91fc691",
+      "fromSide": "top",
+      "toNode": "49c1a55e01d7bc47",
+      "toSide": "bottom"
+    },
+    {
+      "id": "a657fbc8f52d740a",
+      "fromNode": "be9145829eb5e633",
+      "fromSide": "left",
+      "toNode": "5c452691c91fc691",
+      "toSide": "right",
+      "label": "Revert Back\nto \nManaged Mode"
+    },
+    {
+      "id": "2129702e528138cc",
+      "fromNode": "b9113f6224584abe",
+      "fromSide": "bottom",
+      "toNode": "230e184494540551",
+      "toSide": "top",
+      "label": "Frame Captured"
+    },
+    {
+      "id": "e8f19c4aa8c809c6",
+      "fromNode": "042a3c036eb9ca09",
+      "fromSide": "bottom",
+      "toNode": "749bd38217f09dbf",
+      "toSide": "top",
+      "label": "3b"
+    },
+    {
+      "id": "7ca31f43264a64de",
+      "fromNode": "49c1a55e01d7bc47",
+      "fromSide": "bottom",
+      "toNode": "3e30ae12cd6569b8",
+      "toSide": "top",
+      "label": "Other Way"
+    },
+    {
+      "id": "7603aea6abc4bac2",
+      "fromNode": "042a3c036eb9ca09",
+      "fromSide": "bottom",
+      "toNode": "723b458c03673530",
+      "toSide": "top",
+      "label": "2b"
+    },
+    {
+      "id": "d9d2cb466240af55",
+      "fromNode": "b9113f6224584abe",
+      "fromSide": "bottom",
+      "toNode": "be9145829eb5e633",
+      "toSide": "top",
+      "label": "Commands"
+    },
+    {
+      "id": "b0d0aa8d88866de4",
+      "fromNode": "b9113f6224584abe",
+      "fromSide": "bottom",
+      "toNode": "2ba3d7ab3bc391b6",
+      "toSide": "left",
+      "label": "airodump-ng"
+    },
+    {
+      "id": "6cebde8773df12b0",
+      "fromNode": "042a3c036eb9ca09",
+      "fromSide": "left",
+      "toNode": "bfb60c693783cc93",
+      "toSide": "right",
+      "label": "1"
+    },
+    {
+      "id": "61450b662105fb89",
+      "fromNode": "042a3c036eb9ca09",
+      "fromSide": "bottom",
+      "toNode": "ed6ea7b1482ca889",
+      "toSide": "top",
+      "label": "2a"
+    },
+    {
+      "id": "3146197adb6bfcca",
+      "fromNode": "0696d35bd9873b1a",
+      "fromSide": "bottom",
+      "toNode": "49c1a55e01d7bc47",
+      "toSide": "top",
+      "label": "By Default In Managed Mode"
+    },
+    {
+      "id": "2765a11690226655",
+      "fromNode": "9fd8da2c40d10719",
+      "fromSide": "bottom",
+      "toNode": "b9113f6224584abe",
+      "toSide": "top",
+      "label": "Monitor Mode"
+    },
+    {
+      "id": "4f3dfe578514fa09",
+      "fromNode": "0b3df433febb901b",
+      "fromSide": "right",
+      "toNode": "c7adff47a5dc7916",
+      "toSide": "top",
+      "label": "4"
+    },
+    {
+      "id": "3396e8635294e5b7",
+      "fromNode": "0b3df433febb901b",
+      "fromSide": "bottom",
+      "toNode": "bac8090782d7770f",
+      "toSide": "top",
+      "label": "5"
+    },
+    {
+      "id": "c0923cb749e6163e",
+      "fromNode": "9fd8da2c40d10719",
+      "fromSide": "bottom",
+      "toNode": "96d56adbd686e03b",
+      "toSide": "top",
+      "label": "Master Mode"
+    },
+    {
+      "id": "20cf92c44b612efc",
+      "fromNode": "9fd8da2c40d10719",
+      "fromSide": "bottom",
+      "toNode": "0696d35bd9873b1a",
+      "toSide": "top",
+      "label": "Manage Mode"
+    },
+    {
+      "id": "ffed8be75d32d8b9",
+      "fromNode": "af14b56a5ddfd341",
+      "fromSide": "right",
+      "toNode": "5030074cfe7e0161",
+      "toSide": "left",
+      "label": "Example"
+    },
+    {
+      "id": "79f93da25c586535",
+      "fromNode": "9fd8da2c40d10719",
+      "fromSide": "bottom",
+      "toNode": "859ffab8f9cfe93e",
+      "toSide": "top",
+      "label": "Ad-Hoc Mode"
+    },
+    {
+      "id": "96827ea6c554cb42",
+      "fromNode": "2cb81b6615300d9f",
+      "fromSide": "bottom",
+      "toNode": "af14b56a5ddfd341",
+      "toSide": "top",
+      "label": "Wi-Fi Channels and Overlap"
+    },
+    {
+      "id": "de84e779a70358d1",
+      "fromNode": "0b3df433febb901b",
+      "fromSide": "right",
+      "toNode": "7f1af9316976a15c",
+      "toSide": "left",
+      "label": "3"
+    },
+    {
+      "id": "ec1aa580ce4baa09",
+      "fromNode": "0b3df433febb901b",
+      "fromSide": "top",
+      "toNode": "3b4663d428acb25b",
+      "toSide": "bottom",
+      "label": "1"
+    },
+    {
+      "id": "fb94393a500fa1d4",
+      "fromNode": "0b3df433febb901b",
+      "fromSide": "right",
+      "toNode": "c18d861bb81b5c50",
+      "toSide": "bottom",
+      "label": "2"
+    },
+    {
+      "id": "ce5aff77ab76f7f2",
+      "fromNode": "53dde23812240a87",
+      "fromSide": "right",
+      "toNode": "0b3df433febb901b",
+      "toSide": "left",
+      "label": "Capture"
+    },
+    {
+      "id": "cb267e4017e8c090",
+      "fromNode": "53dde23812240a87",
+      "fromSide": "top",
+      "toNode": "3275159e5947cac8",
+      "toSide": "bottom",
+      "label": "PTK"
+    },
+    {
+      "id": "33172a3773071f18",
+      "fromNode": "936db556680c9cf8",
+      "fromSide": "right",
+      "toNode": "53dde23812240a87",
+      "toSide": "left"
+    },
+    {
+      "id": "7018bf54b013b8cc",
+      "fromNode": "0941ff8546534d51",
+      "fromSide": "bottom",
+      "toNode": "9fd8da2c40d10719",
+      "toSide": "top"
+    },
+    {
+      "id": "b97af816fc039df0",
+      "fromNode": "94039589348342d2",
+      "fromSide": "right",
+      "toNode": "ad71091000377dd8",
+      "toSide": "left"
+    },
+    {
+      "id": "a1b8f6cef4f1c5a8",
+      "fromNode": "a80a80fed585b491",
+      "fromSide": "bottom",
+      "toNode": "ad71091000377dd8",
+      "toSide": "top"
+    },
+    {
+      "id": "d66509fa357595a7",
+      "fromNode": "8b2f21c0c2d4d21d",
+      "fromSide": "bottom",
+      "toNode": "b44f4a6f784ab1f1",
+      "toSide": "top",
+      "label": "Example"
+    },
+    {
+      "id": "98e98c9d4f2eef96",
+      "fromNode": "8b9152c338732abd",
+      "fromSide": "right",
+      "toNode": "0941ff8546534d51",
+      "toSide": "left",
+      "label": "Wifi Card"
+    },
+    {
+      "id": "f78de1a57b29ee1a",
+      "fromNode": "8b9152c338732abd",
+      "fromSide": "bottom",
+      "toNode": "2cb81b6615300d9f",
+      "toSide": "top",
+      "label": "Channels"
+    },
+    {
+      "id": "20e29a0e526ea52b",
+      "fromNode": "747495f02ac0a7e8",
+      "fromSide": "bottom",
+      "toNode": "838c595be168f969",
+      "toSide": "top",
+      "label": "Example"
+    },
+    {
+      "id": "410d8242f496aac0",
+      "fromNode": "5fcf8cfb2d479621",
+      "fromSide": "left",
+      "toNode": "9ef674f1d64bada7",
+      "toSide": "right"
+    },
+    {
+      "id": "cd9e43905925055e",
+      "fromNode": "a483c6c4db78bc01",
+      "fromSide": "left",
+      "toNode": "5fcf8cfb2d479621",
+      "toSide": "right",
+      "label": "WPA2 (2004)"
+    },
+    {
+      "id": "0983d0265602aaf1",
+      "fromNode": "a483c6c4db78bc01",
+      "fromSide": "bottom",
+      "toNode": "7dd015f9580921a2",
+      "toSide": "top",
+      "label": "WPA-3 (2018) "
+    },
+    {
+      "id": "2a737786671f67e0",
+      "fromNode": "293cffd2b6435f4b",
+      "fromSide": "bottom",
+      "toNode": "98226d382f8ad681",
+      "toSide": "top"
+    },
+    {
+      "id": "8e48da984998f1b3",
+      "fromNode": "9ef674f1d64bada7",
+      "fromSide": "left",
+      "toNode": "d93e80e3c02b947d",
+      "toSide": "right"
+    },
+    {
+      "id": "54327a7614e32064",
+      "fromNode": "d93e80e3c02b947d",
+      "fromSide": "top",
+      "toNode": "82c82a2f1e809301",
+      "toSide": "bottom",
+      "label": "Passphrase"
+    },
+    {
+      "id": "0818d16595050b96",
+      "fromNode": "b5107ff2b0033315",
+      "fromSide": "bottom",
+      "toNode": "ed201cca78e07fa1",
+      "toSide": "top",
+      "label": "PMK"
+    },
+    {
+      "id": "a472d5d05e35f1c2",
+      "fromNode": "8b9152c338732abd",
+      "fromSide": "right",
+      "toNode": "0e7da1264da61607",
+      "toSide": "left",
+      "label": "SSID"
+    },
+    {
+      "id": "f346410f8c88edde",
+      "fromNode": "8b9152c338732abd",
+      "fromSide": "right",
+      "toNode": "63d3c7c73395fdc3",
+      "toSide": "left",
+      "label": "BSSID"
+    },
+    {
+      "id": "cf5afaab46850315",
+      "fromNode": "8b9152c338732abd",
+      "fromSide": "left",
+      "toNode": "747495f02ac0a7e8",
+      "toSide": "right",
+      "label": "Router \nVs \nAP\nVs\nStation"
+    },
+    {
+      "id": "360ef59607b09c0a",
+      "fromNode": "8b9152c338732abd",
+      "fromSide": "top",
+      "toNode": "36f30cc2df7bbd72",
+      "toSide": "bottom",
+      "label": "Frames"
+    },
+    {
+      "id": "f9d7a5c5cc5b36e5",
+      "fromNode": "8b9152c338732abd",
+      "fromSide": "right",
+      "toNode": "983eabc7462eec44",
+      "toSide": "left",
+      "label": "ESSID"
+    },
+    {
+      "id": "0a26a29286f222d8",
+      "fromNode": "747495f02ac0a7e8",
+      "fromSide": "left",
+      "toNode": "26cda687788b49dd",
+      "toSide": "right"
+    },
+    {
+      "id": "db5b2807cc026cea",
+      "fromNode": "8b2f21c0c2d4d21d",
+      "fromSide": "right",
+      "toNode": "293cffd2b6435f4b",
+      "toSide": "left",
+      "label": "IMP"
+    },
+    {
+      "id": "c78596a0a0c062e9",
+      "fromNode": "63d3c7c73395fdc3",
+      "fromSide": "right",
+      "toNode": "8b2f21c0c2d4d21d",
+      "toSide": "left",
+      "label": "Basic Service Set Identifier"
+    },
+    {
+      "id": "d5c13fb32f8364a5",
+      "fromNode": "0e7da1264da61607",
+      "fromSide": "right",
+      "toNode": "8b2f21c0c2d4d21d",
+      "toSide": "left",
+      "label": "Service Set Identifier"
+    },
+    {
+      "id": "16e0c7fb5c4ff82c",
+      "fromNode": "a483c6c4db78bc01",
+      "fromSide": "left",
+      "toNode": "02313ab7baae64eb",
+      "toSide": "right",
+      "label": "WPA (2003)"
+    },
+    {
+      "id": "63ec456d77c48cdc",
+      "fromNode": "82c82a2f1e809301",
+      "fromSide": "left",
+      "toNode": "6dfeeb7fa3cfd470",
+      "toSide": "right"
+    },
+    {
+      "id": "7a484c1ae8dff650",
+      "fromNode": "6dfeeb7fa3cfd470",
+      "fromSide": "left",
+      "toNode": "b5107ff2b0033315",
+      "toSide": "right"
+    },
+    {
+      "id": "74eecdbc1bd22c74",
+      "fromNode": "41783c8d373d65d4",
+      "fromSide": "left",
+      "toNode": "6dfeeb7fa3cfd470",
+      "toSide": "right"
+    },
+    {
+      "id": "2bbf9135cc6e01e2",
+      "fromNode": "26cda687788b49dd",
+      "fromSide": "left",
+      "toNode": "a483c6c4db78bc01",
+      "toSide": "right"
+    },
+    {
+      "id": "9ec8302460c3860c",
+      "fromNode": "a483c6c4db78bc01",
+      "fromSide": "left",
+      "toNode": "47ebeaa3bc13dfce",
+      "toSide": "right",
+      "label": "WEP (1997)"
+    },
+    {
+      "id": "45933d9dfc817b01",
+      "fromNode": "983eabc7462eec44",
+      "fromSide": "bottom",
+      "toNode": "0e7da1264da61607",
+      "toSide": "top",
+      "label": "Same (Close)"
+    },
+    {
+      "id": "5b2aea6ef2f9420f",
+      "fromNode": "36f30cc2df7bbd72",
+      "fromSide": "top",
+      "toNode": "12d26cd989e31f5c",
+      "toSide": "bottom",
+      "label": "MF"
+    },
+    {
+      "id": "1f30f009c872cd2a",
+      "fromNode": "36f30cc2df7bbd72",
+      "fromSide": "top",
+      "toNode": "24aa130b15a3d06d",
+      "toSide": "bottom",
+      "label": "CF"
+    },
+    {
+      "id": "9c19dc2e63f0eab0",
+      "fromNode": "36f30cc2df7bbd72",
+      "fromSide": "top",
+      "toNode": "0884399362512f42",
+      "toSide": "bottom",
+      "label": "DF"
+    },
+    {
+      "id": "f60efce0d00d8d4e",
+      "fromNode": "12d26cd989e31f5c",
+      "fromSide": "left",
+      "toNode": "9bbe739fb7de668f",
+      "toSide": "right",
+      "label": "Probe RES"
+    },
+    {
+      "id": "ed2c86bbecf3e2fd",
+      "fromNode": "12854fe511d161ba",
+      "fromSide": "bottom",
+      "toNode": "a1aa30bdc284c659",
+      "toSide": "top",
+      "label": "3a"
+    },
+    {
+      "id": "ac15a91fa2cb656d",
+      "fromNode": "12854fe511d161ba",
+      "fromSide": "right",
+      "toNode": "d964de9ad09cc803",
+      "toSide": "left",
+      "label": "2"
+    },
+    {
+      "id": "3f683ac64f905737",
+      "fromNode": "0818a3cc27c7fdb6",
+      "fromSide": "left",
+      "toNode": "cd677411afef8634",
+      "toSide": "right",
+      "label": "Knowing Wifi"
+    },
+    {
+      "id": "03066bc70679bfb8",
+      "fromNode": "12d26cd989e31f5c",
+      "fromSide": "left",
+      "toNode": "0818a3cc27c7fdb6",
+      "toSide": "right",
+      "label": "Probe REQ"
+    },
+    {
+      "id": "cdd294411e8d4960",
+      "fromNode": "24aa130b15a3d06d",
+      "fromSide": "top",
+      "toNode": "120a37e79cd3fa24",
+      "toSide": "bottom",
+      "label": "RTS"
+    },
+    {
+      "id": "fffba166a7fe6950",
+      "fromNode": "24aa130b15a3d06d",
+      "fromSide": "top",
+      "toNode": "6e59fb20e430c444",
+      "toSide": "bottom",
+      "label": "CTS"
+    },
+    {
+      "id": "3f2ebb3a12b7f9b2",
+      "fromNode": "24aa130b15a3d06d",
+      "fromSide": "top",
+      "toNode": "ebc4e1a926c69132",
+      "toSide": "bottom",
+      "label": "ACK"
+    },
+    {
+      "id": "0ad53557833ec78e",
+      "fromNode": "12d26cd989e31f5c",
+      "fromSide": "left",
+      "toNode": "f568bfb0171de77b",
+      "toSide": "right",
+      "label": "Becons"
+    },
+    {
+      "id": "a4ccf7087fcafbc7",
+      "fromNode": "12d26cd989e31f5c",
+      "fromSide": "top",
+      "toNode": "37f12047bbf9bad2",
+      "toSide": "bottom",
+      "label": "AAD"
+    },
+    {
+      "id": "6bec645f6e267ab3",
+      "fromNode": "cd677411afef8634",
+      "fromSide": "bottom",
+      "toNode": "4877b60ab983f0f5",
+      "toSide": "top"
+    },
+    {
+      "id": "eed7b8eb866ad4ec",
+      "fromNode": "12854fe511d161ba",
+      "fromSide": "bottom",
+      "toNode": "c71f35642bf854e2",
+      "toSide": "top",
+      "label": "3b"
+    },
+    {
+      "id": "7911975112ca3605",
+      "fromNode": "f568bfb0171de77b",
+      "fromSide": "left",
+      "toNode": "cd677411afef8634",
+      "toSide": "right",
+      "label": "Knowing Wifi"
+    },
+    {
+      "id": "76de58a30acb73d9",
+      "fromNode": "12854fe511d161ba",
+      "fromSide": "right",
+      "toNode": "52271c3747d0a5b9",
+      "toSide": "left",
+      "label": "1"
+    },
+    {
+      "id": "16d25f8d2efd98e8",
+      "fromNode": "56c6d6b3bc3d0bbc",
+      "fromSide": "right",
+      "toNode": "12854fe511d161ba",
+      "toSide": "left",
+      "label": "Deauth\nAttack\nSteps"
+    },
+    {
+      "id": "d5dd83b5c57dfb62",
+      "fromNode": "37f12047bbf9bad2",
+      "fromSide": "top",
+      "toNode": "87dab8eaad1f30d2",
+      "toSide": "bottom",
+      "label": "Authentication"
+    },
+    {
+      "id": "eb644b73e21b07ab",
+      "fromNode": "37f12047bbf9bad2",
+      "fromSide": "top",
+      "toNode": "0278da0451dc412d",
+      "toSide": "bottom",
+      "label": "Association"
+    },
+    {
+      "id": "a9663a923bc8b2dc",
+      "fromNode": "37f12047bbf9bad2",
+      "fromSide": "top",
+      "toNode": "964cc0415606d690",
+      "toSide": "bottom",
+      "label": "Deauthentication"
+    },
+    {
+      "id": "8bde33dfd108d131",
+      "fromNode": "964cc0415606d690",
+      "fromSide": "right",
+      "toNode": "56c6d6b3bc3d0bbc",
+      "toSide": "left",
+      "label": "Others Which\nDid not Support\nNon Autentication"
+    },
+    {
+      "id": "ee8d4c7a399d624e",
+      "fromNode": "964cc0415606d690",
+      "fromSide": "top",
+      "toNode": "604a6ea0b8b9d22f",
+      "toSide": "bottom",
+      "label": "Reason of \nDeauth Attack"
+    },
+    {
+      "id": "226a4453496761d5",
+      "fromNode": "964cc0415606d690",
+      "fromSide": "right",
+      "toNode": "633f2ffa7b5c51dc",
+      "toSide": "left",
+      "label": "De-auth"
+    },
+    {
+      "id": "fe54713c2394e6c8",
+      "fromNode": "633f2ffa7b5c51dc",
+      "fromSide": "right",
+      "toNode": "d8b5a301befaf3cc",
+      "toSide": "left",
+      "label": "Wifi Card\nMode ?"
+    },
+    {
+      "id": "e20529d6154f10bb",
+      "fromNode": "633f2ffa7b5c51dc",
+      "fromSide": "right",
+      "toNode": "f89e7b1bbb7d13a0",
+      "toSide": "left",
+      "label": "Some\nCommands"
+    }
+  ]
+}
