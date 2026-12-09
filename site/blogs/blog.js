@@ -231,6 +231,8 @@ function render() {
   if (data.ghError) main.append(make("p", "kb-muted", `GitHub sync warning: ${data.ghError} (showing cached/local notes)`));
 
   if (view === "branch") {
+    const br = bm.get(activeBranch);
+    if (!br) return go("");
     const brPosts = posts.filter((p) => p.branch === br.id);
     if (!brPosts.length) return go("");
     document.title = `${br.name} — NIRVANA`;
@@ -238,10 +240,9 @@ function render() {
     const back = make("button", "kb-link", "← Home");
     back.type = "button";
     back.addEventListener("click", () => go(""));
-    const brPosts = posts.filter((p) => p.branch === br.id);
     crumb.append(back, make("span", "kb-meta-right", `${brPosts.length} note${brPosts.length === 1 ? "" : "s"}`));
     main.append(crumb, make("h1", "kb-h1", br.name), make("p", "kb-lead", br.desc));
-    main.append(brPosts.length ? buildDateList(brPosts) : make("p", "kb-muted", `No notes in ${br.name} yet.`));
+    main.append(buildDateList(brPosts));
   } else if (view === "notes") {
     document.title = `All Notes — NIRVANA`;
     const head = make("section", "kb-hero");
