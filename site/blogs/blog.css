@@ -860,16 +860,20 @@ html.is-canvas-full body {
   position: absolute;
   left: 4px;
   bottom: calc(100% + 10px);
+  max-width: calc(100% / var(--cv-label-scale, 1) - 8px);
+  box-sizing: border-box;
   transform-origin: left bottom;
   transform: scale(var(--cv-label-scale, 1));
-  padding: 5px 14px;
+  padding: 4px 12px;
   border-radius: 7px;
   border: 1px solid color-mix(in srgb, var(--node-color, var(--dim)) 44%, transparent);
   background: color-mix(in srgb, var(--node-color, var(--dim)) 22%, var(--bg));
   color: var(--ink);
-  font: 700 20px/26px "Plex Mono", ui-monospace, monospace;
+  font: 700 18px/24px "Plex Mono", ui-monospace, monospace;
   letter-spacing: -0.01em;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
 }
 

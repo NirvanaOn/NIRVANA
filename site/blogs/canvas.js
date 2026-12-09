@@ -475,7 +475,7 @@ export function renderCanvas(canvasData, { baseDir = "", assetMap = null } = {})
 
   function applyTransform() {
     stage.style.transform = `translate3d(${state.tx}px, ${state.ty}px, 0) scale(${state.scale})`;
-    const labelScale = Math.max(1, Math.min(2.6, 0.72 / Math.max(0.1, state.scale)));
+    const labelScale = Math.max(1, Math.min(1.85, 0.55 / Math.max(0.1, state.scale)));
     viewport.style.setProperty("--cv-label-scale", labelScale.toFixed(3));
     const gridStep = Math.max(12, 24 * state.scale);
     viewport.style.backgroundSize = `${gridStep}px ${gridStep}px`;
