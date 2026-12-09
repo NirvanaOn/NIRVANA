@@ -77,7 +77,7 @@
    "slug": "kali-commands-cyber-security",
    "type": "md",
    "branch": "linux",
-   "title": "Kaal’s Command Codex: Linux Commands for Cyber Security",
+   "title": "Kali Commands : Linux Commands for Cyber Security",
    "date": "2026-12-09",
    "readTime": "34 min",
    "tags": [
@@ -103,18 +103,16 @@
    "summary": "My personal Kali setup with i3, Alacritty, zsh and a purple theme, in the order it is applied."
   },
   {
-   "slug": "pentest-field-notes",
+   "slug": "test",
    "type": "md",
-   "branch": "linux",
-   "title": "Linux PrivEsc & TTY Stabilization",
-   "date": "2026-12-08",
-   "readTime": "4 min",
+   "branch": "web",
+   "title": "Test",
+   "date": "2026-12-09",
+   "readTime": "1 min",
    "tags": [
-    "linux",
-    "privesc",
-    "shells"
+    "web"
    ],
-   "summary": "Repeatable workflow from catching a raw shell to full PTY stabilization, SUID/capabilities checks, and LinPEAS."
+   "summary": ""
   }
  ]
 }

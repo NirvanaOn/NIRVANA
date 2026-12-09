@@ -40,9 +40,12 @@
       <h2 class="blog-h2">2. Create the new user</h2>
       <div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">bash</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code>sudo useradd kaal
 sudo usermod -aG sudo kaal</code></pre></div>
-      <h2 class="blog-h2">3. Fix the hostname</h2>
-      <p class="blog-p">Edit the hosts file and change the entry for kali to kaal at 127.0.1.1.</p>
-      <div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">bash</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code>sudo nano /etc/hosts</code></pre></div>
+      <h2 class="blog-h2">3. Change the hostname</h2>
+      <div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">code</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code>sudo hostnamectl set-hostname kaal</code></pre></div>
+      <p class="blog-p">Then edit the hosts file:</p>
+      <div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">code</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code>sudo nano /etc/hosts</code></pre></div>
+      <p class="blog-p">Change the entry of <code class="md-inline-code">kali</code> to <code class="md-inline-code">kaal</code> at <code class="md-inline-code">127.0.1.1</code>:</p>
+      <div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">code</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code>127.0.1.1    kaal</code></pre></div>
       <h2 class="blog-h2">4. Set the timezone</h2>
       <div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">bash</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code>sudo timedatectl set-timezone Asia/Kolkata</code></pre></div>
       <h2 class="blog-h2">5. Install the base setup</h2>
