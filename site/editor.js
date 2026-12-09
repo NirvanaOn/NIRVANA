@@ -348,7 +348,7 @@ function calendarBlock() {
 }
 
 function aboutSpec() {
-  const posts = blogsData?.posts || [];
+  const posts = blogsData?.items || blogsData?.posts || [];
   const cmdCount = (commandsData?.categories || []).reduce((n, c) => n + (c.sections || []).reduce((m, s) => m + (s.commands?.length || 0), 0), 0);
   return {
     cwd: "~",
@@ -787,7 +787,7 @@ function openBlogsPage(sub = "") {
 }
 
 function blogsSpec() {
-  const posts = blogsData?.posts || [];
+  const posts = blogsData?.items || blogsData?.posts || [];
   const branches = blogsData?.branches || [];
   return {
     cwd: "~/blogs",
@@ -862,7 +862,7 @@ function barView(entry) {
   }
   if (entry.kind === "themes") return [["THEMES", String(themes.length)], ["BUILT-IN", String(themes.filter((theme) => theme.included).length)]];
   if (entry.kind === "blogs") {
-    const posts = blogsData?.posts || [];
+    const posts = blogsData?.items || blogsData?.posts || [];
     const branches = blogsData?.branches || [];
     return [["NOTES", String(posts.length)], ["BRANCHES", String(branches.length)], ["ROUTE", "#blogs"]];
   }
@@ -878,7 +878,7 @@ function barView(entry) {
   if (entry.kind === "stack") return [["LANGS", String(stack.languages.length)], ["TOOLS", String(stack.tools.length)], ["AI", String(stack.ai?.length ?? 0)]];
   if (hasOwnGitHub) return [["REPOS", fmt(snapshot.stars.repositoryCount)], ["STARS", fmt(snapshot.stars.total)], ["FOLLOWERS", fmt(snapshot.followers)]];
   const cmdCount = (commandsData?.categories || []).reduce((n, c) => n + (c.sections || []).reduce((m, s) => m + (s.commands?.length || 0), 0), 0);
-  return [["POSTS", String((blogsData?.posts || []).length)], ["COMMANDS", String(cmdCount)], ["THEMES", String(themes.length)]];
+  return [["POSTS", String((blogsData?.items || blogsData?.posts || []).length)], ["COMMANDS", String(cmdCount)], ["THEMES", String(themes.length)]];
 }
 
 function open(entry, sub = "") {
@@ -934,7 +934,7 @@ function open(entry, sub = "") {
     terminal.show(moreSpec());
     cleanup = () => terminal.destroy();
   } else if (entry.kind === "blogs") {
-    const posts = blogsData?.posts || [];
+    const posts = blogsData?.items || blogsData?.posts || [];
     winbar.textContent = `blogs/ — ${posts.length} post${posts.length === 1 ? "" : "s"}`;
     tabFile.textContent = "/blogs/";
     terminal.show(blogsSpec());

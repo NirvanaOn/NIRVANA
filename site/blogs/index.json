@@ -69,6 +69,19 @@
  },
  "items": [
   {
+   "slug": "ad-poisoning",
+   "branch": "active-directory",
+   "title": "Active Directory — Poisoning & Relay Attacks",
+   "date": "2026-12-09",
+   "readTime": "5 min",
+   "tags": [
+    "active-directory",
+    "ntlm",
+    "responder"
+   ],
+   "summary": "LLMNR/NBT-NS/mDNS poisoning with Responder and NTLM relaying via Impacket ntlmrelayx."
+  },
+  {
    "slug": "kali-setup-kaal",
    "branch": "linux",
    "title": "Kali Linux Setup Guide (kaal)",
@@ -85,29 +98,16 @@
    "summary": "My personal Kali setup with i3, Alacritty, zsh and a purple theme, in the order it is applied."
   },
   {
-   "slug": "ad-poisoning",
-   "branch": "active-directory",
-   "title": "Active Directory — Poisoning & Relay Attacks",
+   "slug": "welcome-nirvana",
+   "branch": "tradecraft",
+   "title": "NIRVANA — Setup & Publishing Notes",
    "date": "2026-12-09",
-   "readTime": "5 min",
+   "readTime": "2 min",
    "tags": [
-    "active-directory",
-    "ntlm",
-    "responder"
+    "meta",
+    "workflow"
    ],
-   "summary": "LLMNR/NBT-NS/mDNS poisoning with Responder and NTLM relaying via Impacket ntlmrelayx."
-  },
-  {
-   "slug": "xss-notes",
-   "branch": "web",
-   "title": "Cross Site Scripting (XSS) Context Notes",
-   "date": "2026-12-07",
-   "readTime": "3 min",
-   "tags": [
-    "web",
-    "xss"
-   ],
-   "summary": "Context-aware payloads across HTML body, attributes, JS strings, and DOM sinks."
+   "summary": "How notes and branches are organized in NIRVANA: modular JSON files, deep links, and instant search."
   },
   {
    "slug": "pentest-field-notes",
@@ -121,6 +121,18 @@
     "shells"
    ],
    "summary": "Repeatable workflow from catching a raw shell to full PTY stabilization, SUID/capabilities checks, and LinPEAS."
+  },
+  {
+   "slug": "xss-notes",
+   "branch": "web",
+   "title": "Cross Site Scripting (XSS) Context Notes",
+   "date": "2026-12-07",
+   "readTime": "3 min",
+   "tags": [
+    "web",
+    "xss"
+   ],
+   "summary": "Context-aware payloads across HTML body, attributes, JS strings, and DOM sinks."
   },
   {
    "slug": "nmap-rotation",
@@ -146,18 +158,6 @@
     "mobile"
    ],
    "summary": "Attaching Frida over ADB, bypassing root/SSL checks, and inspecting runtime method calls."
-  },
-  {
-   "slug": "welcome-nirvana",
-   "branch": "tradecraft",
-   "title": "NIRVANA — Setup & Publishing Notes",
-   "date": "2026-12-09",
-   "readTime": "2 min",
-   "tags": [
-    "meta",
-    "workflow"
-   ],
-   "summary": "How notes and branches are organized in NIRVANA: modular JSON files, deep links, and instant search."
   }
  ]
 }

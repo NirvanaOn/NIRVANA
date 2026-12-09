@@ -6,6 +6,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseFrontmatter, extractTitle, extractSummary, estimateReadTime, resolveUrl } from "../site/blogs/md.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CONFIG = JSON.parse(fs.readFileSync(path.join(ROOT, "portfolio.config.json"), "utf8"));
@@ -358,15 +359,171 @@ write("site/content.json", {
 });
 write("themes.json", { source: "built-in palettes", snapshot: TODAY, themes });
 
-// ---------- 7. Static HTML pages for each blog post ----------
+// ---------- 7. Static HTML pages for each blog post + notes/**/*.md ----------
+function walkMarkdown(dir, base = dir) {
+  if (!fs.existsSync(dir)) return [];
+  const out = [];
+  for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (ent.name.startsWith(".")) continue;
+    const full = path.join(dir, ent.name);
+    if (ent.isDirectory()) {
+      out.push(...walkMarkdown(full, base));
+    } else if (ent.isFile() && /\.md$/i.test(ent.name)) {
+      const rel = path.relative(base, full).replace(/\\/g, "/");
+      if (/^readme\.md$/i.test(rel)) continue;
+      out.push({ full, rel });
+    }
+  }
+  return out;
+}
+
+function renderMarkdownHtml(body, { baseDir = "", skipFirstH1 = true, esc }) {
+  const inlineHtml = (text) => {
+    const re = /(`[^`]+`)|(\*\*[^*]+\*\*)|(\*[^*]+\*)|(!\[[^\]]*\]\([^)]+\))|(\[[^\]]+\]\([^)]+\))/g;
+    let out = "";
+    let last = 0;
+    let m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) out += esc(text.slice(last, m.index));
+      const tok = m[0];
+      if (m[1]) {
+        out += `<code class="md-inline-code">${esc(tok.slice(1, -1))}</code>`;
+      } else if (m[2]) {
+        out += `<strong>${esc(tok.slice(2, -2))}</strong>`;
+      } else if (m[3]) {
+        out += `<em>${esc(tok.slice(1, -1))}</em>`;
+      } else if (m[4]) {
+        const im = /^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)$/.exec(tok);
+        const src = im ? resolveUrl(im[2], baseDir) : "";
+        out += src ? `<img class="blog-inline-img" src="${esc(src)}" alt="${esc(im[1])}" loading="lazy">` : esc(tok);
+      } else if (m[5]) {
+        const lm = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(tok);
+        const href = lm ? resolveUrl(lm[2], baseDir) : "";
+        if (lm && href) {
+          const ext = /^https?:\/\//i.test(href) ? ` target="_blank" rel="noopener noreferrer"` : "";
+          out += `<a class="kb-link" href="${esc(href)}"${ext}>${esc(lm[1])}</a>`;
+        } else {
+          out += esc(tok);
+        }
+      }
+      last = m.index + tok.length;
+    }
+    if (last < text.length) out += esc(text.slice(last));
+    return out;
+  };
+
+  const lines = String(body || "").replace(/\r\n/g, "\n").split("\n");
+  const out = [];
+  let skippedH1 = false;
+  let i = 0;
+
+  while (i < lines.length) {
+    const trimmed = lines[i].trim();
+    if (!trimmed) {
+      i++;
+      continue;
+    }
+
+    if (trimmed.startsWith("```")) {
+      const lang = trimmed.slice(3).trim() || "code";
+      const codeLines = [];
+      i++;
+      while (i < lines.length && !lines[i].trim().startsWith("```")) {
+        codeLines.push(lines[i]);
+        i++;
+      }
+      if (i < lines.length) i++;
+      out.push(`<div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">${esc(lang)}</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code>${esc(codeLines.join("\n"))}</code></pre></div>`);
+      continue;
+    }
+
+    if (/^(-{3,}|\*{3,}|_{3,})$/.test(trimmed)) {
+      out.push(`<hr class="blog-hr">`);
+      i++;
+      continue;
+    }
+
+    const hm = /^(#{1,4})\s+(.+)$/.exec(trimmed);
+    if (hm) {
+      const level = hm[1].length;
+      if (level === 1 && skipFirstH1 && !skippedH1) {
+        skippedH1 = true;
+        i++;
+        continue;
+      }
+      const tag = level <= 2 ? "h2" : "h3";
+      const cls = level <= 2 ? "blog-h2" : "blog-h3";
+      out.push(`<${tag} class="${cls}">${inlineHtml(hm[2].trim())}</${tag}>`);
+      i++;
+      continue;
+    }
+
+    const im = /^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$/.exec(trimmed);
+    if (im) {
+      const src = resolveUrl(im[2], baseDir);
+      if (src) {
+        const cap = im[3] || im[1];
+        out.push(`<figure class="blog-figure"><img src="${esc(src)}" alt="${esc(im[1] || "")}" loading="lazy">${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`);
+      }
+      i++;
+      continue;
+    }
+
+    if (trimmed.startsWith("|") && i + 1 < lines.length && /^\|?[\s:|-]+\|[\s:|-]*$/.test(lines[i + 1].trim())) {
+      const splitRow = (r) => r.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+      const headers = splitRow(trimmed);
+      i += 2;
+      const rows = [];
+      while (i < lines.length && lines[i].trim().startsWith("|")) {
+        rows.push(splitRow(lines[i]));
+        i++;
+      }
+      const ths = headers.map((h) => `<th>${inlineHtml(h)}</th>`).join("");
+      const trs = rows.map((r) => `<tr>${r.map((c) => `<td>${inlineHtml(c)}</td>`).join("")}</tr>`).join("");
+      out.push(`<div class="blog-table-wrap"><table class="blog-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`);
+      continue;
+    }
+
+    if (trimmed.startsWith(">")) {
+      const qLines = [];
+      while (i < lines.length && lines[i].trim().startsWith(">")) {
+        qLines.push(lines[i].trim().replace(/^>\s?/, ""));
+        i++;
+      }
+      out.push(`<blockquote class="blog-quote">${inlineHtml(qLines.join(" "))}</blockquote>`);
+      continue;
+    }
+
+    if (/^([-*]|\d+\.)\s+/.test(trimmed)) {
+      const ordered = /^\d+\.\s+/.test(trimmed);
+      const tag = ordered ? "ol" : "ul";
+      const items = [];
+      while (i < lines.length && /^([-*]|\d+\.)\s+/.test(lines[i].trim())) {
+        items.push(`<li>${inlineHtml(lines[i].trim().replace(/^([-*]|\d+\.)\s+/, ""))}</li>`);
+        i++;
+      }
+      out.push(`<${tag} class="blog-ul">${items.join("")}</${tag}>`);
+      continue;
+    }
+
+    const pLines = [];
+    while (i < lines.length) {
+      const t = lines[i].trim();
+      if (!t || t.startsWith("#") || t.startsWith("```") || t.startsWith(">") || /^!\[.*\]\(.*\)$/.test(t) || /^([-*]|\d+\.)\s+/.test(t) || /^(-{3,}|\*{3,}|_{3,})$/.test(t)) break;
+      pLines.push(t);
+      i++;
+    }
+    out.push(`<p class="blog-p">${inlineHtml(pLines.join(" "))}</p>`);
+  }
+
+  return out.join("\n      ");
+}
+
 function buildBlogPages() {
   const indexPath = path.join(ROOT, "site/blogs/index.json");
   if (!fs.existsSync(indexPath)) return 0;
   const idx = readJson("site/blogs/index.json");
-  if (CONFIG.notesRepo) {
-    idx.notesRepo = CONFIG.notesRepo;
-    write("site/blogs/index.json", idx);
-  }
+  if (CONFIG.notesRepo) idx.notesRepo = CONFIG.notesRepo;
   const branches = new Map((idx.branches || []).map((b) => [b.id, b]));
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const fmtDate = (iso) => {
@@ -376,24 +533,13 @@ function buildBlogPages() {
   const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const siteTitle = esc(ID.domain || "NIRVANA");
   const author = esc(ID.name || "KAAL");
-  let count = 0;
 
-  const postsList = [];
+  const allPosts = new Map();
+
   for (const postSlug of idx.posts || []) {
     const postFile = `site/blogs/${postSlug}.json`;
     if (!fs.existsSync(path.join(ROOT, postFile))) continue;
     const post = readJson(postFile);
-    postsList.push({
-      slug: post.slug,
-      branch: post.branch,
-      title: post.title,
-      date: post.date || "",
-      readTime: post.readTime || "",
-      tags: post.tags || [],
-      summary: post.summary || "",
-    });
-    const br = branches.get(post.branch);
-    const tagsHtml = (post.tags || []).map((t) => `<span class="blog-tag">#${esc(t)}</span>`).join("");
     const bodyHtml = (post.blocks || [])
       .map((b) => {
         if (b.type === "h2") return `<h2 class="blog-h2">${esc(b.text)}</h2>`;
@@ -405,6 +551,54 @@ function buildBlogPages() {
         return "";
       })
       .join("\n      ");
+    allPosts.set(post.slug, { ...post, bodyHtml });
+  }
+
+  for (const mdFile of walkMarkdown(path.join(ROOT, "notes"))) {
+    const raw = fs.readFileSync(mdFile.full, "utf8");
+    const { meta, body } = parseFrontmatter(raw);
+    const parts = mdFile.rel.split("/");
+    const fileBase = parts[parts.length - 1].replace(/\.md$/i, "");
+    const folder = parts.length > 1 ? parts[0].toLowerCase() : "tradecraft";
+    const branchId = slug(meta.branch || folder) || "tradecraft";
+    const postSlug = slug(meta.slug || fileBase);
+    if (!postSlug) continue;
+    const stat = fs.statSync(mdFile.full);
+    const fallbackDate = stat.mtime.toISOString().slice(0, 10);
+    const dirRel = parts.slice(0, -1).join("/");
+    const baseDir = dirRel ? `/notes/${dirRel}` : "/notes";
+    const title = extractTitle(body, meta, fileBase);
+    const summary = extractSummary(body, meta);
+    const readTime = meta.readTime || estimateReadTime(body);
+    const tags = Array.isArray(meta.tags) ? meta.tags : meta.tags ? [meta.tags] : [branchId];
+    const date = meta.date || fallbackDate;
+    if (!branches.has(branchId)) {
+      const name = branchId.replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+      const brObj = { id: branchId, name, desc: "Markdown field notes." };
+      branches.set(branchId, brObj);
+      idx.branches.push(brObj);
+    }
+    const bodyHtml = renderMarkdownHtml(body, { baseDir, skipFirstH1: true, esc });
+    allPosts.set(postSlug, { slug: postSlug, branch: branchId, title, date, readTime, tags, summary, bodyHtml });
+  }
+
+  const ordered = [...allPosts.values()].sort((a, b) => (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title));
+  const postsList = [];
+  let count = 0;
+
+  for (const post of ordered) {
+    postsList.push({
+      slug: post.slug,
+      branch: post.branch,
+      title: post.title,
+      date: post.date || "",
+      readTime: post.readTime || "",
+      tags: post.tags || [],
+      summary: post.summary || "",
+    });
+    const br = branches.get(post.branch);
+    const tagsHtml = (post.tags || []).map((t) => `<span class="blog-tag">#${esc(t)}</span>`).join("");
+    const bodyHtml = post.bodyHtml || "";
 
     const html = `<!doctype html>
 <html lang="en">
