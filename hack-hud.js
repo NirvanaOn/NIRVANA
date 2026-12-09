@@ -24,6 +24,19 @@ if (canvas) {
     "     .---'-------'---.       ",
   ];
 
+  const GLYPH_POOL = "sudonmapsshtcpip01x7fkaalnirvana.:+*#%@";
+  const SPHERE_N = 72;
+  const spherePts = Array.from({ length: SPHERE_N }, (_, i) => {
+    const phi = Math.acos(1 - (2 * (i + 0.5)) / SPHERE_N);
+    const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+    return {
+      x: Math.sin(phi) * Math.cos(theta),
+      y: Math.sin(phi) * Math.sin(theta),
+      z: Math.cos(phi),
+      ch: GLYPH_POOL[i % GLYPH_POOL.length],
+    };
+  });
+
   const PROBES = [
     { port: "22/ssh", allow: true },
     { port: "80/http", allow: true },
@@ -261,40 +274,126 @@ if (canvas) {
       drawReticle(s.x, s.y, 4 + age * 12, s.allow ? c.kw : c.accent, (1 - age) * 0.8);
     }
 
-    // ================= RIGHT SIDE: TOP-TO-BOTTOM VERTICAL FIREWALL MONITOR =================
-    const rx = w - 210;
-    const fwWallX = w - 236;
-    const aimY = smooth.ny * h;
+    // ================= RIGHT SIDE: 3D ASCII CYBER-SPHERE + ORBITAL + CIPHER HELIX =================
+    const sphCx = w - 122 + (smooth.nx - 0.5) * 14;
+    const sphCy = Math.round(h * 0.30) + (smooth.ny - 0.5) * 14;
+    const sphR = 46;
 
-    // Top-to-bottom vertical ASCII firewall column on right side
-    for (let y = 24; y <= h - 24; y += 10) {
-      const distAim = Math.abs(y - aimY);
-      const near = distAim < 44 ? 1 - distAim / 44 : 0;
-      const pulse = Math.sin(now * 0.004 + y * 0.07) * 0.5 + 0.5;
-      const ch = near > 0.45 ? "▓" : pulse > 0.55 ? "▒" : "│";
-      ctx.globalAlpha = 0.16 + pulse * 0.15 + near * 0.55;
-      ctx.fillStyle = near > 0.45 ? c.accent : c.ink;
-      ctx.fillText(ch, fwWallX, y);
-      ctx.fillText("│", fwWallX + 7, y);
+    // Outer dashed orbital ring
+    ctx.save();
+    ctx.strokeStyle = c.dim;
+    ctx.globalAlpha = 0.24;
+    ctx.lineWidth = 0.75;
+    ctx.setLineDash([2, 5]);
+    ctx.beginPath();
+    ctx.ellipse(sphCx, sphCy, sphR + 14, (sphR + 14) * 0.52, -0.35 + (smooth.nx - 0.5) * 0.4, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+
+    const rotY = now * 0.0006 + (smooth.nx - 0.5) * 1.6;
+    const rotX = 0.35 + (smooth.ny - 0.5) * 1.1;
+    const cosY = Math.cos(rotY);
+    const sinY = Math.sin(rotY);
+    const cosX = Math.cos(rotX);
+    const sinX = Math.sin(rotX);
+
+    let bestPt = null;
+    let bestScore = Infinity;
+    const projected = [];
+
+    for (const pt of spherePts) {
+      const x1 = pt.x * cosY - pt.z * sinY;
+      const z1 = pt.x * sinY + pt.z * cosY;
+      const y2 = pt.y * cosX - z1 * sinX;
+      const z2 = pt.y * sinX + z1 * cosX;
+      const sx = sphCx + x1 * sphR;
+      const sy = sphCy + y2 * sphR;
+      projected.push({ sx, sy, z: z2, ch: pt.ch });
+
+      if (z2 > 0) {
+        const d = pointer.active ? Math.hypot(pointer.x - sx, pointer.y - sy) : Math.hypot(x1 - 0.2, y2 + 0.1) * 40;
+        if (d < bestScore) {
+          bestScore = d;
+          bestPt = { sx, sy, z: z2 };
+        }
+      }
     }
 
-    // Tracking reticle on right firewall following cursor Y
-    const clampedAimY = Math.max(40, Math.min(h - 44, aimY));
-    drawReticle(fwWallX + 3, clampedAimY, 6, c.ink, 0.72);
-    drawDashed(fwWallX + 9, clampedAimY, rx, clampedAimY, c.ink, 0.24);
+    projected.sort((a, b) => a.z - b.z);
+    for (const p of projected) {
+      const depth = (p.z + 1) * 0.5;
+      const near = pointer.active ? Math.max(0, 1 - Math.hypot(pointer.x - p.sx, pointer.y - p.sy) / 90) : 0;
+      ctx.globalAlpha = 0.14 + depth * 0.58 + near * 0.25;
+      ctx.fillStyle = near > 0.35 ? c.accent : depth > 0.6 ? c.ink : c.dim;
+      ctx.fillText(p.ch, p.sx, p.sy);
+    }
 
-    drawLabelBlock(
-      [
-        `['fw:inspect'] ${(clampedAimY / h).toFixed(7)}`,
-        `allow: 22,80,443`,
-        `drop:  445,3306`,
-        `state: ACTIVE`,
-      ],
-      rx + 4,
-      Math.max(36, Math.min(h - 96, clampedAimY - 12)),
-      c.ink,
-      c.dim,
-    );
+    if (bestPt) {
+      drawReticle(bestPt.sx, bestPt.sy, 6.5, c.ink, 0.74);
+      const lxR = sphCx - 128;
+      const lyR = sphCy - sphR - 22;
+      drawDashed(bestPt.sx - 6, bestPt.sy - 4, lxR + 94, lyR + 22, c.ink, 0.25);
+      drawLabelBlock(
+        [
+          `['net:sphere'] ${(bestPt.sx / w).toFixed(7)}`,
+          `${(bestPt.sy / h).toFixed(7)}`,
+          `orbit:${(bestPt.z * 0.99).toFixed(7)}`,
+          "None",
+        ],
+        lxR,
+        lyR,
+        c.ink,
+        c.dim,
+      );
+    }
+
+    // Unique Bottom-Right: Rotating 3D ASCII Cipher Helix
+    const helCx = w - 122;
+    const helTop = Math.round(h * 0.55);
+    const helRows = 12;
+    const hotRow = Math.floor(now / 500) % helRows;
+
+    for (let r = 0; r < helRows; r++) {
+      const y = helTop + r * 11;
+      const phase = now * 0.0022 + r * 0.55 + (smooth.ny - 0.5) * 2.2;
+      const s1 = Math.sin(phase);
+      const s2 = Math.sin(phase + Math.PI);
+      const x1 = helCx + s1 * 34;
+      const x2 = helCx + s2 * 34;
+      const z1 = Math.cos(phase);
+      const isHot = r === hotRow;
+
+      // Connecting rung
+      ctx.globalAlpha = isHot ? 0.45 : 0.14;
+      ctx.strokeStyle = isHot ? c.accent : c.dim;
+      ctx.lineWidth = 0.75;
+      ctx.beginPath();
+      ctx.moveTo(x1, y - 3);
+      ctx.lineTo(x2, y - 3);
+      ctx.stroke();
+
+      const c1 = GLYPH_POOL[(r * 3 + 1) % GLYPH_POOL.length];
+      const c2 = GLYPH_POOL[(r * 5 + 7) % GLYPH_POOL.length];
+      ctx.globalAlpha = 0.28 + (z1 + 1) * 0.32;
+      ctx.fillStyle = z1 > 0 ? c.ink : c.dim;
+      ctx.fillText(c1, x1 - 2, y);
+
+      ctx.globalAlpha = 0.28 + (-z1 + 1) * 0.32;
+      ctx.fillStyle = z1 <= 0 ? c.accent : c.dim;
+      ctx.fillText(c2, x2 - 2, y);
+
+      if (isHot) {
+        drawReticle(x1, y - 3, 5.5, c.ink, 0.72);
+        drawDashed(x1 - 6, y - 3, helCx - 126, y - 3, c.ink, 0.22);
+        drawLabelBlock(
+          [`['cipher:dna'] 0x${((r * 29 + Math.floor(now / 600)) & 0xff).toString(16).padStart(2, "0")}`, `entropy:${(0.84 + s1 * 0.12).toFixed(7)}`],
+          helCx - 128,
+          y - 12,
+          c.ink,
+          c.dim,
+        );
+      }
+    }
 
     ctx.restore();
     if (!reduced.matches) requestAnimationFrame(draw);
