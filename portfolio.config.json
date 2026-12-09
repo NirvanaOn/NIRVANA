@@ -1,0 +1,36 @@
+{
+  "identity": {
+    "name": "KAAL",
+    "barTitle": "KAAL",
+    "terminalUser": "kaal",
+    "domain": "NIRVANA",
+    "tagline": "security · linux · field notes.",
+    "github": "kaal",
+    "storagePrefix": "nirvana"
+  },
+  "about": {
+    "bio": "NIRVANA — KAAL's workspace for security research, field notes, and Linux & pentesting command references.",
+    "extra": ""
+  },
+  "links": [],
+  "notesRepo": {
+    "owner": "",
+    "repo": "",
+    "branch": "main"
+  },
+  "work": [],
+  "projects": [],
+  "talks": [],
+  "wallRepos": [],
+  "siteStack": [
+    {
+      "name": "Vanilla JS",
+      "via": "zero-build frontend"
+    },
+    {
+      "name": "Canvas 2D",
+      "via": "intro + ink wheel"
+    }
+  ],
+  "pages": []
+}
