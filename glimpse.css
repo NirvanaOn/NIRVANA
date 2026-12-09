@@ -24,18 +24,19 @@ body {
   place-items: center;
   pointer-events: none;
   mix-blend-mode: screen;
-  opacity: 0.16;
+  opacity: 0.06;
+  overflow: hidden;
 }
 
 .bg-logo img {
-  width: min(68vw, 640px);
-  height: auto;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   filter: brightness(0)
-    drop-shadow(1.2px 0 0 #ffffff)
-    drop-shadow(-1.2px 0 0 #ffffff)
-    drop-shadow(0 1.2px 0 #ffffff)
-    drop-shadow(0 -1.2px 0 #ffffff);
+    drop-shadow(0.8px 0 0 #ffffff)
+    drop-shadow(-0.8px 0 0 #ffffff)
+    drop-shadow(0 0.8px 0 #ffffff)
+    drop-shadow(0 -0.8px 0 #ffffff);
 }
 
 .tile {
