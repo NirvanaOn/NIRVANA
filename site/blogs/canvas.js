@@ -307,6 +307,10 @@ export function renderCanvas(canvasData, { baseDir = "", assetMap = null } = {})
 
   for (const n of nonGroups) {
     const card = el("article", `kb-cv-node is-${n.type || "text"}`);
+    if (n.height <= 130) card.classList.add("is-compact");
+    if (n.height <= 95 && n.type === "text" && /^\s*```[\s\S]*```\s*$/.test(String(n.text || "")) && String(n.text || "").split("```").length === 3) {
+      card.classList.add("is-solo-code");
+    }
     card.style.left = `${n.x}px`;
     card.style.top = `${n.y}px`;
     card.style.width = `${n.width}px`;

@@ -922,6 +922,47 @@ html.is-canvas-full body {
   -ms-overflow-style: none;
 }
 
+.kb-cv-node.is-compact .kb-cv-node-body {
+  padding: 6px 12px;
+  gap: 6px;
+}
+
+.kb-cv-node.is-compact .kb-snip-top {
+  padding: 3px 10px;
+}
+
+.kb-cv-node.is-compact .kb-pre {
+  padding: 6px 10px;
+}
+
+.kb-cv-node.is-solo-code .kb-cv-node-body {
+  padding: 0;
+  justify-content: center;
+}
+
+.kb-cv-node.is-solo-code .kb-snip {
+  position: relative;
+  background: transparent;
+  border-radius: 0;
+}
+
+.kb-cv-node.is-solo-code .kb-snip-top {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.kb-cv-node.is-solo-code .kb-snip-title {
+  display: none;
+}
+
+.kb-cv-node.is-solo-code .kb-pre {
+  padding: 10px 64px 10px 14px;
+}
+
 .kb-cv-node-body > * {
   flex: 0 0 auto;
 }
