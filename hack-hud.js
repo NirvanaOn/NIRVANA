@@ -1,48 +1,39 @@
-// Hacking & PC telemetry ambient HUD matching glimpse.js's ASCII dot-matrix & pupil tracking aesthetic.
+// Interactive ASCII-glyph & spring-tracked side companions matching glimpse.js's pupil design and NIRVANA theme.
 const canvas = document.querySelector(".hack-hud");
 if (canvas) {
   const ctx = canvas.getContext("2d");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
-  const PACKETS = [
-    "TCP 10.10.14.8:4444  SYN_ACK",
-    "TLS 1.3 ECDHE-RSA    [OK]",
-    "SSH kaal@node-01     ed25519",
-    "MEM 0x7ffd8a2c1000   R|X",
-    "PORT 22/tcp  OPEN    OpenSSH",
-    "PORT 443/tcp OPEN    tls1.3",
-    "ARP 192.168.1.1      00:1a:2b",
-    "PID 1337  /bin/zsh   pts/0",
-    "SHA256 9f86d081884c  VERIFIED",
-    "ICMP seq=42          1.84ms",
+  const GLYPH_POOL = "sudonmapsshtcpip01x7fkaalnirvana.:+*#%@";
+  const PC_SILHOUETTE = [
+    "  .-------------------------------.  ",
+    "  |  kaal@nirvana :: tty0         |  ",
+    "  |  $ nmap -sC -sV 10.10.14.8    |  ",
+    "  |  PORT 22/ssh    OPEN          |  ",
+    "  |  PORT 443/tls   OPEN          |  ",
+    "  |  [status] listening...        |  ",
+    "  '--------------. .--------------'  ",
+    "               __| |__               ",
+    "          .---'-------'---.          ",
+    "          '---------------'          ",
   ];
 
-  const SCREEN_CMDS = [
-    "$ nmap -sC -sV 10.10.14.8",
-    "$ ssh -i id_ed25519 kaal@",
-    "$ tcpdump -i eth0 port 443",
-    "$ ./exploit.py --check",
-  ];
+  // Fibonacci sphere points for the right-side 3D ASCII cyber-node
+  const SPHERE_N = 68;
+  const spherePts = Array.from({ length: SPHERE_N }, (_, i) => {
+    const phi = Math.acos(1 - (2 * (i + 0.5)) / SPHERE_N);
+    const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+    return {
+      x: Math.sin(phi) * Math.cos(theta),
+      y: Math.sin(phi) * Math.sin(theta),
+      z: Math.cos(phi),
+      ch: GLYPH_POOL[i % GLYPH_POOL.length],
+    };
+  });
 
-  const PORTS = [
-    ["22/tcp", "ssh", "OPEN"],
-    ["80/tcp", "http", "OPEN"],
-    ["443/tcp", "https", "OPEN"],
-    ["445/tcp", "smb", "FILT"],
-  ];
-
-  const SYSCALLS = ["execve", "socket", "connect", "mmap", "read", "ptrace", "sendto"];
-  const ART_CHARS = " .o+=*BOX@%&#/^";
-
-  const logs = PACKETS.slice(0, 5);
-  let logIdx = 5;
-  let lastTick = 0;
-  let cpu = 0.3412;
-  let mem = 0.5824;
-  let hexSeed = 0x4a7f9c13;
-  let cmdIdx = 0;
-  let typedLen = 0;
-  let sysIdx = 0;
+  const pointer = { x: 0, y: 0, active: false, tx: 0.5, ty: 0.5 };
+  const smooth = { nx: 0.5, ny: 0.5, rx: 0, ry: 0 };
+  const pings = [];
 
   function themeColors() {
     const cs = getComputedStyle(document.body);
@@ -71,6 +62,29 @@ if (canvas) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
+  window.addEventListener(
+    "pointermove",
+    (e) => {
+      const { w, h } = stageSize();
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      pointer.tx = Math.max(0, Math.min(1, e.clientX / Math.max(1, w)));
+      pointer.ty = Math.max(0, Math.min(1, e.clientY / Math.max(1, h)));
+      pointer.active = true;
+    },
+    { passive: true },
+  );
+
+  window.addEventListener(
+    "pointerdown",
+    (e) => {
+      if (e.target.closest("a, button")) return;
+      pings.push({ x: e.clientX, y: e.clientY, born: performance.now() });
+      if (pings.length > 4) pings.shift();
+    },
+    { passive: true },
+  );
+
   function drawReticle(cx, cy, r, color, alpha) {
     ctx.save();
     ctx.strokeStyle = color;
@@ -80,11 +94,12 @@ if (canvas) {
     ctx.restore();
   }
 
-  function drawLeader(x1, y1, x2, y2, color, alpha) {
+  function drawDashedLeader(x1, y1, x2, y2, color, alpha) {
     ctx.save();
     ctx.strokeStyle = color;
     ctx.globalAlpha = alpha;
     ctx.lineWidth = 0.75;
+    ctx.setLineDash([2, 3]);
     ctx.beginPath();
     ctx.moveTo(x1, y1);
     ctx.lineTo(x2, y2);
@@ -92,226 +107,154 @@ if (canvas) {
     ctx.restore();
   }
 
+  function drawLabelBlock(lines, x, y, color, dim, alpha) {
+    ctx.save();
+    lines.forEach((line, k) => {
+      ctx.globalAlpha = (k === 0 ? 0.84 : 0.52) * alpha;
+      ctx.fillStyle = k === 0 ? color : dim;
+      ctx.fillText(line, Math.round(x), Math.round(y) + k * 9.5);
+    });
+    ctx.restore();
+  }
+
   function draw(now) {
     const { w, h } = stageSize();
     ctx.clearRect(0, 0, w, h);
 
-    if (w < 780 || h < 400) {
+    if (w < 820 || h < 420) {
       if (!reduced.matches) requestAnimationFrame(draw);
       return;
     }
 
-    if (now - lastTick > 600) {
-      lastTick = now;
-      cpu = Math.max(0.11, Math.min(0.91, cpu + (Math.random() - 0.49) * 0.09));
-      mem = Math.max(0.35, Math.min(0.84, mem + (Math.random() - 0.5) * 0.04));
-      hexSeed = (hexSeed * 1664525 + 1013904223) >>> 0;
-      sysIdx = (sysIdx + 1) % SYSCALLS.length;
-      typedLen += 2;
-      if (typedLen > SCREEN_CMDS[cmdIdx].length + 6) {
-        typedLen = 0;
-        cmdIdx = (cmdIdx + 1) % SCREEN_CMDS.length;
-      }
-      if (Math.random() < 0.55) {
-        logs.shift();
-        logs.push(PACKETS[logIdx % PACKETS.length]);
-        logIdx++;
-      }
-    }
+    // Idle gentle orbit if pointer hasn't moved yet
+    const targetNx = pointer.active ? pointer.tx : 0.5 + Math.cos(now * 0.0005) * 0.18;
+    const targetNy = pointer.active ? pointer.ty : 0.5 + Math.sin(now * 0.0007) * 0.14;
+    smooth.nx += (targetNx - smooth.nx) * 0.09;
+    smooth.ny += (targetNy - smooth.ny) * 0.09;
 
     const c = themeColors();
     ctx.save();
-    ctx.font = '8.5px "Plex Mono", ui-monospace, monospace';
+    ctx.font = '8px "Plex Mono", ui-monospace, monospace';
     ctx.textBaseline = "alphabetic";
 
-    // ================= LEFT EMPTY SIDE =================
-    const lx = 26;
-    const ly1 = 84;
+    // ================= LEFT COMPANION: ASCII PC NODE =================
+    const pcOriginX = 28 + (smooth.nx - 0.5) * 14;
+    const pcOriginY = Math.round(h * 0.42) - 46 + (smooth.ny - 0.5) * 14;
 
-    // 1. ASCII Workstation PC + Pupil-style Tracking Reticle
-    const pcLines = [
-      "┌────────────────────┐",
-      "│ kaal@nirvana:~     │",
-      `│ ${SCREEN_CMDS[cmdIdx].slice(0, Math.min(18, typedLen)).padEnd(18, " ")} │`,
-      "│ [ok] pts/0 active  │",
-      "└────────┬──┬────────┘",
-      "       ┌─┴──┴─┐       ",
-      "    [════════════]    ",
-    ];
-    pcLines.forEach((line, i) => {
-      ctx.globalAlpha = i === 2 ? 0.88 : 0.48;
-      ctx.fillStyle = i === 2 ? c.ink : c.dim;
-      ctx.fillText(line, lx, ly1 + i * 10);
-    });
-
-    const curCol = Math.min(18, typedLen);
-    const curX = lx + 12 + curCol * 5.1;
-    const curY = ly1 + 17;
-    if (Math.floor(now / 480) % 2 === 0) {
-      ctx.globalAlpha = 0.88;
-      ctx.fillStyle = c.accent;
-      ctx.fillRect(curX, curY - 4, 4, 7);
-    }
-    drawReticle(curX + 2, curY, 7, c.ink, 0.6);
-    drawLeader(curX + 9, curY, lx + 122, ly1 + 6, c.ink, 0.24);
-
-    const pcMeta = [
-      `['pc:node'] ${cpu.toFixed(7)}`,
-      `mem:${mem.toFixed(7)}`,
-      `pid:1337 tty:pts/0`,
-      "None",
-    ];
-    pcMeta.forEach((line, k) => {
-      ctx.globalAlpha = k === 0 ? 0.82 : 0.52;
-      ctx.fillStyle = k === 0 ? c.ink : c.dim;
-      ctx.fillText(line, lx + 124, ly1 + 6 + k * 9.5);
-    });
-
-    // 2. ASCII Dot-Matrix Radar + Tracking Blip (mid-left)
-    const ly2 = Math.round(h * 0.44);
-    const radCx = lx + 30;
-    const radCy = ly2 + 28;
-    const radR = 24;
-    const sweep = (now * 0.0018) % (Math.PI * 2);
-
-    for (let gy = -radR; gy <= radR; gy += 6) {
-      for (let gx = -radR; gx <= radR; gx += 5) {
-        const d = Math.hypot(gx, gy);
-        if (d > radR) continue;
-        const ang = (Math.atan2(gy, gx) + Math.PI * 2) % (Math.PI * 2);
-        const delta = (sweep - ang + Math.PI * 2) % (Math.PI * 2);
-        const glow = delta < 1.1 ? 1 - delta / 1.1 : 0;
-        const ch = d > radR - 4 ? "·" : glow > 0.6 ? ":" : "·";
-        ctx.globalAlpha = 0.16 + glow * 0.62;
-        ctx.fillStyle = glow > 0.65 ? c.accent : c.ink;
-        ctx.fillText(ch, radCx + gx, radCy + gy);
+    PC_SILHOUETTE.forEach((row, r) => {
+      for (let col = 0; col < row.length; col++) {
+        const ch = row[col];
+        if (ch === " ") continue;
+        const gx = pcOriginX + col * 4.9;
+        const gy = pcOriginY + r * 9.5;
+        const dist = pointer.active ? Math.hypot(pointer.x - gx, pointer.y - gy) : 999;
+        const boost = dist < 90 ? (1 - dist / 90) * 0.45 : 0;
+        const isScreenText = r >= 1 && r <= 5 && col >= 4 && col <= 32;
+        ctx.globalAlpha = (isScreenText ? 0.62 : 0.34) + boost;
+        ctx.fillStyle = boost > 0.2 ? c.accent : isScreenText ? c.ink : c.dim;
+        ctx.fillText(ch, gx, gy);
       }
-    }
-
-    const blipA = 0.95;
-    const bx = radCx + Math.cos(blipA) * 14;
-    const by = radCy + Math.sin(blipA) * 14;
-    drawReticle(bx, by, 6, c.ink, 0.72);
-    drawLeader(bx + 6, by, lx + 68, ly2 + 10, c.ink, 0.24);
-
-    ctx.globalAlpha = 0.82;
-    ctx.fillStyle = c.ink;
-    ctx.fillText("['net:scan'] 0x7fff5a10", lx + 70, ly2 + 10);
-    logs.forEach((line, idx) => {
-      ctx.globalAlpha = 0.26 + (idx / logs.length) * 0.56;
-      ctx.fillStyle = idx === logs.length - 1 ? c.ink : c.dim;
-      ctx.fillText(line, lx + 70, ly2 + 22 + idx * 10);
     });
 
-    // 3. Syscall Trace Stream (lower-left above footer)
-    const ly3 = h - 108;
-    if (ly3 > ly2 + 86) {
-      ctx.globalAlpha = 0.78;
-      ctx.fillStyle = c.ink;
-      ctx.fillText(`['tty:0'] sys_${SYSCALLS[sysIdx]}()`, lx, ly3);
-      ctx.globalAlpha = 0.45;
-      ctx.fillStyle = c.dim;
-      ctx.fillText(`rax=0x${(hexSeed & 0xffff).toString(16).padStart(4, "0")}  ret=0  pts/0`, lx, ly3 + 12);
-    }
+    // Interactive cursor reticle inside the ASCII PC screen tracking pointer
+    const scrX = pcOriginX + 26 + smooth.nx * 110;
+    const scrY = pcOriginY + 18 + smooth.ny * 32;
+    drawReticle(scrX, scrY, 6, c.ink, 0.72);
+    drawDashedLeader(scrX + 6, scrY, pcOriginX + 186, pcOriginY + 6, c.ink, 0.25);
 
-    // ================= RIGHT EMPTY SIDE =================
-    const rx = w - 246;
-    const ry1 = 36;
+    const pcHover = pointer.active && Math.hypot(pointer.x - (pcOriginX + 90), pointer.y - (pcOriginY + 42)) < 110;
+    drawLabelBlock(
+      [
+        `['pc:node'] ${smooth.nx.toFixed(7)}`,
+        `${smooth.ny.toFixed(7)}`,
+        `tty:pts/0  ${pcHover ? "ACTIVE" : "LISTEN"}`,
+        "kaal@nirvana",
+      ],
+      pcOriginX + 188,
+      pcOriginY + 6,
+      c.ink,
+      c.dim,
+      1,
+    );
 
-    // 4. Hex Memory Matrix + Active Pointer Reticle (top-right)
-    const activeRow = Math.floor(now / 600) % 5;
-    ctx.globalAlpha = 0.82;
-    ctx.fillStyle = c.ink;
-    ctx.fillText(`['sys:hex'] 0x${(0x7ffd1000 + activeRow * 16).toString(16)}`, rx, ry1);
+    // ================= RIGHT COMPANION: 3D ASCII CYBER-SPHERE =================
+    const sphCx = w - 165 + (smooth.nx - 0.5) * 14;
+    const sphCy = Math.round(h * 0.46) + (smooth.ny - 0.5) * 14;
+    const sphR = 46;
 
-    for (let r = 0; r < 5; r++) {
-      const addr = (0x7ffd1000 + r * 16).toString(16);
-      let rowHex = "";
-      for (let b = 0; b < 6; b++) {
-        const v = ((hexSeed >>> ((r * 5 + b) % 24)) ^ (r * 37 + b * 19)) & 0xff;
-        rowHex += v.toString(16).padStart(2, "0") + " ";
-      }
-      const rowY = ry1 + 14 + r * 11;
-      const isHot = r === activeRow;
-      ctx.globalAlpha = isHot ? 0.88 : 0.38;
-      ctx.fillStyle = isHot ? c.accent : c.dim;
-      ctx.fillText(`0x${addr}`, rx, rowY);
-      ctx.fillStyle = isHot ? c.ink : c.dim;
-      ctx.fillText(rowHex.trim(), rx + 52, rowY);
-      if (isHot) {
-        drawReticle(rx + 62, rowY - 3, 7, c.ink, 0.58);
-      }
-    }
+    const rotY = now * 0.00055 + (smooth.nx - 0.5) * 1.6;
+    const rotX = 0.35 + (smooth.ny - 0.5) * 1.1;
+    const cosY = Math.cos(rotY);
+    const sinY = Math.sin(rotY);
+    const cosX = Math.cos(rotX);
+    const sinX = Math.sin(rotX);
 
-    // 5. ASCII Network Topology + Packet Pulse + Port Telemetry (mid-right)
-    const ry2 = Math.round(h * 0.4);
-    const n1x = rx + 14;
-    const n2x = rx + 98;
-    const n3x = rx + 184;
-    const ny = ry2 + 14;
+    let bestPt = null;
+    let bestScore = Infinity;
+    const projected = [];
 
-    ctx.globalAlpha = 0.28;
-    ctx.strokeStyle = c.ink;
-    ctx.lineWidth = 0.75;
-    ctx.beginPath();
-    ctx.moveTo(n1x + 14, ny);
-    ctx.lineTo(n2x - 14, ny);
-    ctx.moveTo(n2x + 14, ny);
-    ctx.lineTo(n3x - 14, ny);
-    ctx.stroke();
+    for (const pt of spherePts) {
+      // Rotate around Y then X
+      const x1 = pt.x * cosY - pt.z * sinY;
+      const z1 = pt.x * sinY + pt.z * cosY;
+      const y2 = pt.y * cosX - z1 * sinX;
+      const z2 = pt.y * sinX + z1 * cosX;
+      const sx = sphCx + x1 * sphR;
+      const sy = sphCy + y2 * sphR;
+      projected.push({ sx, sy, z: z2, ch: pt.ch });
 
-    const t = (now * 0.00055) % 1;
-    const px = n1x + 14 + t * (n3x - n1x - 28);
-    drawReticle(px, ny, 4, c.accent, 0.85);
-
-    [
-      [n1x, "[wan]"],
-      [n2x, "[fw]"],
-      [n3x, "[box]"],
-    ].forEach(([nx, lbl]) => {
-      ctx.globalAlpha = 0.65;
-      ctx.fillStyle = c.ink;
-      ctx.fillText(lbl, nx - 12, ny + 3);
-    });
-
-    drawLeader(n3x, ny + 8, rx + 8, ry2 + 34, c.ink, 0.22);
-
-    ctx.globalAlpha = 0.82;
-    ctx.fillStyle = c.ink;
-    ctx.fillText("['probe:tcp'] 10.10.14.8", rx, ry2 + 38);
-
-    const activePort = Math.floor(now / 900) % PORTS.length;
-    PORTS.forEach(([port, svc, state], idx) => {
-      const y = ry2 + 50 + idx * 10;
-      const isHot = idx === activePort;
-      ctx.globalAlpha = isHot ? 0.88 : 0.45;
-      ctx.fillStyle = isHot ? c.ink : c.dim;
-      ctx.fillText(`${port.padEnd(9, " ")}${svc.padEnd(7, " ")}${state}`, rx, y);
-    });
-
-    // 6. SSH Keygen Randomart Box (lower-right above :theme / enter)
-    const ry3 = h - 156;
-    if (ry3 > ry2 + 96) {
-      ctx.globalAlpha = 0.75;
-      ctx.fillStyle = c.ink;
-      ctx.fillText("['key:ed25519'] SHA256", rx, ry3);
-      ctx.globalAlpha = 0.45;
-      ctx.fillStyle = c.dim;
-      ctx.fillText("+--[ED25519 256]--+", rx, ry3 + 12);
-      for (let row = 0; row < 4; row++) {
-        let art = "|";
-        for (let col = 0; col < 17; col++) {
-          const idx = ((hexSeed >>> ((row * 4 + col) % 24)) + row * 3 + col) % ART_CHARS.length;
-          art += ART_CHARS[idx];
+      if (z2 > 0) {
+        const d = pointer.active ? Math.hypot(pointer.x - sx, pointer.y - sy) : Math.hypot(x1 - 0.2, y2 + 0.1) * 40;
+        if (d < bestScore) {
+          bestScore = d;
+          bestPt = { sx, sy, z: z2 };
         }
-        art += "|";
-        ctx.globalAlpha = row === Math.floor(now / 700) % 4 ? 0.78 : 0.42;
-        ctx.fillStyle = row === 1 ? c.accent : c.ink;
-        ctx.fillText(art, rx, ry3 + 22 + row * 10);
       }
-      ctx.globalAlpha = 0.45;
-      ctx.fillStyle = c.dim;
-      ctx.fillText("+----[SHA256]-----+", rx, ry3 + 62);
+    }
+
+    projected.sort((a, b) => a.z - b.z);
+    for (const p of projected) {
+      const depth = (p.z + 1) * 0.5;
+      const near = pointer.active ? Math.max(0, 1 - Math.hypot(pointer.x - p.sx, pointer.y - p.sy) / 90) : 0;
+      ctx.globalAlpha = 0.14 + depth * 0.56 + near * 0.25;
+      ctx.fillStyle = near > 0.35 ? c.accent : depth > 0.6 ? c.ink : c.dim;
+      ctx.fillText(p.ch, p.sx, p.sy);
+    }
+
+    if (bestPt) {
+      drawReticle(bestPt.sx, bestPt.sy, 6.5, c.ink, 0.72);
+      const lx = sphCx - 54;
+      const ly = sphCy - sphR - 34;
+      drawDashedLeader(bestPt.sx, bestPt.sy - 6, lx + 42, ly + 30, c.ink, 0.25);
+      drawLabelBlock(
+        [
+          `['net:node'] ${(bestPt.sx / w).toFixed(7)}`,
+          `${(bestPt.sy / h).toFixed(7)}`,
+          `tls1.3  ${(bestPt.z * 0.99).toFixed(7)}`,
+          "None",
+        ],
+        lx,
+        ly,
+        c.ink,
+        c.dim,
+        1,
+      );
+    }
+
+    // ================= CLICK PING RIPPLE =================
+    for (let i = pings.length - 1; i >= 0; i--) {
+      const p = pings[i];
+      const age = (now - p.born) / 900;
+      if (age >= 1) {
+        pings.splice(i, 1);
+        continue;
+      }
+      const r = 6 + age * 46;
+      const alpha = (1 - age) * 0.65;
+      drawReticle(p.x, p.y, r, c.accent, alpha);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = c.ink;
+      ctx.fillText(`['ping'] ${(p.x / w).toFixed(4)},${(p.y / h).toFixed(4)}`, p.x + r + 6, p.y + 3);
     }
 
     ctx.restore();
