@@ -1,0 +1,33 @@
+{
+  "slug": "welcome-nirvana",
+  "branch": "tradecraft",
+  "title": "NIRVANA — Setup & Publishing Notes",
+  "date": "2026-12-09",
+  "readTime": "2 min",
+  "tags": ["meta", "workflow"],
+  "summary": "How notes and branches are organized in NIRVANA: modular JSON files, deep links, and instant search.",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Every note lives as a standalone JSON file inside site/blogs/. Assign it a branch id from site/blogs/index.json and register its slug in posts to publish."
+    },
+    {
+      "type": "h2",
+      "text": "Adding a new note"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Create site/blogs/<slug>.json with slug, branch, title, date, tags, summary, and blocks.",
+        "Add <slug> to the posts array in site/blogs/index.json.",
+        "Open /site/#blogs — branch counts and Recently updated update automatically."
+      ]
+    },
+    {
+      "type": "code",
+      "title": "Local preview",
+      "lang": "bash",
+      "code": "npx http-server -p 8767 -c-1\n# Open http://localhost:8767/site/#blogs"
+    }
+  ]
+}

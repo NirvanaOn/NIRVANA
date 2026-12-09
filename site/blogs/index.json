@@ -1,0 +1,70 @@
+{
+ "title": "NIRVANA",
+ "description": "A living knowledge base for security & red team tradecraft. Active Directory, Windows, Linux, Web, Malware Development, Binary Exploitation, Cloud and more — built from real labs, real CTFs and real engagements.",
+ "branches": [
+  {
+   "id": "active-directory",
+   "name": "Active Directory",
+   "desc": "Kerberos, delegation, ACLs, ADCS, trusts."
+  },
+  {
+   "id": "windows",
+   "name": "Windows",
+   "desc": "Privilege escalation, tokens, credentials, persistence."
+  },
+  {
+   "id": "malware-dev",
+   "name": "Malware development",
+   "desc": "Injection, loaders, evasion, unhooking."
+  },
+  {
+   "id": "web",
+   "name": "Web",
+   "desc": "Injection, deserialization, smuggling, logic flaws."
+  },
+  {
+   "id": "linux",
+   "name": "Linux",
+   "desc": "Privesc, capabilities, containers, shell craft."
+  },
+  {
+   "id": "binary",
+   "name": "Binary",
+   "desc": "Assembly, overflows, shellcoding, PE internals."
+  },
+  {
+   "id": "tradecraft",
+   "name": "Tradecraft",
+   "desc": "C2, pivoting, payloads, transfers, cracking."
+  },
+  {
+   "id": "tool-references",
+   "name": "Tool references",
+   "desc": "Flag-by-flag notes for the daily rotation."
+  },
+  {
+   "id": "cloud",
+   "name": "Cloud",
+   "desc": "AWS, Azure and GCP attack paths."
+  },
+  {
+   "id": "android",
+   "name": "Android",
+   "desc": "Static and dynamic analysis of mobile apps."
+  }
+ ],
+ "posts": [
+  "kali-setup-kaal",
+  "ad-poisoning",
+  "xss-notes",
+  "pentest-field-notes",
+  "nmap-rotation",
+  "android-frida",
+  "welcome-nirvana"
+ ],
+ "notesRepo": {
+  "owner": "",
+  "repo": "",
+  "branch": "main"
+ }
+}

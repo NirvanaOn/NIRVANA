@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="/framebust.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIRVANA — Setup &amp; Publishing Notes — NIRVANA</title>
+<meta name="description" content="How notes and branches are organized in NIRVANA: modular JSON files, deep links, and instant search.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/frame.css">
+<link rel="stylesheet" href="/site/blogs/blog.css">
+</head>
+<body>
+<div class="kb-page">
+  <header class="kb-top">
+    <a class="kb-brand" href="/site/blogs/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9m0 0L6 5m6 7l6-7M5 4h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>NIRVANA</span></a>
+    <nav class="kb-nav" aria-label="Blog navigation">
+      <a class="kb-nav-link" href="/site/blogs/">Home</a>
+      <a class="kb-nav-link" href="/site/blogs/#notes">Notes</a>
+      <a class="kb-pill" href="/site/blogs/?search=1">search</a>
+      <button class="kb-pill kb-theme-btn" type="button" title="Switch theme"><i class="kb-dot"></i><span class="kb-theme-label">blackmoney</span></button>
+    </nav>
+  </header>
+
+  <main class="kb-main">
+    <div class="kb-crumb">
+      <a class="kb-link" href="/site/blogs/">← Home</a><span class="kb-sep">/</span><a class="kb-link" href="/site/blogs/#branch/tradecraft">Tradecraft</a>
+      <span class="kb-meta-right">09 Dec 2026 · 2 min</span>
+    </div>
+    <h1 class="kb-h1">NIRVANA — Setup &amp; Publishing Notes</h1>
+    <div class="blog-tags"><span class="blog-tag">#meta</span><span class="blog-tag">#workflow</span></div>
+    <div class="blog-article-body">
+      <p class="blog-p">Every note lives as a standalone JSON file inside site/blogs/. Assign it a branch id from site/blogs/index.json and register its slug in posts to publish.</p>
+      <h2 class="blog-h2">Adding a new note</h2>
+      <ul class="blog-ul"><li>Create site/blogs/&lt;slug&gt;.json with slug, branch, title, date, tags, summary, and blocks.</li><li>Add &lt;slug&gt; to the posts array in site/blogs/index.json.</li><li>Open /site/#blogs — branch counts and Recently updated update automatically.</li></ul>
+      <div class="kb-snip"><div class="kb-snip-top"><span class="kb-snip-title">Local preview</span><button class="kb-copy" type="button" data-copy>copy</button></div><pre class="kb-pre"><code>npx http-server -p 8767 -c-1
+# Open http://localhost:8767/site/#blogs</code></pre></div>
+    </div>
+  </main>
+
+  <footer class="kb-foot">
+    <span class="kb-copy-txt">© 2026 KAAL</span>
+    <div class="kb-foot-links">
+      <a class="kb-link" href="/site/">editor</a>
+      <a class="kb-link" href="/site/blogs/">home</a>
+    </div>
+  </footer>
+</div>
+<script type="module" src="/site/blogs/post.js"></script>
+</body>
+</html>

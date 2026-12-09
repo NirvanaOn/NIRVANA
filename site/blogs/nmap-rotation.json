@@ -1,0 +1,17 @@
+{
+  "slug": "nmap-rotation",
+  "branch": "tool-references",
+  "title": "Nmap Flag-by-Flag Daily Rotation",
+  "date": "2026-12-06",
+  "readTime": "3 min",
+  "tags": ["nmap", "scanning"],
+  "summary": "Two-stage port discovery and NSE script flags for fast, noise-controlled enumeration.",
+  "blocks": [
+    {
+      "type": "code",
+      "title": "Two-stage scan workflow",
+      "lang": "bash",
+      "code": "# 1. Fast full port sweep\nnmap -p- --min-rate 5000 -T4 --open -oN ports.nmap TARGET\n\n# 2. Targeted service & script scan\nnmap -sV -sC -p 22,80,445 -oA detailed TARGET"
+    }
+  ]
+}
