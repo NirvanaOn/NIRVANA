@@ -723,7 +723,7 @@ function renderWall() {
   const rows = Math.floor(height / CELL_H);
   const [left, right] = columnOf(width);
   const span = [Math.ceil(left / CELL_W), Math.floor(right / CELL_W)];
-  if (brandLink) brandLink.style.left = `${cellX(span[0] + 5)}px`;
+  if (brandLink) brandLink.style.left = "";
   if (switchNav) switchNav.style.right = `${Math.round(width - cellX(span[1] - 5))}px`;
   if (enterLink) {
     const size = Math.round(enterLink.getBoundingClientRect().width / CELL_W);

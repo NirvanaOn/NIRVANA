@@ -58,7 +58,7 @@ button {
   pointer-events: none;
 }
 
-.frame-top > * {
+.frame-top>* {
   pointer-events: auto;
 }
 

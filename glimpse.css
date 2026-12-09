@@ -148,8 +148,8 @@ body {
 
 .brand {
   position: absolute;
-  left: calc(5 * var(--cell-w));
-  top: calc(1.5 * var(--cell-h));
+  left: 24px;
+  top: 12px;
   gap: var(--cell-w);
   min-height: 0;
   color: var(--ink);
