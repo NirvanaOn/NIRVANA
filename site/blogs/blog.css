@@ -198,7 +198,14 @@ html[style*="color-scheme: light"] .kb-brand-logo {
   font: 400 12px/18px "Plex Mono", ui-monospace, monospace;
 }
 
-.kb-recent,
+.kb-recent {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+
 .kb-branches {
   margin: 0;
   padding: 0;
@@ -212,6 +219,18 @@ html[style*="color-scheme: light"] .kb-brand-logo {
   grid-template-columns: 108px minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 16px;
+  padding: 6px 8px;
+  margin: 0 -8px;
+  border-radius: 5px;
+  transition: background-color 140ms ease;
+}
+
+.kb-recent-row:hover {
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+
+.kb-date {
+  font-variant-numeric: tabular-nums;
 }
 
 .kb-date,

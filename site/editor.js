@@ -788,7 +788,7 @@ function openBlogsPage(sub = "") {
 
 function blogsSpec() {
   const posts = blogsData?.items || blogsData?.posts || [];
-  const branches = blogsData?.branches || [];
+  const activeBranches = new Set(posts.map((p) => p.branch).filter(Boolean)).size || (posts.length ? 1 : 0);
   return {
     cwd: "~/blogs",
     branch: "knowledge-base",
@@ -797,7 +797,7 @@ function blogsSpec() {
         cmd: "ls blogs/",
         out: [
           fact("notes", posts.length),
-          fact("branches", branches.length),
+          fact("branches", activeBranches),
           { segments: [["click blogs/ on the wheel or press Enter to open the standalone blog page", "t-dim"]] },
         ],
       },
@@ -863,8 +863,8 @@ function barView(entry) {
   if (entry.kind === "themes") return [["THEMES", String(themes.length)], ["BUILT-IN", String(themes.filter((theme) => theme.included).length)]];
   if (entry.kind === "blogs") {
     const posts = blogsData?.items || blogsData?.posts || [];
-    const branches = blogsData?.branches || [];
-    return [["NOTES", String(posts.length)], ["BRANCHES", String(branches.length)], ["ROUTE", "#blogs"]];
+    const activeBranches = new Set(posts.map((p) => p.branch).filter(Boolean)).size || (posts.length ? 1 : 0);
+    return [["NOTES", String(posts.length)], ["BRANCHES", String(activeBranches)], ["ROUTE", "#blogs"]];
   }
   if (entry.kind === "commands") {
     const cats = commandsData?.categories || [];

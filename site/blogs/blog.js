@@ -120,11 +120,14 @@ function buildDateList(items, showBranch = false) {
   const ul = make("ul", "kb-recent");
   for (const post of items) {
     const li = make("li", "kb-recent-row");
-    li.append(make("span", "kb-date", fmtDate(post.date)));
+    li.append(make("span", "kb-date", fmtDate(post.updated || post.date)));
     const link = make("a", "kb-link", post.title);
     link.href = post.href;
     li.append(link);
-    if (showBranch && bm.has(post.branch)) li.append(make("span", "kb-row-branch", bm.get(post.branch).name));
+    const meta = [];
+    if (showBranch && bm.has(post.branch)) meta.push(bm.get(post.branch).name);
+    if (post.readTime) meta.push(post.readTime);
+    if (meta.length) li.append(make("span", "kb-row-branch", meta.join(" · ")));
     ul.append(li);
   }
   return ul;
@@ -220,16 +223,16 @@ function buildFooter() {
 function render() {
   const bm = branchMapOf();
   const counts = countsOf();
-  const branches = data.branches || [];
-  const posts = data.posts || [];
+  const branches = (data.branches || []).filter((br) => (counts.get(br.id) || 0) > 0);
+  const posts = [...(data.posts || [])].sort((a, b) => (b.updated || b.date || "").localeCompare(a.updated || a.date || "") || a.title.localeCompare(b.title));
   const main = make("main", "kb-main");
 
   if (searchOpen) main.append(buildSearchBox());
   if (data.ghError) main.append(make("p", "kb-muted", `GitHub sync warning: ${data.ghError} (showing cached/local notes)`));
 
   if (view === "branch") {
-    const br = bm.get(activeBranch);
-    if (!br) return go("");
+    const brPosts = posts.filter((p) => p.branch === br.id);
+    if (!brPosts.length) return go("");
     document.title = `${br.name} — NIRVANA`;
     const crumb = make("div", "kb-crumb");
     const back = make("button", "kb-link", "← Home");
@@ -268,7 +271,7 @@ function render() {
     const hero = make("section", "kb-hero");
     hero.append(make("h1", "kb-h1", data.idx?.title || "NIRVANA"), make("p", "kb-lead", data.idx?.description || ""));
     const stats = make("p", "kb-stats");
-    stats.append(`${posts.length} notes across ${branches.length} branches. Press `);
+    stats.append(`${posts.length} note${posts.length === 1 ? "" : "s"} across ${branches.length} branch${branches.length === 1 ? "" : "es"}. Press `);
     const kbd = make("kbd", "kb-kbd", "/");
     kbd.addEventListener("click", () => {
       searchOpen = true;
@@ -279,7 +282,11 @@ function render() {
     hero.append(stats);
 
     const recent = make("section", "kb-sec");
-    recent.append(make("h2", "kb-h2", "Recently updated"), buildDateList(posts.slice(0, 8)));
+    const recentItems = posts.slice(0, 8);
+    recent.append(
+      make("h2", "kb-h2", "Recently updated"),
+      recentItems.length ? buildDateList(recentItems, true) : make("p", "kb-muted", "No notes published yet."),
+    );
 
     const branchSec = make("section", "kb-sec");
     branchSec.append(make("h2", "kb-h2", "Branches"));
@@ -292,7 +299,8 @@ function render() {
       li.append(btn, make("span", "kb-branch-desc", br.desc), make("span", "kb-branch-count", String(counts.get(br.id) || 0)));
       bList.append(li);
     }
-    branchSec.append(bList);
+    if (!branches.length) branchSec.append(make("p", "kb-muted", "No active branches yet."));
+    else branchSec.append(bList);
     main.append(hero, recent, branchSec);
   }
 
