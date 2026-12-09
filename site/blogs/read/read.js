@@ -1,5 +1,6 @@
 import { make, fmtDate, initTheme, loadAllNotes } from "../github.js";
 import { renderMarkdown } from "../md.js";
+import { renderCanvas } from "../canvas.js";
 
 const app = document.getElementById("app");
 const noteParam = new URLSearchParams(location.search).get("note") || "";
@@ -75,8 +76,11 @@ if (!post) {
   }
 
   const body = make("div", "blog-article-body");
-  if (post.markdown !== undefined) {
-    body.append(renderMarkdown(post.markdown, { baseDir: post.baseDir || "" }));
+  if (post.type === "canvas" && post.canvas) {
+    app.classList.add("is-canvas-page");
+    body.append(renderCanvas(post.canvas, { baseDir: post.baseDir || "", assetMap: post.assetMap || null }));
+  } else if (post.markdown !== undefined) {
+    body.append(renderMarkdown(post.markdown, { baseDir: post.baseDir || "", assetMap: post.assetMap || null }));
   } else {
     for (const b of post.blocks || []) {
       if (b.type === "h2") body.append(make("h2", "blog-h2", b.text));

@@ -62,6 +62,7 @@
  "items": [
   {
    "slug": "kali-commands-cyber-security",
+   "type": "md",
    "branch": "linux",
    "title": "Kaal’s Command Codex: Linux Commands for Cyber Security",
    "date": "2026-12-09",
@@ -73,6 +74,7 @@
   },
   {
    "slug": "kali-setup-kaal",
+   "type": "md",
    "branch": "linux",
    "title": "Kali Linux Setup Guide (kaal)",
    "date": "2026-12-09",
@@ -89,6 +91,7 @@
   },
   {
    "slug": "pentest-field-notes",
+   "type": "md",
    "branch": "linux",
    "title": "Linux PrivEsc & TTY Stabilization",
    "date": "2026-12-08",

@@ -6,7 +6,17 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseFrontmatter, extractTitle, extractSummary, estimateReadTime, resolveUrl } from "../site/blogs/md.js";
+import {
+  parseFrontmatter,
+  extractTitle,
+  extractSummary,
+  estimateReadTime,
+  resolveUrl,
+  parseObsidianEmbed,
+  parseMdImage,
+  IMAGE_EXT_RE,
+  encodePathSegments,
+} from "../site/blogs/md.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CONFIG = JSON.parse(fs.readFileSync(path.join(ROOT, "portfolio.config.json"), "utf8"));
@@ -359,27 +369,62 @@ write("site/content.json", {
 });
 write("themes.json", { source: "built-in palettes", snapshot: TODAY, themes });
 
-// ---------- 7. Static HTML pages for each blog post + notes/**/*.md ----------
-function walkMarkdown(dir, base = dir) {
-  if (!fs.existsSync(dir)) return [];
-  const out = [];
+// ---------- 7. Static HTML pages for each blog post + notes/**/*.{md,canvas} ----------
+function walkNotes(dir, base = dir) {
+  const out = { mdFiles: [], canvasFiles: [], assetFiles: [] };
+  if (!fs.existsSync(dir)) return out;
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
     if (ent.name.startsWith(".")) continue;
     const full = path.join(dir, ent.name);
     if (ent.isDirectory()) {
-      out.push(...walkMarkdown(full, base));
-    } else if (ent.isFile() && /\.md$/i.test(ent.name)) {
+      const sub = walkNotes(full, base);
+      out.mdFiles.push(...sub.mdFiles);
+      out.canvasFiles.push(...sub.canvasFiles);
+      out.assetFiles.push(...sub.assetFiles);
+    } else if (ent.isFile()) {
       const rel = path.relative(base, full).replace(/\\/g, "/");
-      if (/^readme\.md$/i.test(rel)) continue;
-      out.push({ full, rel });
+      if (/\.md$/i.test(ent.name)) {
+        if (/^readme\.md$/i.test(rel)) continue;
+        out.mdFiles.push({ full, rel });
+      } else if (/\.canvas$/i.test(ent.name)) {
+        out.canvasFiles.push({ full, rel });
+      } else {
+        out.assetFiles.push({ full, rel });
+      }
     }
   }
   return out;
 }
 
-function renderMarkdownHtml(body, { baseDir = "", skipFirstH1 = true, esc }) {
+function summarizeCanvas(canvasData) {
+  const nodes = Array.isArray(canvasData?.nodes) ? canvasData.nodes : [];
+  const edges = Array.isArray(canvasData?.edges) ? canvasData.edges : [];
+  let imgs = 0;
+  let cards = 0;
+  let preview = "";
+  for (const n of nodes) {
+    if (n.type === "group") continue;
+    cards++;
+    if (n.type === "file" && IMAGE_EXT_RE.test(String(n.file || "").split("#")[0])) imgs++;
+    if (!preview && n.type === "text" && n.text) {
+      preview = String(n.text)
+        .replace(/^#+\s*/gm, "")
+        .replace(/!\[\[[^\]]+\]\]/g, "")
+        .replace(/!\[[^\]]*\]\([^)]+\)/g, "")
+        .replace(/[*_`>#=]/g, "")
+        .replace(/^\s*-\s*\[[ xX]\]\s*/gm, "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 140);
+    }
+  }
+  const stats = `${cards} card${cards === 1 ? "" : "s"}${imgs ? `, ${imgs} photo${imgs === 1 ? "" : "s"}` : ""}${edges.length ? `, ${edges.length} link${edges.length === 1 ? "" : "s"}` : ""}`;
+  return preview ? `${preview} (${stats})` : `Obsidian Canvas · ${stats}`;
+}
+
+function renderMarkdownHtml(body, { baseDir = "", assetMap = null, skipFirstH1 = true, esc }) {
   const inlineHtml = (text) => {
-    const re = /(`[^`]+`)|(\*\*[^*]+\*\*)|(\*[^*]+\*)|(!\[[^\]]*\]\([^)]+\))|(\[[^\]]+\]\([^)]+\))/g;
+    const re = /(`[^`]+`)|(==[^=]+==)|(\*\*[^*]+\*\*)|(\*[^*]+\*)|(~~[^~]+~~)|(!\[\[[^\]]+\]\])|(\[\[[^\]]+\]\])|(!\[[^\]]*\]\((?:<[^>]+>|[^)\n]+)\))|(\[[^\]]+\]\([^)\s]+\))/g;
     let out = "";
     let last = 0;
     let m;
@@ -389,16 +434,32 @@ function renderMarkdownHtml(body, { baseDir = "", skipFirstH1 = true, esc }) {
       if (m[1]) {
         out += `<code class="md-inline-code">${esc(tok.slice(1, -1))}</code>`;
       } else if (m[2]) {
-        out += `<strong>${esc(tok.slice(2, -2))}</strong>`;
+        out += `<mark class="md-mark">${esc(tok.slice(2, -2))}</mark>`;
       } else if (m[3]) {
-        out += `<em>${esc(tok.slice(1, -1))}</em>`;
+        out += `<strong>${esc(tok.slice(2, -2))}</strong>`;
       } else if (m[4]) {
-        const im = /^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)$/.exec(tok);
-        const src = im ? resolveUrl(im[2], baseDir) : "";
-        out += src ? `<img class="blog-inline-img" src="${esc(src)}" alt="${esc(im[1])}" loading="lazy">` : esc(tok);
+        out += `<em>${esc(tok.slice(1, -1))}</em>`;
       } else if (m[5]) {
+        out += `<del>${esc(tok.slice(2, -2))}</del>`;
+      } else if (m[6]) {
+        const emb = parseObsidianEmbed(tok.slice(3, -2));
+        const src = emb.isImage ? resolveUrl(emb.target, baseDir, assetMap) : "";
+        if (src) {
+          const wAttr = emb.width ? ` style="max-width:min(100%,${emb.width}px)"` : "";
+          out += `<img class="blog-inline-img" src="${esc(src)}" alt="${esc(emb.alt || emb.target.split("/").pop())}" loading="lazy"${wAttr}>`;
+        } else {
+          out += `<span class="md-wikilink">${esc(emb.alt || emb.target)}</span>`;
+        }
+      } else if (m[7]) {
+        const parts = tok.slice(2, -2).split("|");
+        out += `<span class="md-wikilink">${esc((parts[1] || parts[0]).trim())}</span>`;
+      } else if (m[8]) {
+        const im = parseMdImage(tok);
+        const src = im ? resolveUrl(im.rawUrl, baseDir, assetMap) : "";
+        out += src ? `<img class="blog-inline-img" src="${esc(src)}" alt="${esc(im.alt)}" loading="lazy">` : esc(tok);
+      } else if (m[9]) {
         const lm = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(tok);
-        const href = lm ? resolveUrl(lm[2], baseDir) : "";
+        const href = lm ? resolveUrl(lm[2], baseDir, assetMap) : "";
         if (lm && href) {
           const ext = /^https?:\/\//i.test(href) ? ` target="_blank" rel="noopener noreferrer"` : "";
           out += `<a class="kb-link" href="${esc(href)}"${ext}>${esc(lm[1])}</a>`;
@@ -443,7 +504,7 @@ function renderMarkdownHtml(body, { baseDir = "", skipFirstH1 = true, esc }) {
       continue;
     }
 
-    const hm = /^(#{1,4})\s+(.+)$/.exec(trimmed);
+    const hm = /^(#{1,6})\s+(.+)$/.exec(trimmed);
     if (hm) {
       const level = hm[1].length;
       if (level === 1 && skipFirstH1 && !skippedH1) {
@@ -458,12 +519,26 @@ function renderMarkdownHtml(body, { baseDir = "", skipFirstH1 = true, esc }) {
       continue;
     }
 
-    const im = /^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$/.exec(trimmed);
+    const wm = /^!\[\[([^\]]+)\]\]$/.exec(trimmed);
+    if (wm) {
+      const emb = parseObsidianEmbed(wm[1]);
+      if (emb.isImage) {
+        const src = resolveUrl(emb.target, baseDir, assetMap);
+        if (src) {
+          const wAttr = emb.width ? ` style="max-width:min(100%,${emb.width}px)"` : "";
+          out.push(`<figure class="blog-figure"><img src="${esc(src)}" alt="${esc(emb.alt || emb.target.split("/").pop())}" loading="lazy"${wAttr}>${emb.alt ? `<figcaption>${esc(emb.alt)}</figcaption>` : ""}</figure>`);
+        }
+        i++;
+        continue;
+      }
+    }
+
+    const im = parseMdImage(trimmed);
     if (im) {
-      const src = resolveUrl(im[2], baseDir);
+      const src = resolveUrl(im.rawUrl, baseDir, assetMap);
       if (src) {
-        const cap = im[3] || im[1];
-        out.push(`<figure class="blog-figure"><img src="${esc(src)}" alt="${esc(im[1] || "")}" loading="lazy">${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`);
+        const cap = im.title || im.alt;
+        out.push(`<figure class="blog-figure"><img src="${esc(src)}" alt="${esc(im.alt)}" loading="lazy">${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`);
       }
       i++;
       continue;
@@ -490,7 +565,14 @@ function renderMarkdownHtml(body, { baseDir = "", skipFirstH1 = true, esc }) {
         qLines.push(lines[i].trim().replace(/^>\s?/, ""));
         i++;
       }
-      out.push(`<blockquote class="blog-quote">${inlineHtml(qLines.join(" "))}</blockquote>`);
+      const callout = /^\[!([A-Za-z0-9_-]+)\]\s*(.*)$/.exec(qLines[0] || "");
+      if (callout) {
+        const cTitle = esc(callout[2] || callout[1].toUpperCase());
+        const cBody = qLines.length > 1 ? `<div>${inlineHtml(qLines.slice(1).join(" "))}</div>` : "";
+        out.push(`<blockquote class="blog-quote blog-callout"><div class="blog-callout-title">${cTitle}</div>${cBody}</blockquote>`);
+      } else {
+        out.push(`<blockquote class="blog-quote">${inlineHtml(qLines.join(" "))}</blockquote>`);
+      }
       continue;
     }
 
@@ -499,7 +581,14 @@ function renderMarkdownHtml(body, { baseDir = "", skipFirstH1 = true, esc }) {
       const tag = ordered ? "ol" : "ul";
       const items = [];
       while (i < lines.length && /^([-*]|\d+\.)\s+/.test(lines[i].trim())) {
-        items.push(`<li>${inlineHtml(lines[i].trim().replace(/^([-*]|\d+\.)\s+/, ""))}</li>`);
+        const rawItem = lines[i].trim().replace(/^([-*]|\d+\.)\s+/, "");
+        const task = /^\[( |x|X)\]\s+(.*)$/.exec(rawItem);
+        if (task) {
+          const checked = task[1].toLowerCase() === "x" ? " checked" : "";
+          items.push(`<li class="blog-task-item"><input type="checkbox" disabled${checked}><span>${inlineHtml(task[2])}</span></li>`);
+        } else {
+          items.push(`<li>${inlineHtml(rawItem)}</li>`);
+        }
         i++;
       }
       out.push(`<${tag} class="blog-ul">${items.join("")}</${tag}>`);
@@ -509,7 +598,18 @@ function renderMarkdownHtml(body, { baseDir = "", skipFirstH1 = true, esc }) {
     const pLines = [];
     while (i < lines.length) {
       const t = lines[i].trim();
-      if (!t || t.startsWith("#") || t.startsWith("```") || t.startsWith(">") || /^!\[.*\]\(.*\)$/.test(t) || /^([-*]|\d+\.)\s+/.test(t) || /^(-{3,}|\*{3,}|_{3,})$/.test(t)) break;
+      if (
+        !t ||
+        t.startsWith("#") ||
+        t.startsWith("```") ||
+        t.startsWith(">") ||
+        /^!\[\[[^\]]+\]\]$/.test(t) ||
+        parseMdImage(t) ||
+        /^([-*]|\d+\.)\s+/.test(t) ||
+        /^(-{3,}|\*{3,}|_{3,})$/.test(t)
+      ) {
+        break;
+      }
       pLines.push(t);
       i++;
     }
@@ -534,7 +634,39 @@ function buildBlogPages() {
   const siteTitle = esc(ID.domain || "NIRVANA");
   const author = esc(ID.name || "KAAL");
 
+  const notesTree = walkNotes(path.join(ROOT, "notes"));
+
+  // Build global asset index across notes/ (and optional obsidian imageFolder at root if present)
+  const assetIndex = new Map();
+  const prefFolder = String(CONFIG.obsidian?.imageFolder || "").replace(/\\/g, "/").replace(/^\/+|\/+$/g, "").toLowerCase();
+  const registerAsset = (rel, urlPrefix, priority = false) => {
+    const norm = rel.replace(/\\/g, "/").replace(/^\/+/, "");
+    const url = urlPrefix + encodePathSegments(norm);
+    const base = norm.split("/").pop().toLowerCase();
+    assetIndex.set(norm, url);
+    assetIndex.set(norm.toLowerCase(), url);
+    if (priority || !assetIndex.has(base)) assetIndex.set(base, url);
+    if (prefFolder && norm.toLowerCase().startsWith(prefFolder + "/")) {
+      const sub = norm.slice(prefFolder.length + 1);
+      assetIndex.set(sub, url);
+      assetIndex.set(sub.toLowerCase(), url);
+    }
+  };
+  for (const af of notesTree.assetFiles) {
+    const isPref = prefFolder && af.rel.toLowerCase().startsWith(prefFolder + "/");
+    registerAsset(af.rel, "/notes/", isPref);
+  }
+  if (CONFIG.obsidian?.imageFolder) {
+    const rootImgDir = path.join(ROOT, CONFIG.obsidian.imageFolder);
+    if (fs.existsSync(rootImgDir) && !rootImgDir.startsWith(path.join(ROOT, "notes"))) {
+      const rootWalk = walkNotes(rootImgDir);
+      const prefix = "/" + CONFIG.obsidian.imageFolder.replace(/\\/g, "/").replace(/^\/+|\/+$/g, "") + "/";
+      for (const af of rootWalk.assetFiles) registerAsset(af.rel, prefix, true);
+    }
+  }
+
   const allPosts = new Map();
+  const mdLookup = new Map();
 
   for (const postSlug of idx.posts || []) {
     const postFile = `site/blogs/${postSlug}.json`;
@@ -551,10 +683,10 @@ function buildBlogPages() {
         return "";
       })
       .join("\n      ");
-    allPosts.set(post.slug, { ...post, bodyHtml });
+    allPosts.set(post.slug, { ...post, type: "md", bodyHtml });
   }
 
-  for (const mdFile of walkMarkdown(path.join(ROOT, "notes"))) {
+  for (const mdFile of notesTree.mdFiles) {
     const raw = fs.readFileSync(mdFile.full, "utf8");
     const { meta, body } = parseFrontmatter(raw);
     const parts = mdFile.rel.split("/");
@@ -566,7 +698,7 @@ function buildBlogPages() {
     const stat = fs.statSync(mdFile.full);
     const fallbackDate = stat.mtime.toISOString().slice(0, 10);
     const dirRel = parts.slice(0, -1).join("/");
-    const baseDir = dirRel ? `/notes/${dirRel}` : "/notes";
+    const baseDir = dirRel ? `/notes/${encodePathSegments(dirRel)}` : "/notes";
     const title = extractTitle(body, meta, fileBase);
     const summary = extractSummary(body, meta);
     const readTime = meta.readTime || estimateReadTime(body);
@@ -578,8 +710,114 @@ function buildBlogPages() {
       branches.set(branchId, brObj);
       idx.branches.push(brObj);
     }
-    const bodyHtml = renderMarkdownHtml(body, { baseDir, skipFirstH1: true, esc });
-    allPosts.set(postSlug, { slug: postSlug, branch: branchId, title, date, readTime, tags, summary, bodyHtml });
+    const mdInfo = { slug: postSlug, title, markdown: body, baseDir, postHref: `/site/blogs/${postSlug}/` };
+    mdLookup.set(mdFile.rel, mdInfo);
+    mdLookup.set(mdFile.rel.toLowerCase(), mdInfo);
+    if (!mdLookup.has((fileBase + ".md").toLowerCase())) mdLookup.set((fileBase + ".md").toLowerCase(), mdInfo);
+
+    const bodyHtml = renderMarkdownHtml(body, { baseDir, assetMap: assetIndex, skipFirstH1: true, esc });
+    allPosts.set(postSlug, { slug: postSlug, type: "md", branch: branchId, title, date, readTime, tags, summary, bodyHtml });
+  }
+
+  for (const canvasFile of notesTree.canvasFiles) {
+    let canvas;
+    try {
+      canvas = JSON.parse(fs.readFileSync(canvasFile.full, "utf8"));
+    } catch (err) {
+      console.warn("skip invalid canvas:", canvasFile.rel, err?.message || err);
+      continue;
+    }
+    const meta = canvas.meta || {};
+    const parts = canvasFile.rel.split("/");
+    const fileBase = parts[parts.length - 1].replace(/\.canvas$/i, "");
+    const folder = parts.length > 1 ? parts[0].toLowerCase() : "tradecraft";
+    const branchId = slug(meta.branch || folder) || "tradecraft";
+    const postSlug = slug(meta.slug || fileBase);
+    if (!postSlug) continue;
+    const stat = fs.statSync(canvasFile.full);
+    const fallbackDate = stat.mtime.toISOString().slice(0, 10);
+    const dirRel = parts.slice(0, -1).join("/");
+    const baseDir = dirRel ? `/notes/${encodePathSegments(dirRel)}` : "/notes";
+    const title = meta.title || fileBase.replace(/[-_]+/g, " ");
+    const nodes = Array.isArray(canvas.nodes) ? canvas.nodes : [];
+    const cardCount = nodes.filter((n) => n.type !== "group").length;
+    const summary = meta.summary || summarizeCanvas(canvas);
+    const readTime = meta.readTime || `${cardCount} card${cardCount === 1 ? "" : "s"}`;
+    const tags = Array.isArray(meta.tags) ? meta.tags : meta.tags ? [meta.tags] : [branchId, "canvas"];
+    const date = meta.date || fallbackDate;
+    if (!branches.has(branchId)) {
+      const name = branchId.replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+      const brObj = { id: branchId, name, desc: "Canvas & field notes." };
+      branches.set(branchId, brObj);
+      idx.branches.push(brObj);
+    }
+
+    // Prefer local assets inside the canvas directory, falling back to global notes/ asset index
+    const localAssets = new Map(assetIndex);
+    if (dirRel) {
+      for (const af of notesTree.assetFiles) {
+        if (af.rel.startsWith(dirRel + "/")) {
+          const sub = af.rel.slice(dirRel.length + 1);
+          const url = "/notes/" + encodePathSegments(af.rel);
+          localAssets.set(sub, url);
+          localAssets.set(sub.toLowerCase(), url);
+          localAssets.set(sub.split("/").pop().toLowerCase(), url);
+        }
+      }
+    }
+
+    const usedAssets = {};
+    const collectAssetKey = (rawTarget) => {
+      const url = resolveUrl(rawTarget, baseDir, localAssets);
+      if (url) {
+        const clean = String(rawTarget || "").trim().replace(/^<|>$/g, "").split("#")[0].replace(/\\/g, "/").replace(/^\.\//, "");
+        if (clean) {
+          usedAssets[clean] = url;
+          usedAssets[clean.toLowerCase()] = url;
+          usedAssets[clean.split("/").pop().toLowerCase()] = url;
+        }
+      }
+      return url;
+    };
+
+    const resolvedNodes = nodes.map((n) => {
+      const next = { ...n };
+      if (n.type === "file" && n.file) {
+        const fileStr = String(n.file).replace(/\\/g, "/");
+        if (/\.md$/i.test(fileStr.split("#")[0])) {
+          const cleanMd = fileStr.split("#")[0].replace(/^\.\//, "");
+          const mdEntry = mdLookup.get(cleanMd) || mdLookup.get(cleanMd.toLowerCase()) || mdLookup.get(cleanMd.split("/").pop().toLowerCase());
+          if (mdEntry) {
+            next.markdown = mdEntry.markdown;
+            next.baseDir = mdEntry.baseDir;
+            next.postHref = mdEntry.postHref;
+          }
+        } else {
+          next.resolvedSrc = collectAssetKey(fileStr);
+        }
+      } else if (n.type === "group" && n.background) {
+        next.resolvedBackground = collectAssetKey(n.background);
+      } else if (n.type === "text" && n.text) {
+        for (const wm of String(n.text).matchAll(/!\[\[([^\]]+)\]\]/g)) {
+          const emb = parseObsidianEmbed(wm[1]);
+          if (emb.isImage) collectAssetKey(emb.target);
+        }
+        for (const im of String(n.text).matchAll(/!\[[^\]]*\]\((?:<([^>]+)>|([^)\n]+?))(?:\s+"[^"]*")?\)/g)) {
+          collectAssetKey((im[1] || im[2] || "").trim());
+        }
+      }
+      return next;
+    });
+
+    const canvasPayload = {
+      ...canvas,
+      baseDir,
+      assets: usedAssets,
+      nodes: resolvedNodes,
+    };
+    write(`site/blogs/${postSlug}/canvas.json`, JSON.stringify(canvasPayload));
+    const bodyHtml = `<div class="kb-canvas-mount" data-canvas-src="/site/blogs/${esc(postSlug)}/canvas.json"><p class="kb-muted">Loading canvas…</p></div>`;
+    allPosts.set(postSlug, { slug: postSlug, type: "canvas", branch: branchId, title, date, readTime, tags, summary, bodyHtml });
   }
 
   const ordered = [...allPosts.values()].sort((a, b) => (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title));
@@ -589,6 +827,7 @@ function buildBlogPages() {
   for (const post of ordered) {
     postsList.push({
       slug: post.slug,
+      type: post.type || "md",
       branch: post.branch,
       title: post.title,
       date: post.date || "",
@@ -599,6 +838,7 @@ function buildBlogPages() {
     const br = branches.get(post.branch);
     const tagsHtml = (post.tags || []).map((t) => `<span class="blog-tag">#${esc(t)}</span>`).join("");
     const bodyHtml = post.bodyHtml || "";
+    const pageClass = post.type === "canvas" ? "kb-page is-canvas-page" : "kb-page";
 
     const html = `<!doctype html>
 <html lang="en">
@@ -617,7 +857,7 @@ function buildBlogPages() {
 <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body>
-<div class="kb-page">
+<div class="${pageClass}">
   <header class="kb-top">
     <a class="kb-brand" href="/site/blogs/"><img class="kb-brand-logo" src="/assets/nirvana-logo.png" alt="" width="42" height="40"><span class="sr-only">${siteTitle}</span></a>
     <nav class="kb-nav" aria-label="Blog navigation">

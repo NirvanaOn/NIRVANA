@@ -123,7 +123,13 @@ function buildDateList(items, showBranch = false) {
     li.append(make("span", "kb-date", fmtDate(post.updated || post.date)));
     const link = make("a", "kb-link", post.title);
     link.href = post.href;
-    li.append(link);
+    if (post.type === "canvas") {
+      const wrap = make("span", "");
+      wrap.append(link, make("span", "kb-row-badge", "canvas"));
+      li.append(wrap);
+    } else {
+      li.append(link);
+    }
     const meta = [];
     if (showBranch && bm.has(post.branch)) meta.push(bm.get(post.branch).name);
     if (post.readTime) meta.push(post.readTime);

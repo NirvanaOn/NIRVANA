@@ -81,3 +81,27 @@ document.addEventListener("keydown", (e) => {
     location.href = "/site/blogs/?search=1";
   }
 });
+
+const canvasMount = document.querySelector(".kb-canvas-mount[data-canvas-src]");
+if (canvasMount) {
+  Promise.all([
+    import("/site/blogs/canvas.js"),
+    fetch(canvasMount.dataset.canvasSrc).then((r) => (r.ok ? r.json() : null)),
+  ])
+    .then(([{ renderCanvas }, canvasData]) => {
+      if (!canvasData) {
+        canvasMount.textContent = "Could not load canvas.";
+        return;
+      }
+      document.querySelector(".kb-page")?.classList.add("is-canvas-page");
+      canvasMount.replaceChildren(
+        renderCanvas(canvasData, {
+          baseDir: canvasData.baseDir || "",
+          assetMap: canvasData.assets || null,
+        }),
+      );
+    })
+    .catch(() => {
+      canvasMount.textContent = "Could not load canvas.";
+    });
+}

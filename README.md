@@ -22,11 +22,18 @@ Then open:
 - `site/commands/` — Modular Linux & pentesting command reference (`index.json` + 12 topic modules)
 - `site/blogs/` — Static blog pages, branch views, Markdown parser (`md.js`), and GitHub notes fetcher (`github.js`, `read/`)
 - `portfolio.config.json` — Identity, themes, and optional GitHub notes repository (`notesRepo`) configuration
-- `scripts/build-data.mjs` — Static site data and blog page generator
+- `scripts/build-data.mjs` — Static site data and blog page generator (supports `.md` and Obsidian `.canvas`)
+- `scripts/post-canvas.mjs` — One-command Obsidian `.canvas` + image importer
 
 ## Update content & rebuild
 
-Edit `portfolio.config.json` or blog entries under `site/blogs/`, then regenerate the static data and blog HTML pages:
+Edit `portfolio.config.json` or notes under `notes/`, or import an Obsidian Canvas + its photos in one command:
+
+```powershell
+node scripts/post-canvas.mjs "C:\path\to\Vault\My Note.canvas" linux
+```
+
+Then regenerate the static data and blog HTML pages (already done automatically by `post-canvas.mjs`):
 
 ```powershell
 node scripts/build-data.mjs

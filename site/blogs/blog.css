@@ -567,3 +567,427 @@ html[style*="color-scheme: light"] .kb-brand-logo {
 .kb-gh-link:hover {
   color: var(--ink);
 }
+
+/* ---------- Obsidian Markdown Extras ---------- */
+.md-mark {
+  padding: 0 4px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+  color: var(--ink);
+}
+
+.md-wikilink {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ty) 14%, var(--bg));
+  color: var(--ty);
+  font-size: 12px;
+}
+
+.blog-callout {
+  background: color-mix(in srgb, var(--accent) 6%, var(--bg));
+  border-radius: 0 6px 6px 0;
+  padding: 8px 14px;
+}
+
+.blog-callout-title {
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.blog-task-item {
+  list-style: none;
+  margin-left: -18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.blog-task-item input[type="checkbox"] {
+  margin-top: 3px;
+  accent-color: var(--kw);
+}
+
+/* ---------- Obsidian Canvas Viewer (canvas.js) ---------- */
+.kb-page.is-canvas-page {
+  max-width: min(94vw, 1320px);
+}
+
+.kb-row-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ty) 13%, var(--bg));
+  color: var(--ty);
+  font-size: 10.5px;
+  line-height: 15px;
+  vertical-align: middle;
+}
+
+.kb-cv-wrap {
+  display: grid;
+  grid-template-rows: auto minmax(500px, 72vh);
+  border: 1px solid color-mix(in srgb, var(--dim) 24%, transparent);
+  border-radius: 8px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.kb-cv-wrap.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  border: 0;
+  border-radius: 0;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+html.is-canvas-full,
+html.is-canvas-full body {
+  overflow: hidden;
+}
+
+.kb-cv-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 8px 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--dim) 20%, transparent);
+  background: color-mix(in srgb, var(--ink) 2.5%, var(--bg));
+}
+
+.kb-cv-tools-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.kb-cv-hint {
+  color: var(--dim);
+  font-size: 11px;
+  margin-left: 6px;
+}
+
+.kb-cv-btn {
+  padding: 4px 9px;
+  font-size: 11.5px;
+}
+
+.kb-cv-viewport {
+  position: relative;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  outline: none;
+  background-color: var(--bg);
+  background-image: radial-gradient(color-mix(in srgb, var(--dim) 32%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.kb-cv-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.kb-cv-viewport[hidden] {
+  display: none;
+}
+
+.kb-cv-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+}
+
+.kb-cv-groups,
+.kb-cv-cards,
+.kb-cv-edge-labels {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.kb-cv-groups {
+  z-index: 1;
+}
+
+.kb-cv-edges {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.kb-cv-edge-labels {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.kb-cv-cards {
+  z-index: 3;
+}
+
+.kb-cv-edge-g {
+  --edge-color: color-mix(in srgb, var(--dim) 78%, var(--ink));
+}
+
+.kb-cv-edge-path {
+  fill: none;
+  stroke: var(--edge-color);
+  stroke-width: 2px;
+  stroke-linecap: round;
+}
+
+.kb-cv-edge-arrow {
+  fill: var(--edge-color);
+}
+
+.kb-cv-edge-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, var(--edge-color, var(--dim)) 45%, transparent);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.kb-cv-group {
+  position: absolute;
+  border: 1.5px solid color-mix(in srgb, var(--dim) 36%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ink) 2.5%, transparent);
+  box-sizing: border-box;
+}
+
+.kb-cv-group.has-color {
+  border-color: color-mix(in srgb, var(--node-color) 55%, transparent);
+  background: color-mix(in srgb, var(--node-color) 7%, transparent);
+}
+
+.kb-cv-group-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 9px;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.kb-cv-group-bg.is-cover {
+  object-fit: cover;
+}
+
+.kb-cv-group-bg.is-ratio {
+  object-fit: contain;
+}
+
+.kb-cv-group-label {
+  position: absolute;
+  left: 4px;
+  bottom: calc(100% + 6px);
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--node-color, var(--dim)) 18%, var(--bg));
+  color: var(--ink);
+  font: 600 12.5px/18px "Plex Mono", ui-monospace, monospace;
+  white-space: nowrap;
+}
+
+.kb-cv-node {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  border: 1.5px solid color-mix(in srgb, var(--dim) 34%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ink) 3.5%, var(--bg));
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+}
+
+.kb-cv-node.has-color {
+  border-color: color-mix(in srgb, var(--node-color) 65%, transparent);
+  background: color-mix(in srgb, var(--node-color) 11%, var(--bg));
+}
+
+.kb-cv-node-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px 14px;
+  border-top: 0;
+  user-select: text;
+  cursor: auto;
+  scrollbar-width: thin;
+  align-content: start;
+}
+
+.kb-cv-node-body .blog-h2:first-child,
+.kb-cv-node-body .blog-h3:first-child {
+  margin-top: 0;
+}
+
+.kb-cv-node-body img {
+  cursor: zoom-in;
+}
+
+.kb-cv-node.is-image {
+  padding: 0;
+  cursor: zoom-in;
+  background: color-mix(in srgb, var(--ink) 2%, var(--bg));
+}
+
+.kb-cv-file-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.kb-cv-file-cap {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  max-width: calc(100% - 16px);
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  color: var(--chrome);
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transition: opacity 150ms ease;
+  pointer-events: none;
+}
+
+.kb-cv-node.is-image:hover .kb-cv-file-cap {
+  opacity: 1;
+}
+
+.kb-cv-file-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--dim) 20%, transparent);
+  background: color-mix(in srgb, var(--ink) 4%, var(--bg));
+}
+
+.kb-cv-file-name {
+  color: var(--fn);
+  font-size: 12px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kb-cv-file-missing {
+  margin: auto;
+  padding: 12px;
+  color: var(--dim);
+  font-size: 11.5px;
+  text-align: center;
+  word-break: break-word;
+}
+
+.kb-cv-link-card {
+  margin: auto 0;
+  padding: 14px;
+  display: grid;
+  gap: 6px;
+}
+
+.kb-cv-link-host {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 12.5px;
+}
+
+.kb-cv-link-url {
+  font-size: 11.5px;
+  word-break: break-all;
+}
+
+.kb-cv-outline {
+  padding: 20px;
+  overflow-y: auto;
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.kb-cv-outline[hidden] {
+  display: none;
+}
+
+.kb-cv-outline-item {
+  padding: 14px 16px;
+  border-radius: 6px;
+  border-left: 3px solid color-mix(in srgb, var(--dim) 45%, transparent);
+  background: color-mix(in srgb, var(--ink) 3%, var(--bg));
+  display: grid;
+  gap: 10px;
+}
+
+.kb-cv-outline-item img {
+  cursor: zoom-in;
+}
+
+.kb-cv-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  place-items: center;
+  gap: 14px;
+  padding: 24px;
+  background: color-mix(in srgb, #000 84%, transparent);
+  backdrop-filter: blur(4px);
+}
+
+.kb-cv-lightbox img {
+  max-width: min(94vw, 1440px);
+  max-height: calc(100vh - 100px);
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+}
+
+.kb-cv-lightbox-cap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #ebe6db;
+  font-size: 12px;
+}
+
+@media (max-width: 680px) {
+  .kb-cv-wrap {
+    grid-template-rows: auto minmax(420px, 68vh);
+  }
+  .kb-cv-hint {
+    display: none;
+  }
+}

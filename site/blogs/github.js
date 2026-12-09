@@ -1,4 +1,5 @@
-import { parseFrontmatter, extractTitle, extractSummary, estimateReadTime } from "./md.js";
+import { parseFrontmatter, extractTitle, extractSummary, estimateReadTime, IMAGE_EXT_RE } from "./md.js";
+import { extractCanvasSummary } from "./canvas.js";
 
 const THEME_KEY = "nirvana.scheme";
 const DEFAULT_THEME = "blackmoney";
@@ -96,21 +97,50 @@ export async function fetchGitHubNotes(notesRepo, branches, { force = false } = 
     });
 
     const branchIds = new Set((branches || []).map((b) => b.id));
-    const mdFiles = (tree.tree || []).filter((n) => n.type === "blob" && /\.md$/i.test(n.path) && n.path.includes("/") && !/\/README\.md$/i.test(n.path));
+    const blobs = (tree.tree || []).filter((n) => n.type === "blob");
+    const rawUrlOf = (filePath) =>
+      `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${encodeURIComponent(branch)}/${filePath.split("/").map(encodeURIComponent).join("/")}`;
 
-    const loaded = await Promise.all(
+    const repoAssets = new Map();
+    const mdByPath = new Map();
+    for (const b of blobs) {
+      if (/\.md$/i.test(b.path)) mdByPath.set(b.path, b);
+      if (IMAGE_EXT_RE.test(b.path) || /\.pdf$/i.test(b.path)) {
+        const url = rawUrlOf(b.path);
+        const base = b.path.split("/").pop().toLowerCase();
+        repoAssets.set(b.path, url);
+        repoAssets.set(b.path.toLowerCase(), url);
+        if (!repoAssets.has(base)) repoAssets.set(base, url);
+      }
+    }
+
+    const mdFiles = blobs.filter((n) => /\.md$/i.test(n.path) && n.path.includes("/") && !/\/README\.md$/i.test(n.path));
+    const canvasFiles = blobs.filter((n) => /\.canvas$/i.test(n.path) && !/^\.obsidian\//i.test(n.path));
+
+    const pickAssetsForText = (text) => {
+      const normalized = String(text || "").replace(/\\\//g, "/").toLowerCase();
+      const out = {};
+      for (const [k, v] of repoAssets) {
+        const kl = k.toLowerCase();
+        const base = kl.split("/").pop();
+        if (normalized.includes(kl) || (base && normalized.includes(base))) out[k] = v;
+      }
+      return out;
+    };
+
+    const loadedMd = await Promise.all(
       mdFiles.map(async (file) => {
         const parts = file.path.split("/");
         const folder = parts[0];
         const fileName = parts[parts.length - 1].replace(/\.md$/i, "");
-        const rawUrl = `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${encodeURIComponent(branch)}/${file.path.split("/").map(encodeURIComponent).join("/")}`;
-        const raw = await loadText(rawUrl);
+        const raw = await loadText(rawUrlOf(file.path));
         if (!raw) return null;
         const { meta, body } = parseFrontmatter(raw);
         const dirPath = parts.slice(0, -1).join("/");
-        const baseDir = `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${encodeURIComponent(branch)}/${dirPath.split("/").map(encodeURIComponent).join("/")}`;
+        const baseDir = rawUrlOf(dirPath);
         const branchId = meta.branch || (branchIds.has(folder) ? folder : folder.toLowerCase());
         return {
+          type: "md",
           slug: meta.slug || fileName,
           branch: branchId,
           title: extractTitle(body, meta, fileName),
@@ -120,6 +150,7 @@ export async function fetchGitHubNotes(notesRepo, branches, { force = false } = 
           summary: extractSummary(body, meta),
           markdown: body,
           baseDir,
+          assetMap: pickAssetsForText(body),
           rawPath: file.path,
           githubUrl: `https://github.com/${owner}/${repo}/blob/${branch}/${file.path}`,
           href: `/site/blogs/read/?note=${encodeURIComponent(file.path)}`,
@@ -128,7 +159,57 @@ export async function fetchGitHubNotes(notesRepo, branches, { force = false } = 
       }),
     );
 
-    const posts = loaded.filter(Boolean);
+    const loadedCanvases = await Promise.all(
+      canvasFiles.map(async (file) => {
+        const parts = file.path.split("/");
+        const folder = parts.length > 1 ? parts[0] : "tradecraft";
+        const fileName = parts[parts.length - 1].replace(/\.canvas$/i, "");
+        const raw = await loadText(rawUrlOf(file.path));
+        if (!raw) return null;
+        let canvas;
+        try {
+          canvas = JSON.parse(raw);
+        } catch {
+          return null;
+        }
+        const meta = canvas.meta || {};
+        const dirPath = parts.slice(0, -1).join("/");
+        const baseDir = dirPath ? rawUrlOf(dirPath) : `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${encodeURIComponent(branch)}`;
+        const branchId = meta.branch || (branchIds.has(folder) ? folder : folder.toLowerCase());
+        const nodes = Array.isArray(canvas.nodes) ? canvas.nodes : [];
+        await Promise.all(
+          nodes.map(async (n) => {
+            if (n.type === "file" && /\.md$/i.test(String(n.file || ""))) {
+              const target = mdByPath.get(n.file) || [...mdByPath.values()].find((m) => m.path.endsWith(`/${n.file}`) || m.path.toLowerCase() === n.file.toLowerCase());
+              if (target) {
+                const mdRaw = await loadText(rawUrlOf(target.path));
+                if (mdRaw) n.markdown = parseFrontmatter(mdRaw).body;
+              }
+            }
+          }),
+        );
+        const cardCount = nodes.filter((n) => n.type !== "group").length;
+        return {
+          type: "canvas",
+          slug: meta.slug || fileName,
+          branch: branchId,
+          title: meta.title || fileName.replace(/[-_]+/g, " "),
+          date: meta.date || "",
+          readTime: meta.readTime || `${cardCount} cards`,
+          tags: Array.isArray(meta.tags) ? meta.tags : meta.tags ? [meta.tags] : [branchId, "canvas"],
+          summary: meta.summary || extractCanvasSummary(canvas),
+          canvas,
+          baseDir,
+          assetMap: pickAssetsForText(raw),
+          rawPath: file.path,
+          githubUrl: `https://github.com/${owner}/${repo}/blob/${branch}/${file.path}`,
+          href: `/site/blogs/read/?note=${encodeURIComponent(file.path)}`,
+          source: "github",
+        };
+      }),
+    );
+
+    const posts = [...loadedMd, ...loadedCanvases].filter(Boolean);
     try {
       sessionStorage.setItem(cacheKey, JSON.stringify({ at: Date.now(), posts }));
     } catch {}
