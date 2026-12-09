@@ -1,0 +1,98 @@
+{
+  "id": "linux-files-perms",
+  "label": "08 · Files, Perms, Find & Archives",
+  "group": "linux",
+  "summary": "File & directory operations, viewing/editing, chmod/chown/ACL permissions, searching/grep, and tar/zip/7z archiving.",
+  "sections": [
+    {
+      "title": "1. File & Directory Operations",
+      "commands": [
+        { "cmd": "ls -la", "desc": "List all files with details including hidden" },
+        { "cmd": "ls -lh", "desc": "Human-readable file sizes" },
+        { "cmd": "ls -lt", "desc": "Sort by modification time" },
+        { "cmd": "cd /path/to/dir", "desc": "Change directory (cd .. up, cd ~ home, cd - previous)" },
+        { "cmd": "pwd", "desc": "Print working directory" },
+        { "cmd": "mkdir -p a/b/c", "desc": "Create nested directories" },
+        { "cmd": "rmdir dir", "desc": "Remove empty directory" },
+        { "cmd": "rm -rf dir", "desc": "Force remove directory recursively" },
+        { "cmd": "cp -r src dest", "desc": "Copy directory recursively" },
+        { "cmd": "mv file dest", "desc": "Move or rename file" },
+        { "cmd": "touch file", "desc": "Create empty file / update timestamp" },
+        { "cmd": "ln -s target link", "desc": "Create symbolic link (without -s = hard link)" },
+        { "cmd": "tree -L 2", "desc": "Display directory tree (depth limit 2)" }
+      ]
+    },
+    {
+      "title": "2. File Viewing & Editing",
+      "commands": [
+        { "cmd": "cat -n file", "desc": "Print file contents with line numbers (tac = reverse)" },
+        { "cmd": "less file", "desc": "Page forward/backward through file (q to quit, /search)" },
+        { "cmd": "head -n 20 file", "desc": "Show first 20 lines (default 10)" },
+        { "cmd": "tail -n 50 file", "desc": "Show last 50 lines (default 10)" },
+        { "cmd": "tail -f file", "desc": "Follow file in real time (logs)" },
+        { "cmd": "diff -u file1 file2", "desc": "Compare two files in unified diff format" },
+        { "cmd": "wc -l file", "desc": "Count lines (wc without -l = lines, words, chars)" },
+        { "cmd": "od -c file", "desc": "Octal/character dump of file" },
+        { "cmd": "xxd file", "desc": "Hex dump of file" },
+        { "cmd": "strings file", "desc": "Extract readable strings from binary" }
+      ]
+    },
+    {
+      "title": "3. File Permissions, Ownership & ACLs",
+      "commands": [
+        { "cmd": "chmod 755 file", "desc": "Set rwxr-xr-x permissions" },
+        { "cmd": "chmod +x file", "desc": "Add execute permission (-w removes write)" },
+        { "cmd": "chmod -R 644 dir", "desc": "Recursively set rw-r--r-- permissions" },
+        { "cmd": "chown user:group file", "desc": "Change owner and group (-R recursive)" },
+        { "cmd": "chgrp group file", "desc": "Change file group" },
+        { "cmd": "umask 022", "desc": "Show/set default permissions mask" },
+        { "cmd": "stat file", "desc": "Detailed file metadata & timestamps" },
+        { "cmd": "lsattr file && chattr +i file", "desc": "List attributes / make file immutable" },
+        { "cmd": "getfacl file && setfacl -m u:user:rw file", "desc": "Get or set POSIX file ACLs" }
+      ],
+      "tables": [
+        {
+          "title": "Permission Octal Reference",
+          "headers": ["Octal", "Permission"],
+          "rows": [
+            ["7", "rwx (read + write + execute)"],
+            ["6", "rw- (read + write)"],
+            ["5", "r-x (read + execute)"],
+            ["4", "r-- (read only)"],
+            ["0", "--- (none)"]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "8. Archiving & Compression",
+      "commands": [
+        { "cmd": "tar -cvf archive.tar dir", "desc": "Create tar archive (-xvf extract, -tvf list)" },
+        { "cmd": "tar -czvf archive.tar.gz dir", "desc": "Create gzipped tar (-xzvf extract)" },
+        { "cmd": "tar -cjvf archive.tar.bz2 dir", "desc": "Create bzip2 tar (-xjvf extract)" },
+        { "cmd": "gzip file && gzip -d file.gz", "desc": "Compress / decompress .gz (gunzip)" },
+        { "cmd": "bzip2 file && bunzip2 file.bz2", "desc": "Compress / decompress .bz2" },
+        { "cmd": "xz file && unxz file.xz", "desc": "Compress / decompress .xz" },
+        { "cmd": "zip -r archive.zip dir", "desc": "Create zip archive (unzip / unzip -l)" },
+        { "cmd": "7z a archive.7z dir && 7z x archive.7z", "desc": "Create / extract 7z archive" }
+      ]
+    },
+    {
+      "title": "9. Searching & Finding (find, locate, grep)",
+      "commands": [
+        { "cmd": "find / -name \"file\"", "desc": "Find by exact name (-iname for case-insensitive)" },
+        { "cmd": "find / -type f -name \"*.txt\"", "desc": "Find files only (-type d for dirs)" },
+        { "cmd": "find / -size +100M", "desc": "Find files larger than 100MB" },
+        { "cmd": "find / -mtime -7", "desc": "Files modified in last 7 days" },
+        { "cmd": "find / -perm -4000", "desc": "Find SUID files (-2000 SGID, -o+w world-writable)" },
+        { "cmd": "find / -user username", "desc": "Files owned by user" },
+        { "cmd": "find . -empty", "desc": "Find empty files/dirs" },
+        { "cmd": "find . -exec cmd {} \\;", "desc": "Execute command on each result" },
+        { "cmd": "locate file", "desc": "Fast DB file search (run updatedb to refresh)" },
+        { "cmd": "which cmd && whereis cmd && type cmd", "desc": "Locate binary, man/source, and shell type" },
+        { "cmd": "grep -rni \"pattern\" dir/", "desc": "Recursive, line-numbered, case-insensitive search" },
+        { "cmd": "grep -v \"pattern\" file", "desc": "Invert match (-l filenames only, -c count, -E extended regex)" }
+      ]
+    }
+  ]
+}

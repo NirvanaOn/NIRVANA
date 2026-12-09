@@ -1,0 +1,74 @@
+{
+  "id": "shell-text-scripting",
+  "label": "11 · Text, jq, Regex & Scripting",
+  "group": "shell",
+  "summary": "awk, sed, jq, regex patterns, Bash scripting, file descriptor redirection, traps & signals, ANSI colors, and one-liners.",
+  "sections": [
+    {
+      "title": "13. Text Processing (awk, sed, cut, sort, uniq, tr)",
+      "commands": [
+        { "cmd": "awk -F: '{print $1}' /etc/passwd", "desc": "Print first field with : delimiter" },
+        { "cmd": "awk '{count[$1]++} END{for(k in count) print k, count[k]}' file", "desc": "Count frequency of first column" },
+        { "cmd": "awk '{sum+=$2} END{print sum}' file", "desc": "Sum numeric values in column 2" },
+        { "cmd": "awk '!seen[$0]++' file", "desc": "Deduplicate lines while preserving order" },
+        { "cmd": "sed -i 's/old/new/g' file", "desc": "Global in-place search & replace" },
+        { "cmd": "sed -n '5,10p' file", "desc": "Print lines 5 to 10" },
+        { "cmd": "sed '/^$/d;/^#/d' file", "desc": "Delete blank and comment lines" },
+        { "cmd": "cut -d: -f1 file", "desc": "Cut field 1 using : delimiter" },
+        { "cmd": "sort -rn -k2 file | uniq -c", "desc": "Reverse numeric sort on col 2 & count unique" },
+        { "cmd": "tr 'a-z' 'A-Z'", "desc": "Convert stdin lowercase to uppercase" },
+        { "cmd": "column -t file", "desc": "Align whitespace columns into table" },
+        { "cmd": "xargs -I{} cmd {}", "desc": "Build & run command per stdin line" }
+      ]
+    },
+    {
+      "title": "jq — JSON Processing",
+      "commands": [
+        { "cmd": "cat file.json | jq .", "desc": "Pretty print JSON" },
+        { "cmd": "jq '.[] | select(.v > 1)' file.json", "desc": "Filter JSON array elements" },
+        { "cmd": "jq -r '.[] | [.name, .email] | @csv' data.json", "desc": "Convert JSON array to CSV" },
+        { "cmd": "jq 'keys, length' file.json", "desc": "Get object keys or array length" },
+        { "cmd": "nmap -oJ scan.json TARGET && jq '.nmaprun.host[].ports.port[] | {port: .portid, state: .state.state, service: .service.name}' scan.json", "desc": "Parse Nmap JSON output" }
+      ]
+    },
+    {
+      "title": "Regex & One-Liners",
+      "commands": [
+        { "cmd": "grep -oE '\\b([0-9]{1,3}\\.){3}[0-9]{1,3}\\b' file", "desc": "Extract all IPv4 addresses" },
+        { "cmd": "grep -oE 'https?://[^ ]+' file", "desc": "Extract all HTTP/HTTPS URLs" },
+        { "cmd": "grep -oE '[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}' file", "desc": "Extract all email addresses" },
+        { "cmd": "du -ah / 2>/dev/null | sort -rh | head -10", "desc": "Find 10 largest files/dirs on disk" },
+        { "cmd": "ps aux | grep process | grep -v grep | awk '{print $2}' | xargs kill -9", "desc": "Kill all processes matching name" },
+        { "cmd": "for i in {1..254}; do ping -c1 -W1 192.168.1.$i &>/dev/null && echo \"192.168.1.$i is up\"; done", "desc": "Ping sweep /24 subnet in Bash" },
+        { "cmd": "(echo >/dev/tcp/192.168.1.1/80) 2>/dev/null && echo open || echo closed", "desc": "Pure Bash TCP port check (no nmap)" },
+        { "cmd": "grep -rl \"old\" . | xargs sed -i 's/old/new/g'", "desc": "Replace string across all files in dir" },
+        { "cmd": "ss -tlnp | awk 'NR>1{print $4}' | cut -d: -f2", "desc": "List listening TCP port numbers" }
+      ]
+    },
+    {
+      "title": "Bash Scripting, Redirection, Traps & Signals",
+      "tables": [
+        {
+          "title": "Linux Signals Reference",
+          "headers": ["Signal", "Number", "Meaning"],
+          "rows": [
+            ["SIGHUP", "1", "Hangup (reload config)"],
+            ["SIGINT", "2", "Interrupt (Ctrl+C)"],
+            ["SIGQUIT", "3", "Quit (Ctrl+\\)"],
+            ["SIGKILL", "9", "Force kill (cannot trap)"],
+            ["SIGTERM", "15", "Graceful termination"],
+            ["SIGTSTP", "18", "Terminal stop (Ctrl+Z)"],
+            ["EXIT / ERR", "—", "Bash pseudo-signals on exit or error"]
+          ]
+        }
+      ],
+      "snippets": [
+        {
+          "title": "Bash Script, Traps & Redirection Reference",
+          "lang": "bash",
+          "code": "#!/bin/bash\nset -euo pipefail\nTMPFILE=$(mktemp)\ncleanup() {\n  local exit_code=$?\n  rm -f \"$TMPFILE\"\n  exit $exit_code\n}\ntrap cleanup EXIT INT TERM\ntrap 'echo \"Error on line $LINENO: $BASH_COMMAND\" >&2' ERR\n\n# Redirection & File Descriptors (0=stdin, 1=stdout, 2=stderr)\ncmd > out.txt 2>&1          # Both stdout & stderr (shorthand: cmd &> out.txt)\ncmd 2>/dev/null             # Discard stderr\ndiff <(cmd1) <(cmd2)        # Process substitution\n\n# ANSI Colors\nGREEN='\\033[0;32m'; RED='\\033[0;31m'; NC='\\033[0m'\necho -e \"${GREEN}[+] Success${NC}\""
+        }
+      ]
+    }
+  ]
+}

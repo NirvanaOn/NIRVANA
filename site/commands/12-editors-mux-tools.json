@@ -1,0 +1,98 @@
+{
+  "id": "editors-mux-tools",
+  "label": "12 · Tmux, Vim, Nano, Git, Docker & Tools",
+  "group": "shell",
+  "summary": "Tmux, Screen, Vim, Nano, Bash/Zsh shortcuts, Git, Docker, Python/Pip, Productivity CLI tools, ffmpeg, ImageMagick & deep command guides.",
+  "sections": [
+    {
+      "title": "Tmux & Screen Shortcuts",
+      "commands": [
+        { "cmd": "tmux new -s mysession", "desc": "Start named tmux session (attach: tmux attach -t mysession)" },
+        { "cmd": "tmux ls && tmux kill-session -t mysession", "desc": "List or kill tmux sessions" },
+        { "cmd": "screen -S mysession && screen -r mysession", "desc": "Start or reattach GNU Screen session" }
+      ],
+      "tables": [
+        {
+          "title": "Tmux Shortcuts (Prefix: Ctrl+B)",
+          "headers": ["Action", "Shortcut"],
+          "rows": [
+            ["Detach / List sessions", "Ctrl+B → D  /  Ctrl+B → S"],
+            ["New / Next / Prev / Rename window", "Ctrl+B → C / N / P / ,"],
+            ["Split vertical / horizontal", "Ctrl+B → %  /  Ctrl+B → \""],
+            ["Switch / Zoom / Close pane", "Ctrl+B → Arrows / Z / X"],
+            ["Copy mode (scrollback)", "Ctrl+B → [  (Space select, Enter copy, Ctrl+B ] paste, Q exit)"]
+          ]
+        }
+      ],
+      "snippets": [
+        {
+          "title": "~/.tmux.conf (Mouse, Vi Copy Mode, | and - Splits)",
+          "lang": "text",
+          "code": "set -g mouse on\nset -g base-index 1\nsetw -g pane-base-index 1\nbind | split-window -h\nbind - split-window -v\nbind r source-file ~/.tmux.conf \\; display \"Reloaded!\"\nsetw -g mode-keys vi\nset -g history-limit 10000"
+        }
+      ]
+    },
+    {
+      "title": "Vim, Nano & Bash Readline Shortcuts",
+      "tables": [
+        {
+          "title": "Vim & Nano Essentials",
+          "headers": ["Tool", "Action", "Key / Command"],
+          "rows": [
+            ["Vim", "Save / Save+Quit / Force Quit", ":w  /  :wq (ZZ)  /  :q!"],
+            ["Vim", "Top / Bottom / Line N", "gg  /  G  /  :N"],
+            ["Vim", "Yank / Delete / Paste / Undo / Redo", "yy  /  dd  /  p  /  u  /  Ctrl+R"],
+            ["Vim", "Search / Replace all", "/pattern (n/N)  /  :%s/old/new/g"],
+            ["Vim", "Horizontal / Vertical split / Switch", ":sp  /  :vsp  /  Ctrl+W + H/J/K/L"],
+            ["Nano", "Save / Exit / Search / Replace", "Ctrl+O  /  Ctrl+X  /  Ctrl+W  /  Ctrl+\\"],
+            ["Nano", "Delete entire file", "Alt+\\ (top) → Alt+A (mark) → Alt+/ (end) → Ctrl+K (cut)"],
+            ["Bash", "Start/End of line / Clear line", "Ctrl+A / Ctrl+E / Ctrl+U / Ctrl+K"],
+            ["Bash", "Search history / Last arg / Repeat", "Ctrl+R / Alt+. / !!"]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Git, Docker & Python/Pip",
+      "commands": [
+        { "cmd": "git clone --depth 1 url", "desc": "Shallow clone repository" },
+        { "cmd": "git switch -c branch && git add -p && git commit -m \"msg\"", "desc": "Create branch, stage interactively, commit" },
+        { "cmd": "git log --oneline --graph --decorate --all", "desc": "Visual branch commit graph" },
+        { "cmd": "git reset --soft HEAD~1", "desc": "Undo last commit keeping changes staged (use restore to discard)" },
+        { "cmd": "docker run -it --rm -p 8080:80 -v $(pwd):/app image bash", "desc": "Run interactive container with port & volume" },
+        { "cmd": "docker compose up -d && docker compose logs -f", "desc": "Start Compose services detached and follow logs" },
+        { "cmd": "docker system prune -a", "desc": "Remove all unused containers, networks & images" },
+        { "cmd": "python3 -m venv .venv && source .venv/bin/activate", "desc": "Create and activate Python virtualenv" },
+        { "cmd": "cat file.json | python3 -m json.tool", "desc": "Pretty print JSON with Python" }
+      ]
+    },
+    {
+      "title": "Productivity CLI, Clipboard, Media & Key Paths",
+      "commands": [
+        { "cmd": "bat file.py && rg \"pattern\" && fd -e py", "desc": "Syntax-highlighted cat, fast ripgrep, fast fd" },
+        { "cmd": "exa -la --tree --level=2", "desc": "Modern ls with tree view" },
+        { "cmd": "ncdu / && btop", "desc": "Interactive disk usage browser & resource monitor" },
+        { "cmd": "xclip -selection clipboard < file.txt", "desc": "Copy file to X11 clipboard (Wayland: wl-copy)" },
+        { "cmd": "asciinema rec session.cast", "desc": "Record terminal session (asciinema play session.cast)" },
+        { "cmd": "ffmpeg -i video.mp4 -vn audio.mp3", "desc": "Extract MP3 audio from video" },
+        { "cmd": "ffmpeg -f x11grab -r 25 -s 1920x1080 -i :0.0 out.mp4", "desc": "Record X11 screen with ffmpeg" },
+        { "cmd": "mogrify -strip *.jpg", "desc": "Batch strip EXIF metadata via ImageMagick" }
+      ],
+      "tables": [
+        {
+          "title": "Important Linux Config & Log Paths",
+          "headers": ["Path", "Purpose"],
+          "rows": [
+            ["~/.bashrc / ~/.zshrc", "User shell configuration"],
+            ["~/.ssh/config & authorized_keys", "SSH client config & accepted public keys"],
+            ["/etc/passwd & /etc/shadow", "User accounts & password hashes"],
+            ["/etc/hosts & /etc/resolv.conf", "Local DNS overrides & DNS resolvers"],
+            ["/etc/sudoers & /etc/crontab", "Sudo privileges & system cron jobs"],
+            ["/var/log/auth.log (or /var/log/secure)", "Authentication & SSH login logs"],
+            ["/proc/version & /proc/net/tcp", "Kernel version & active TCP sockets"]
+          ]
+        }
+      ]
+    }
+  ]
+}

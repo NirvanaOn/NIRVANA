@@ -1,0 +1,24 @@
+{
+  "title": "Linux & Pentesting Command Reference",
+  "groups": [
+    { "id": "all", "label": "All" },
+    { "id": "pentest", "label": "Pentesting" },
+    { "id": "linux", "label": "Linux Core" },
+    { "id": "sysadmin", "label": "Sysadmin & Net" },
+    { "id": "shell", "label": "Shell & Editors" }
+  ],
+  "modules": [
+    "01-installers",
+    "02-recon-scanning",
+    "03-web-services",
+    "04-exploit-passwords",
+    "05-privesc-shells",
+    "06-ad-pivoting",
+    "07-forensics-openssl",
+    "08-linux-files-perms",
+    "09-linux-users-proc-net",
+    "10-linux-sys-storage",
+    "11-shell-text-scripting",
+    "12-editors-mux-tools"
+  ]
+}

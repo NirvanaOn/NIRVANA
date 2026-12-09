@@ -1,0 +1,83 @@
+{
+  "id": "linux-sys-storage",
+  "label": "10 · Sysadmin, Disks, Net & Cron",
+  "group": "sysadmin",
+  "summary": "Disks, LVM, system monitoring, APT/DNF/Pacman, Systemd, Netplan/nmcli/UFW/iptables, WireGuard, sysctl, SSH & Cron.",
+  "sections": [
+    {
+      "title": "7. Disk, Storage, Swap & LVM",
+      "commands": [
+        { "cmd": "df -h && df -T", "desc": "Disk space usage with filesystem types" },
+        { "cmd": "du -sh * | sort -rh", "desc": "Sort items in current dir by size" },
+        { "cmd": "lsblk -f && blkid", "desc": "Block devices, filesystems & UUIDs" },
+        { "cmd": "fdisk -l", "desc": "List disk partitions (fdisk /dev/sda to edit)" },
+        { "cmd": "mkfs.ext4 /dev/sdb1 && mount /dev/sdb1 /mnt", "desc": "Format ext4 and mount partition (umount /mnt)" },
+        { "cmd": "free -h && swapon --show", "desc": "RAM & swap usage" },
+        { "cmd": "sudo fallocate -l 4G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile", "desc": "Create and enable 4GB swapfile" },
+        { "cmd": "pvcreate /dev/sdb && vgcreate myvg /dev/sdb && lvcreate -n mylv -l 100%FREE myvg", "desc": "Create LVM PV -> VG -> LV" },
+        { "cmd": "lvextend -L +5G -r /dev/myvg/mylv", "desc": "Extend LV by 5GB and auto-resize filesystem" },
+        { "cmd": "lvcreate -s -n snap -L 2G /dev/myvg/mylv", "desc": "Create LVM snapshot (lvconvert --merge to revert)" }
+      ]
+    },
+    {
+      "title": "10–11. System Info, Kernel & Package Managers",
+      "commands": [
+        { "cmd": "uname -a && cat /etc/os-release && hostnamectl", "desc": "Kernel, OS release, and hostname info" },
+        { "cmd": "uptime && timedatectl", "desc": "System load, uptime & timezone" },
+        { "cmd": "dmesg -T && journalctl -p err", "desc": "Timestamped kernel logs & systemd errors" },
+        { "cmd": "lscpu && lsmem && lspci && lsusb", "desc": "CPU, RAM, PCI, and USB hardware inventory" },
+        { "cmd": "sudo timedatectl set-timezone Asia/Kolkata", "desc": "Set system timezone" },
+        { "cmd": "lsmod && modinfo module_name && sudo modprobe module_name", "desc": "List, inspect, or load kernel modules" },
+        { "cmd": "sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y", "desc": "APT update/upgrade/cleanup (Debian/Ubuntu)" },
+        { "cmd": "dpkg -i file.deb && dpkg -l && dpkg -L pkg", "desc": "Install .deb, list packages, list package files" },
+        { "cmd": "sudo dnf install pkg && rpm -qa", "desc": "DNF/YUM install & list RPMs (RHEL/Fedora)" },
+        { "cmd": "sudo pacman -Syu && sudo pacman -S pkg && pacman -Ss keyword", "desc": "Pacman system upgrade, install & search (Arch)" }
+      ]
+    },
+    {
+      "title": "Systemd, Network Config, Firewall, WireGuard & sysctl",
+      "commands": [
+        { "cmd": "systemctl status service && systemctl enable --now service", "desc": "Check service status; enable & start" },
+        { "cmd": "systemctl list-units --failed && systemctl daemon-reload", "desc": "Show failed units & reload unit configs" },
+        { "cmd": "journalctl -u service -f --since \"10 min ago\"", "desc": "Follow recent logs for a unit" },
+        { "cmd": "sudo netplan try && sudo netplan apply", "desc": "Test and apply Ubuntu Netplan YAML config" },
+        { "cmd": "nmcli device wifi list && nmcli device wifi connect SSID password PASS", "desc": "Scan and connect Wi-Fi via NetworkManager" },
+        { "cmd": "ufw allow 22/tcp && ufw allow 80,443/tcp && ufw enable", "desc": "Allow SSH/HTTP/HTTPS and enable UFW" },
+        { "cmd": "iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT", "desc": "Allow established connections in iptables" },
+        { "cmd": "iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE", "desc": "Enable NAT masquerading on eth0" },
+        { "cmd": "wg genkey | tee private.key | wg pubkey > public.key", "desc": "Generate WireGuard keypair" },
+        { "cmd": "sudo wg-quick up wg0 && sudo wg show", "desc": "Start WireGuard interface & inspect peers" },
+        { "cmd": "sudo sysctl -w net.ipv4.ip_forward=1 && sudo sysctl --system", "desc": "Enable IP forwarding & reload /etc/sysctl.d/" }
+      ],
+      "snippets": [
+        {
+          "title": "Custom Systemd Unit (/etc/systemd/system/myapp.service)",
+          "lang": "ini",
+          "code": "[Unit]\nDescription=My Custom App\nAfter=network.target\n\n[Service]\nType=simple\nUser=myuser\nWorkingDirectory=/opt/myapp\nExecStart=/opt/myapp/start.sh\nRestart=on-failure\nRestartSec=5\n\n[Install]\nWantedBy=multi-user.target"
+        },
+        {
+          "title": "Hardened sysctl (/etc/sysctl.d/99-custom.conf)",
+          "lang": "ini",
+          "code": "net.ipv4.ip_forward = 1\nnet.ipv4.tcp_syncookies = 1\nnet.ipv4.conf.all.accept_redirects = 0\nnet.ipv4.conf.all.accept_source_route = 0\nkernel.dmesg_restrict = 1\nkernel.yama.ptrace_scope = 1\nvm.swappiness = 10"
+        }
+      ]
+    },
+    {
+      "title": "12 & 16. SSH, Rsync & Cron Scheduling",
+      "commands": [
+        { "cmd": "ssh -i key.pem -p 2222 user@host", "desc": "SSH with private key on custom port" },
+        { "cmd": "rsync -avz --delete src user@host:dest", "desc": "Mirror local directory to remote over SSH" },
+        { "cmd": "ssh-keygen -t ed25519 && ssh-copy-id user@host", "desc": "Generate ED25519 key & copy public key" },
+        { "cmd": "crontab -e && crontab -l", "desc": "Edit or list user cron jobs" },
+        { "cmd": "at now +1 hour", "desc": "One-time scheduled job (atq list, atrm N remove)" }
+      ],
+      "snippets": [
+        {
+          "title": "Cron Syntax Reference",
+          "lang": "text",
+          "code": "* * * * *  command\n│ │ │ │ └─ Day of week (0-7, Sun=0 or 7)\n│ │ │ └─── Month (1-12)\n│ │ └───── Day of month (1-31)\n│ └─────── Hour (0-23)\n└───────── Minute (0-59)\n\n# Examples:\n30 2 * * * /path/to/backup.sh     # Daily 2:30 AM\n*/5 * * * * /path/to/check.sh     # Every 5 min\n@reboot /path/to/startup.sh       # At boot"
+        }
+      ]
+    }
+  ]
+}

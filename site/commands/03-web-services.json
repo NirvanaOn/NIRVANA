@@ -1,0 +1,83 @@
+{
+  "id": "web-services",
+  "label": "03 · Web & Service Enum",
+  "group": "pentest",
+  "summary": "Web application scanning, directory/VHost fuzzing, SQLMap, WPScan, and per-service enumeration commands.",
+  "sections": [
+    {
+      "title": "Web Application Testing",
+      "commands": [
+        { "cmd": "nikto -h http://target", "desc": "Web server scan" },
+        { "cmd": "nikto -h http://target -ssl", "desc": "HTTPS web server scan" },
+        { "cmd": "dirb http://target", "desc": "Directory brute force" },
+        { "cmd": "dirb http://target /usr/share/wordlists/dirb/big.txt", "desc": "Directory brute force with custom wordlist" },
+        { "cmd": "gobuster dir -u http://target -w wordlist.txt", "desc": "Fast directory brute force" },
+        { "cmd": "gobuster dir -u http://target -w /usr/share/dirbuster/directory-list-2.3-medium.txt -x php,txt,html", "desc": "Directory + extension brute force" },
+        { "cmd": "gobuster dns -d domain.com -w wordlist.txt", "desc": "DNS subdomain brute force" },
+        { "cmd": "gobuster vhost -u http://target -w wordlist.txt", "desc": "VHost discovery" },
+        { "cmd": "ffuf -u http://target/FUZZ -w wordlist.txt -mc 200,301,302,403", "desc": "Web path fuzzing filtered by status" },
+        { "cmd": "ffuf -u http://target -H \"Host: FUZZ.domain.com\" -w subs.txt", "desc": "Subdomain / VHost fuzzing" },
+        { "cmd": "wfuzz -u http://target/FUZZ -w wordlist.txt", "desc": "Web fuzzer" },
+        { "cmd": "sqlmap -u \"http://target/page?id=1\"", "desc": "SQL injection scan" },
+        { "cmd": "sqlmap -u url --dbs", "desc": "Enumerate databases" },
+        { "cmd": "sqlmap -u url -D db --tables", "desc": "List database tables" },
+        { "cmd": "sqlmap -u url -D db -T table --dump", "desc": "Dump table data" },
+        { "cmd": "sqlmap -r request.txt", "desc": "Use saved Burp HTTP request" },
+        { "cmd": "wpscan --url http://target", "desc": "WordPress vulnerability scan" },
+        { "cmd": "wpscan --url http://target --enumerate u", "desc": "Enumerate WordPress users" },
+        { "cmd": "wpscan --url http://target -P wordlist.txt", "desc": "Brute force WordPress login" },
+        { "cmd": "curl -X POST url -d \"param=value\"", "desc": "POST request" },
+        { "cmd": "curl -b \"cookie=value\" url", "desc": "Request with session cookie" },
+        { "cmd": "curl -H \"Authorization: Bearer token\" url", "desc": "Bearer token request" },
+        { "cmd": "curl -k https://url", "desc": "Skip TLS certificate verification" },
+        { "cmd": "burpsuite", "desc": "Launch Burp Suite" },
+        { "cmd": "zaproxy", "desc": "Launch OWASP ZAP" }
+      ]
+    },
+    {
+      "title": "Service Enumeration: FTP (21), SSH (22) & SMTP (25)",
+      "commands": [
+        { "cmd": "nmap -sV -sC -p 21 TARGET", "desc": "FTP version & default scripts" },
+        { "cmd": "nmap --script ftp-anon TARGET", "desc": "Check anonymous FTP login" },
+        { "cmd": "nmap --script ftp-brute TARGET", "desc": "FTP brute force via Nmap" },
+        { "cmd": "curl ftp://TARGET --user anonymous:anonymous", "desc": "Test anonymous FTP via curl" },
+        { "cmd": "hydra -l user -P pass.txt ftp://TARGET", "desc": "FTP brute force (Hydra)" },
+        { "cmd": "medusa -h TARGET -u anonymous -p anon@anon.com -M ftp", "desc": "FTP brute force (Medusa)" },
+        { "cmd": "ssh -v user@TARGET", "desc": "Verbose SSH (see supported auth methods)" },
+        { "cmd": "ssh -o StrictHostKeyChecking=no user@TARGET", "desc": "Connect without host key prompt" },
+        { "cmd": "nmap --script ssh-auth-methods TARGET", "desc": "List SSH authentication methods" },
+        { "cmd": "ssh-audit TARGET", "desc": "Audit SSH ciphers & KEX (pip3 install ssh-audit)" },
+        { "cmd": "nmap -sV -sC -p 25 TARGET", "desc": "SMTP version & scripts" },
+        { "cmd": "nmap --script smtp-enum-users,smtp-commands TARGET", "desc": "Enumerate SMTP users & commands" },
+        { "cmd": "smtp-user-enum -M VRFY -U users.txt -t TARGET", "desc": "Enumerate SMTP users via VRFY" },
+        { "cmd": "swaks --to test@target.com --server TARGET", "desc": "Test SMTP mail relay/sending" }
+      ]
+    },
+    {
+      "title": "Service Enumeration: SMB (445), DBs & RDP (3389)",
+      "commands": [
+        { "cmd": "nmap --script smb-vuln*,smb-enum-shares,smb-enum-users TARGET", "desc": "SMB vulnerability & share/user enum" },
+        { "cmd": "smbclient -L //TARGET -N", "desc": "List SMB shares anonymously" },
+        { "cmd": "smbmap -H TARGET", "desc": "Enumerate SMB share permissions" },
+        { "cmd": "enum4linux -a TARGET", "desc": "Full SMB/NetBIOS/RPC enumeration" },
+        { "cmd": "crackmapexec smb TARGET", "desc": "SMB host info & signing check" },
+        { "cmd": "mysql -h TARGET -u root -p", "desc": "Connect to MySQL (3306)" },
+        { "cmd": "nmap --script mysql-databases,mysql-brute TARGET", "desc": "Enumerate/brute MySQL" },
+        { "cmd": "xfreerdp /v:TARGET /u:user /p:pass /dynamic-resolution /clipboard", "desc": "Connect to RDP (3389)" },
+        { "cmd": "nmap --script rdp-vuln-ms12-020 -p 3389 TARGET", "desc": "Check RDP MS12-020" },
+        { "cmd": "crowbar -b rdp -s TARGET/32 -u user -C pass.txt", "desc": "Brute force RDP with Crowbar" },
+        { "cmd": "impacket-mssqlclient domain/user:pass@TARGET", "desc": "Connect to MSSQL (1433)" },
+        { "cmd": "mongosh mongodb://TARGET:27017", "desc": "Connect to MongoDB (27017)" },
+        { "cmd": "redis-cli -h TARGET", "desc": "Connect to Redis (6379)" },
+        { "cmd": "nmap --script redis-info -p 6379 TARGET", "desc": "Dump Redis info" }
+      ],
+      "snippets": [
+        {
+          "title": "Inside MySQL / MSSQL / MongoDB / Redis Shells",
+          "lang": "sql",
+          "code": "-- MySQL:\nshow databases; use db; show tables; select user,password from mysql.user;\n\n-- MSSQL (impacket-mssqlclient):\nSELECT name FROM master.dbo.sysdatabases;\nEXEC sp_configure 'show advanced options', 1; RECONFIGURE;\nEXEC sp_configure 'xp_cmdshell', 1; RECONFIGURE;\nEXEC xp_cmdshell 'whoami';\n\n-- MongoDB:\nshow dbs; use dbname; show collections; db.collection.find().pretty();\n\n-- Redis:\nINFO server\nCONFIG GET *\nKEYS *\nCONFIG SET dir /var/www/html\nCONFIG SET dbfilename out.txt\nSET x \"<payload>\"\nSAVE"
+        }
+      ]
+    }
+  ]
+}

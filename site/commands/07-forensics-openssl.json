@@ -1,0 +1,51 @@
+{
+  "id": "forensics-openssl",
+  "label": "07 · Forensics & OpenSSL",
+  "group": "pentest",
+  "summary": "Binary, image, disk, memory & PCAP forensics alongside OpenSSL certificates, AES/RSA encryption, hashing, and TLS probing.",
+  "sections": [
+    {
+      "title": "Forensics & Packet Analysis",
+      "commands": [
+        { "cmd": "file file", "desc": "Identify real file type via magic numbers" },
+        { "cmd": "strings -n 6 file", "desc": "Extract printable strings (min length 6)" },
+        { "cmd": "xxd file | head", "desc": "Hex dump start of file" },
+        { "cmd": "hexdump -C file", "desc": "Canonical hex + ASCII dump" },
+        { "cmd": "binwalk -e file", "desc": "Scan and extract embedded files" },
+        { "cmd": "foremost -i image.dd -o output/", "desc": "Carve files from disk image" },
+        { "cmd": "scalpel image.dd -o output/", "desc": "File carving with Scalpel" },
+        { "cmd": "dd if=/dev/sda of=disk.img bs=512", "desc": "Raw forensic disk image" },
+        { "cmd": "dc3dd if=/dev/sda of=disk.img hash=md5", "desc": "Forensic imaging with inline MD5" },
+        { "cmd": "md5sum file && sha1sum file && sha256sum file", "desc": "Compute MD5, SHA1, SHA256 checksums" },
+        { "cmd": "sha256sum -c file.sha256", "desc": "Verify SHA256 checksum" },
+        { "cmd": "steghide info image.jpg && steghide extract -sf image.jpg", "desc": "Inspect & extract steganography payload" },
+        { "cmd": "exiftool file && exiftool -all= file", "desc": "View or strip all EXIF metadata" },
+        { "cmd": "volatility -f mem.dmp imageinfo", "desc": "Memory forensics profile detection" },
+        { "cmd": "volatility -f mem.dmp --profile=Win7 pslist", "desc": "List processes in memory dump" },
+        { "cmd": "tshark -r file.pcap -Y \"http\"", "desc": "Filter HTTP packets in PCAP" },
+        { "cmd": "tshark -r file.pcap -Y \"http\" -T fields -e http.request.uri", "desc": "Extract HTTP URIs from PCAP" }
+      ]
+    },
+    {
+      "title": "OpenSSL: Certificates, Encryption, Hashing & TLS",
+      "commands": [
+        { "cmd": "openssl genrsa -out private.key 2048", "desc": "Generate 2048-bit RSA private key" },
+        { "cmd": "openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365 -nodes", "desc": "Generate self-signed TLS certificate" },
+        { "cmd": "openssl req -new -key private.key -out request.csr", "desc": "Generate Certificate Signing Request (CSR)" },
+        { "cmd": "openssl x509 -in cert.pem -text -noout", "desc": "Inspect X.509 certificate details" },
+        { "cmd": "openssl rsa -in private.key -pubout -out public.key", "desc": "Extract public key from private key" },
+        { "cmd": "openssl pkcs12 -export -out bundle.pfx -inkey key.pem -in cert.pem", "desc": "Convert PEM to PFX bundle" },
+        { "cmd": "openssl enc -aes-256-cbc -salt -in plaintext.txt -out encrypted.enc", "desc": "Encrypt file with AES-256-CBC (-d to decrypt)" },
+        { "cmd": "openssl rsautl -encrypt -inkey public.key -pubin -in file.txt -out file.enc", "desc": "Encrypt with RSA public key (-decrypt with private.key)" },
+        { "cmd": "openssl dgst -sha256 -sign private.key -out signature.sig file.txt", "desc": "Sign file with SHA256 + private key" },
+        { "cmd": "openssl dgst -sha256 -verify public.key -signature signature.sig file.txt", "desc": "Verify file signature" },
+        { "cmd": "echo -n \"password\" | openssl dgst -sha256", "desc": "Hash string with SHA256" },
+        { "cmd": "echo -n \"message\" | openssl dgst -sha256 -hmac \"secret\"", "desc": "Compute HMAC-SHA256" },
+        { "cmd": "openssl s_client -connect domain.com:443 -showcerts", "desc": "Connect to HTTPS and inspect cert chain" },
+        { "cmd": "openssl s_client -connect domain.com:443 -tls1_3", "desc": "Test specific TLS version (e.g. -tls1_2 / -tls1_3)" },
+        { "cmd": "openssl s_server -key key.pem -cert cert.pem -accept 4433 -www", "desc": "Start quick TLS test server" },
+        { "cmd": "openssl rand -hex 32", "desc": "Generate 32 random hex bytes (-base64 32 for base64)" }
+      ]
+    }
+  ]
+}

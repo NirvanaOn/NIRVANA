@@ -1,0 +1,71 @@
+{
+  "id": "linux-users-proc-net",
+  "label": "09 · Users, Processes & Net",
+  "group": "linux",
+  "summary": "User & group management, process control, networking utilities, and nc/socat/curl recipes.",
+  "sections": [
+    {
+      "title": "4. User & Group Management",
+      "commands": [
+        { "cmd": "whoami && id", "desc": "Current username, UID, GID, and groups" },
+        { "cmd": "who && w && last && lastlog", "desc": "Logged-in users, activity, and login history" },
+        { "cmd": "useradd -m -s /bin/bash username", "desc": "Create user with home dir and bash shell" },
+        { "cmd": "passwd username", "desc": "Set or change user password" },
+        { "cmd": "userdel -r username", "desc": "Delete user and home directory" },
+        { "cmd": "usermod -aG group user", "desc": "Add user to supplementary group" },
+        { "cmd": "usermod -l newname oldname", "desc": "Rename user" },
+        { "cmd": "groupadd groupname && groupdel groupname", "desc": "Create or delete group (groups user lists groups)" },
+        { "cmd": "cat /etc/passwd && cat /etc/group", "desc": "List all users and groups (/etc/shadow for hashes)" },
+        { "cmd": "su -", "desc": "Switch to root user (su username for specific user)" },
+        { "cmd": "sudo -l", "desc": "List current user's sudo privileges (visudo to edit)" }
+      ]
+    },
+    {
+      "title": "5. Process Management",
+      "commands": [
+        { "cmd": "ps aux | grep name", "desc": "Filter all running processes" },
+        { "cmd": "top && htop", "desc": "Interactive process viewers" },
+        { "cmd": "kill PID && kill -9 PID", "desc": "Send SIGTERM / force SIGKILL" },
+        { "cmd": "killall name && pkill name", "desc": "Kill processes by exact name or pattern" },
+        { "cmd": "jobs && bg && fg", "desc": "List jobs, resume in background or foreground" },
+        { "cmd": "nohup cmd &", "desc": "Run immune to hangup (disown -h %1 detaches job)" },
+        { "cmd": "nice -n 10 cmd && renice -n 5 PID", "desc": "Start with or alter scheduling priority" },
+        { "cmd": "pstree", "desc": "Show process hierarchy tree" },
+        { "cmd": "lsof -i :80", "desc": "List processes using port 80 (lsof = all open files)" },
+        { "cmd": "strace -p PID", "desc": "Trace syscalls of running process" },
+        { "cmd": "watch -n 1 cmd", "desc": "Repeat command every 1 second" }
+      ]
+    },
+    {
+      "title": "6. Networking Commands",
+      "commands": [
+        { "cmd": "ip a && ip link && ip route && ip neigh", "desc": "Interfaces, link state, routing table & ARP table" },
+        { "cmd": "ping -c 4 host", "desc": "Send 4 ICMP echo requests" },
+        { "cmd": "traceroute host && tracepath host", "desc": "Trace network path (tracepath needs no root)" },
+        { "cmd": "ss -tulnp", "desc": "Listening TCP/UDP sockets + PIDs (replaces netstat -tulnp)" },
+        { "cmd": "ss -s", "desc": "Socket statistics summary" },
+        { "cmd": "dig +short domain && whois domain", "desc": "Short DNS & WHOIS lookup" },
+        { "cmd": "hostname -I", "desc": "Show all local IP addresses" },
+        { "cmd": "tcpdump -i eth0 port 80 -w file.pcap", "desc": "Capture HTTP traffic on eth0 to PCAP" },
+        { "cmd": "iptables -L && ufw status", "desc": "View iptables and UFW firewall rules" }
+      ]
+    },
+    {
+      "title": "Netcat (nc), Socat & Curl Tricks",
+      "commands": [
+        { "cmd": "nc -zv HOST 20-80 2>&1 | grep succeeded", "desc": "Basic port scan with Netcat" },
+        { "cmd": "nc -w 3 HOST 22", "desc": "Grab service banner on port 22" },
+        { "cmd": "echo -e \"GET / HTTP/1.0\\r\\nHost: example.com\\r\\n\\r\\n\" | nc example.com 80", "desc": "Raw HTTP request via Netcat" },
+        { "cmd": "socat TCP4-LISTEN:4444,fork EXEC:/bin/bash,pty,stderr,setsid,sigint,sane", "desc": "Interactive TTY shell over Socat" },
+        { "cmd": "socat OPENSSL-LISTEN:443,cert=cert.pem,key=key.pem,verify=0 -", "desc": "Socat encrypted TLS listener" },
+        { "cmd": "socat /dev/ttyUSB0,b115200,raw -", "desc": "Connect to serial UART console via Socat" },
+        { "cmd": "curl -I -L -k https://url", "desc": "Fetch headers, follow redirects, skip TLS verify" },
+        { "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"key\":\"val\"}' http://url", "desc": "POST JSON payload" },
+        { "cmd": "curl -c cookies.txt -b cookies.txt http://url", "desc": "Persist and send cookie jar" },
+        { "cmd": "curl -F \"file=@localfile\" http://url", "desc": "Multipart file upload (-T file for PUT)" },
+        { "cmd": "curl -x http://proxy:8080 --socks5 127.0.0.1:1080 http://url", "desc": "Route curl through HTTP or SOCKS5 proxy" },
+        { "cmd": "curl -w \"%{time_total}\\n\" -o /dev/null -s http://url", "desc": "Measure total HTTP request latency" }
+      ]
+    }
+  ]
+}

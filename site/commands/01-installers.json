@@ -1,0 +1,52 @@
+{
+  "id": "installers",
+  "label": "01 · Installers & Aliases",
+  "group": "pentest",
+  "summary": "One-line installers for Kali/Debian pentest tools, wordlists, Zsh/Oh My Zsh, productivity CLI tools, and shell aliases.",
+  "sections": [
+    {
+      "title": "Pentesting Suite & Wordlists",
+      "commands": [
+        { "cmd": "sudo apt update && sudo apt install -y nmap masscan netcat-openbsd socat hydra medusa john hashcat nikto gobuster ffuf dirb sqlmap wpscan enum4linux smbmap smbclient impacket-scripts python3-impacket crackmapexec evil-winrm wireshark tshark binwalk steghide exiftool metasploit-framework proxychains4 wireguard openssl jq tmux screen", "desc": "Install core pentesting & networking suite (APT)" },
+        { "cmd": "sudo apt install -y seclists", "desc": "Install SecLists wordlists via APT" },
+        { "cmd": "git clone https://github.com/danielmiessler/SecLists /usr/share/seclists", "desc": "Clone SecLists wordlists manually" },
+        { "cmd": "git clone https://github.com/fortra/impacket && cd impacket && pip3 install .", "desc": "Install Impacket from source (latest)" },
+        { "cmd": "pip3 install bloodhound", "desc": "Install BloodHound.py collector" },
+        { "cmd": "wget https://github.com/ropnop/kerbrute/releases/latest/download/kerbrute_linux_amd64 -O /usr/local/bin/kerbrute && chmod +x /usr/local/bin/kerbrute", "desc": "Install Kerbrute binary" }
+      ]
+    },
+    {
+      "title": "Zsh, Oh My Zsh, Plugins & Powerlevel10k",
+      "commands": [
+        { "cmd": "sudo apt install -y zsh", "desc": "Install Zsh (Debian/Ubuntu)" },
+        { "cmd": "sudo pacman -S zsh", "desc": "Install Zsh (Arch)" },
+        { "cmd": "chsh -s $(which zsh)", "desc": "Set Zsh as default shell" },
+        { "cmd": "sh -c \"$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)\"", "desc": "Install Oh My Zsh" },
+        { "cmd": "git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting", "desc": "Install zsh-syntax-highlighting plugin" },
+        { "cmd": "git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions", "desc": "Install zsh-autosuggestions plugin" },
+        { "cmd": "git clone https://github.com/zsh-users/zsh-completions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-completions", "desc": "Install zsh-completions plugin" },
+        { "cmd": "git clone --depth 1 https://github.com/junegunn/fzf.git ~/.fzf && ~/.fzf/install", "desc": "Install fzf fuzzy finder" },
+        { "cmd": "git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/themes/powerlevel10k", "desc": "Install Powerlevel10k theme (run p10k configure after)" }
+      ]
+    },
+    {
+      "title": "Terminal Productivity & Colorizers",
+      "commands": [
+        { "cmd": "sudo apt install -y htop btop ncdu ncurses-term silversearcher-ag mtr-tiny httpie jq yq fzf ranger nnn neofetch figlet lolcat cmatrix toilet pv progress gdu hyperfine dog", "desc": "Install monitoring, search, and CLI utilities" },
+        { "cmd": "sudo apt install -y tldr bat fd-find exa ripgrep zoxide", "desc": "Install modern replacements (tldr, bat, fd, exa, rg, zoxide)" },
+        { "cmd": "sudo apt install -y xclip xsel wl-clipboard asciinema ttyrec ffmpeg imagemagick", "desc": "Install clipboard, recording, and media tools" },
+        { "cmd": "git clone https://github.com/garabik/grc.git ~/grc && cd ~/grc && sudo ./install.sh", "desc": "Install GRC command output colorizer" }
+      ]
+    },
+    {
+      "title": "Useful Shell & Security Aliases",
+      "snippets": [
+        {
+          "title": "Add to ~/.bashrc or ~/.zshrc",
+          "lang": "bash",
+          "code": "# Navigation & Listing\nalias ..='cd ..'\nalias ...='cd ../..'\nalias ....='cd ../../..'\nalias ~='cd ~'\nalias -- -='cd -'\nalias ll='ls -lhF --color=auto'\nalias la='ls -lahF --color=auto'\nalias lt='ls -lhFt --color=auto'\nalias l.='ls -d .* --color=auto'\n\n# Safety & System\nalias cp='cp -iv'\nalias mv='mv -iv'\nalias rm='rm -iv'\nalias mkdir='mkdir -pv'\nalias update='sudo apt update && sudo apt upgrade -y'\nalias cleanup='sudo apt autoremove -y && sudo apt autoclean'\nalias meminfo='free -ht'\nalias cpuinfo='lscpu'\nalias psg='ps aux | grep'\n\n# Network & Security\nalias myip='curl -s ifconfig.me'\nalias localip='hostname -I | awk \"{print \\$1}\"'\nalias ports='ss -tulnp'\nalias listening='ss -tlnp'\nalias flushdns='sudo systemd-resolve --flush-caches'\nalias nmap-quick='nmap -sV -sC -O'\nalias nmap-full='nmap -p- -sV -sC'\nalias nmap-udp='nmap -sU --top-ports 200'\nalias scan='nmap -T4 -F'\nalias listen='nc -lvnp'\nalias server='python3 -m http.server'\n\n# Git & Editors\nalias gs='git status'\nalias ga='git add .'\nalias gc='git commit -m'\nalias gp='git push'\nalias gl='git log --oneline --graph'\nalias v='vim'\nalias sv='sudo vim'\nalias sn='sudo nano'"
+        }
+      ]
+    }
+  ]
+}

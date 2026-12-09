@@ -1,0 +1,99 @@
+{
+  "id": "recon-scanning",
+  "label": "02 · Recon & Scanning",
+  "group": "pentest",
+  "summary": "Information gathering, DNS/WHOIS OSINT, Nmap, Masscan, ARP discovery, common ports, and Kali wordlists.",
+  "sections": [
+    {
+      "title": "Reconnaissance & Information Gathering",
+      "commands": [
+        { "cmd": "whois domain.com", "desc": "WHOIS information" },
+        { "cmd": "dig domain.com ANY", "desc": "All DNS records" },
+        { "cmd": "dig domain.com MX", "desc": "Mail server records" },
+        { "cmd": "dig domain.com NS", "desc": "Name server records" },
+        { "cmd": "dig -x IP", "desc": "Reverse DNS lookup" },
+        { "cmd": "host -a domain.com", "desc": "All host DNS info" },
+        { "cmd": "nslookup -type=any domain.com", "desc": "All DNS records via nslookup" },
+        { "cmd": "fierce --domain domain.com", "desc": "DNS brute force" },
+        { "cmd": "dnsenum domain.com", "desc": "DNS enumeration" },
+        { "cmd": "dnsrecon -d domain.com", "desc": "DNS reconnaissance" },
+        { "cmd": "theHarvester -d domain.com -b google", "desc": "Email/host OSINT harvest" },
+        { "cmd": "maltego", "desc": "Visual OSINT tool" },
+        { "cmd": "recon-ng", "desc": "Web reconnaissance framework" },
+        { "cmd": "shodan search keyword", "desc": "Search IoT devices via Shodan" },
+        { "cmd": "curl ipinfo.io/IP", "desc": "IP geolocation" },
+        { "cmd": "curl ifconfig.me", "desc": "Your public IP" },
+        { "cmd": "traceroute -n domain.com", "desc": "Network path tracing" },
+        { "cmd": "wafw00f url", "desc": "Detect Web App Firewall" },
+        { "cmd": "whatweb url", "desc": "Identify web technologies" },
+        { "cmd": "nikto -h url", "desc": "Web server vulnerability scan" }
+      ]
+    },
+    {
+      "title": "Network Scanning (Nmap, Masscan & ARP)",
+      "commands": [
+        { "cmd": "nmap IP", "desc": "Basic port scan" },
+        { "cmd": "nmap -sV IP", "desc": "Version detection" },
+        { "cmd": "nmap -sS IP", "desc": "Stealth SYN scan" },
+        { "cmd": "nmap -sU IP", "desc": "UDP scan" },
+        { "cmd": "nmap -A IP", "desc": "Aggressive scan (OS, version, scripts)" },
+        { "cmd": "nmap -O IP", "desc": "OS detection" },
+        { "cmd": "nmap -p 80,443 IP", "desc": "Scan specific ports" },
+        { "cmd": "nmap -p- IP", "desc": "Scan all 65535 ports" },
+        { "cmd": "nmap -p 1-1000 IP", "desc": "Scan port range" },
+        { "cmd": "nmap -sC IP", "desc": "Default scripts scan" },
+        { "cmd": "nmap --script vuln IP", "desc": "Vulnerability scan" },
+        { "cmd": "nmap -iL hosts.txt", "desc": "Scan targets from file" },
+        { "cmd": "nmap IP/24", "desc": "Scan entire subnet" },
+        { "cmd": "nmap -Pn IP", "desc": "Skip host discovery" },
+        { "cmd": "nmap -T4 IP", "desc": "Faster timing template" },
+        { "cmd": "nmap -oN output.txt IP", "desc": "Save output (normal)" },
+        { "cmd": "nmap -oX output.xml IP", "desc": "Save output (XML)" },
+        { "cmd": "nmap -oG output.gnmap IP", "desc": "Save output (grepable)" },
+        { "cmd": "nmap --open IP", "desc": "Show only open ports" },
+        { "cmd": "masscan IP/16 -p 80,443", "desc": "Ultra-fast port scanner" },
+        { "cmd": "masscan IP/24 --rate 10000", "desc": "Scan subnet at 10k packets/sec" },
+        { "cmd": "netdiscover -r 192.168.1.0/24", "desc": "ARP host discovery" },
+        { "cmd": "arp-scan --localnet", "desc": "ARP scan local network" },
+        { "cmd": "nbtscan 192.168.1.0/24", "desc": "NetBIOS scan" }
+      ]
+    },
+    {
+      "title": "Quick Reference: Common Ports & Wordlists",
+      "tables": [
+        {
+          "title": "Common Service Ports",
+          "headers": ["Port", "Service"],
+          "rows": [
+            ["21", "FTP"],
+            ["22", "SSH"],
+            ["23", "Telnet"],
+            ["25", "SMTP"],
+            ["53", "DNS"],
+            ["80", "HTTP"],
+            ["110", "POP3"],
+            ["143", "IMAP"],
+            ["443", "HTTPS"],
+            ["445", "SMB"],
+            ["1433", "MSSQL"],
+            ["3306", "MySQL"],
+            ["3389", "RDP"],
+            ["5432", "PostgreSQL"],
+            ["5900", "VNC"],
+            ["6379", "Redis"],
+            ["8080", "HTTP Proxy / Alt HTTP"],
+            ["8443", "HTTPS Alt"],
+            ["27017", "MongoDB"]
+          ]
+        }
+      ],
+      "snippets": [
+        {
+          "title": "Kali / SecLists Wordlist Paths",
+          "lang": "text",
+          "code": "# Passwords\n/usr/share/wordlists/rockyou.txt\n/usr/share/seclists/Passwords/Common-Credentials/10-million-password-list-top-1000000.txt\n/usr/share/seclists/Passwords/Common-Credentials/10k-most-common.txt\n\n# Usernames\n/usr/share/seclists/Usernames/top-usernames-shortlist.txt\n/usr/share/seclists/Usernames/xato-net-10-million-usernames.txt\n\n# Web Directories & Extensions\n/usr/share/wordlists/dirb/common.txt\n/usr/share/wordlists/dirb/big.txt\n/usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt\n/usr/share/seclists/Discovery/Web-Content/raft-medium-directories.txt\n/usr/share/seclists/Discovery/Web-Content/web-extensions.txt\n\n# DNS & Fuzzing\n/usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt\n/usr/share/seclists/Discovery/DNS/bitquark-subdomains-top100000.txt\n/usr/share/seclists/Fuzzing/LFI/LFI-Jhaddix.txt\n/usr/share/seclists/Fuzzing/SQLi/Generic-SQLi.txt\n/usr/share/seclists/Fuzzing/XSS/XSS-Jhaddix.txt"
+        }
+      ]
+    }
+  ]
+}
