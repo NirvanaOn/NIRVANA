@@ -64,6 +64,17 @@
  },
  "items": [
   {
+   "slug": "kali-commands-cyber-security",
+   "branch": "linux",
+   "title": "Kaal’s Command Codex: Linux Commands for Cyber Security",
+   "date": "2026-12-09",
+   "readTime": "34 min",
+   "tags": [
+    "linux"
+   ],
+   "summary": "By Kaal · Kali Linux · Cyber security"
+  },
+  {
    "slug": "kali-setup-kaal",
    "branch": "linux",
    "title": "Kali Linux Setup Guide (kaal)",
