@@ -25,7 +25,7 @@ brand.append(logoImg, make("span", "sr-only", data.idx?.title || "NIRVANA"));
 
 const nav = make("nav", "kb-nav");
 const homeLink = make("a", "kb-nav-link", "Home");
-homeLink.href = "/";
+homeLink.href = "/site/blogs/";
 const notesLink = make("a", "kb-nav-link", "Notes");
 notesLink.href = "/site/blogs/#notes";
 const searchLink = make("a", "kb-pill", "search");

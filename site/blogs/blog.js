@@ -60,8 +60,12 @@ function buildTop() {
   brand.append(logoImg, make("span", "sr-only", data.idx?.title || "NIRVANA"));
 
   const nav = make("nav", "kb-nav");
-  const homeBtn = make("a", "kb-nav-link", "Home");
-  homeBtn.href = "/";
+  const homeBtn = make("button", `kb-nav-link${view === "home" ? " is-on" : ""}`, "Home");
+  homeBtn.type = "button";
+  homeBtn.addEventListener("click", () => {
+    searchOpen = false;
+    go("");
+  });
 
   const notesBtn = make("button", `kb-nav-link${view === "notes" ? " is-on" : ""}`, "Notes");
   notesBtn.type = "button";
