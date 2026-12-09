@@ -39,6 +39,13 @@ body {
   filter: brightness(0) drop-shadow(0 0 0.6px #ffffff);
 }
 
+.hack-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
 .tile {
   position: absolute;
   inset: 0;
