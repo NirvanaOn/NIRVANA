@@ -50,26 +50,18 @@ function go(sub = "") {
 
 function buildTop() {
   const header = make("header", "kb-top");
-  const brand = make("button", "kb-brand");
-  brand.type = "button";
+  const brand = make("a", "kb-brand");
+  brand.href = "/";
   const logoImg = make("img", "kb-brand-logo");
   logoImg.src = "/assets/nirvana-logo.png";
   logoImg.alt = "";
   logoImg.width = 42;
   logoImg.height = 40;
   brand.append(logoImg, make("span", "sr-only", data.idx?.title || "NIRVANA"));
-  brand.addEventListener("click", () => {
-    searchOpen = false;
-    go("");
-  });
 
   const nav = make("nav", "kb-nav");
-  const homeBtn = make("button", `kb-nav-link${view === "home" ? " is-on" : ""}`, "Home");
-  homeBtn.type = "button";
-  homeBtn.addEventListener("click", () => {
-    searchOpen = false;
-    go("");
-  });
+  const homeBtn = make("a", "kb-nav-link", "Home");
+  homeBtn.href = "/";
 
   const notesBtn = make("button", `kb-nav-link${view === "notes" ? " is-on" : ""}`, "Notes");
   notesBtn.type = "button";
@@ -213,15 +205,13 @@ function buildFooter() {
   const foot = make("footer", "kb-foot");
   foot.append(make("span", "kb-copy-txt", `© ${new Date().getFullYear()} KAAL`));
   const links = make("div", "kb-foot-links");
-  const editorLink = make("a", "kb-link", "editor");
-  editorLink.href = "/site/";
   const home = make("button", "kb-link", "home");
   home.type = "button";
   home.addEventListener("click", () => {
     searchOpen = false;
     go("");
   });
-  links.append(editorLink, home);
+  links.append(home);
   foot.append(links);
   return foot;
 }

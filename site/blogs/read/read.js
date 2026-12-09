@@ -15,7 +15,7 @@ if (post && post.markdown === undefined && !post.blocks) {
 
 const header = make("header", "kb-top");
 const brand = make("a", "kb-brand");
-brand.href = "/site/blogs/";
+brand.href = "/";
 const logoImg = make("img", "kb-brand-logo");
 logoImg.src = "/assets/nirvana-logo.png";
 logoImg.alt = "";
@@ -25,7 +25,7 @@ brand.append(logoImg, make("span", "sr-only", data.idx?.title || "NIRVANA"));
 
 const nav = make("nav", "kb-nav");
 const homeLink = make("a", "kb-nav-link", "Home");
-homeLink.href = "/site/blogs/";
+homeLink.href = "/";
 const notesLink = make("a", "kb-nav-link", "Notes");
 notesLink.href = "/site/blogs/#notes";
 const searchLink = make("a", "kb-pill", "search");
@@ -119,11 +119,9 @@ if (!post) {
 const foot = make("footer", "kb-foot");
 foot.append(make("span", "kb-copy-txt", `© ${new Date().getFullYear()} KAAL`));
 const flinks = make("div", "kb-foot-links");
-const ed = make("a", "kb-link", "editor");
-ed.href = "/site/";
 const hm = make("a", "kb-link", "home");
 hm.href = "/site/blogs/";
-flinks.append(ed, hm);
+flinks.append(hm);
 foot.append(flinks);
 
 app.replaceChildren(header, main, foot);
