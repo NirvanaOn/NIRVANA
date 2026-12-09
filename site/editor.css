@@ -24,7 +24,7 @@ body {
 .stage {
   display: grid;
   grid-template-columns: min(calc(100vw - 2 * var(--margin)), var(--wide));
-  grid-template-rows: calc(6 * var(--cell-h)) minmax(0, 1fr) var(--bar-h) var(--cell-h);
+  grid-template-rows: calc(6.5 * var(--cell-h)) minmax(0, 1fr) var(--bar-h) var(--cell-h);
   justify-content: center;
   font: 400 12px/13px "Plex Mono", ui-monospace, monospace;
 }
@@ -39,12 +39,16 @@ body {
 .brand {
   position: absolute;
   left: var(--cell-w);
-  top: calc(3 * var(--cell-h));
+  top: calc(1.7 * var(--cell-h));
   gap: var(--cell-w);
   min-height: 0;
   color: var(--ink);
   font: 400 12px/13px "Plex Mono", ui-monospace, monospace;
   letter-spacing: 0;
+}
+
+.brand-logo {
+  height: 40px;
 }
 
 .brand svg {
@@ -1872,6 +1876,10 @@ a.md-link:hover {
 
   .brand span {
     display: inline;
+  }
+
+  .brand-logo {
+    height: 34px;
   }
 }
 

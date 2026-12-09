@@ -190,7 +190,7 @@ const smooth = (x) => x * x * (3 - 2 * x);
 function zones() {
   return zoneNodes.filter((node) => node && node.style.visibility !== "hidden").map((node) => {
     const box = node.getBoundingClientRect();
-    return { x0: box.left - CELL_W, y0: box.top, x1: box.right + CELL_W, y1: box.bottom };
+    return { x0: box.left - CELL_W, y0: Math.max(0, box.top - 8), x1: box.right + CELL_W, y1: box.bottom + 14 };
   });
 }
 
@@ -399,7 +399,9 @@ function chromeRow() {
 }
 
 function bandFor(floor) {
-  return [Math.round(wall.rows * VIEW.top), floor - 4];
+  const headerBottom = Math.max(0, ...[brandLink, switchNav].filter((n) => n && n.style.visibility !== "hidden").map((node) => node.getBoundingClientRect().bottom + 16));
+  const minTop = Math.ceil(headerBottom / CELL_H);
+  return [Math.max(minTop, Math.round(wall.rows * VIEW.top)), floor - 4];
 }
 
 function setBand() {

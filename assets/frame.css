@@ -82,7 +82,7 @@ button {
 
 .brand-logo {
   display: block;
-  height: 46px;
+  height: 40px;
   width: auto;
   object-fit: contain;
   transition: filter 0.2s ease, opacity 0.2s ease;
