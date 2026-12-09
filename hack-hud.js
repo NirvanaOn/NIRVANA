@@ -80,18 +80,20 @@ if (canvas) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  function spawnPacket(aimOffset = 0, burst = false) {
+  function spawnPacket(aimOffset = 0, isPlayer = false) {
     const p = PROBES[probeIdx % PROBES.length];
+    const ex = EXPLOITS[probeIdx % EXPLOITS.length];
     probeIdx++;
     packets.push({
-      port: p.port,
+      port: isPlayer ? ex : p.port,
       allow: p.allow,
+      isPlayer,
       progress: 0,
-      speed: burst ? 0.015 : 0.009,
-      offsetX: aimOffset + (Math.random() - 0.5) * (burst ? 44 : 26),
+      speed: isPlayer ? 0.017 : 0.009,
+      offsetX: Math.max(-54, Math.min(54, aimOffset)),
       state: "fly",
     });
-    if (packets.length > 10) packets.shift();
+    if (packets.length > 14) packets.shift();
   }
 
   window.addEventListener(
@@ -111,12 +113,18 @@ if (canvas) {
     "pointerdown",
     (e) => {
       if (e.target.closest("a, button")) return;
-      const offset = (smooth.nx - 0.5) * 40;
+      const offset = (smooth.nx - 0.5) * 108;
       spawnPacket(offset, true);
-      spawnPacket(offset + 14, true);
     },
     { passive: true },
   );
+
+  window.addEventListener("keydown", (e) => {
+    if (e.code === "Space" && !e.target.closest("input, textarea, a, button")) {
+      const offset = (smooth.nx - 0.5) * 108;
+      spawnPacket(offset, true);
+    }
+  });
 
   function drawReticle(cx, cy, r, color, alpha) {
     ctx.save();
@@ -189,40 +197,69 @@ if (canvas) {
     ctx.font = '8px "Plex Mono", ui-monospace, monospace';
     ctx.textBaseline = "alphabetic";
 
-    // ================= LEFT SIDE: TOP-TO-BOTTOM SCAN (PC -> FIREWALL -> TARGET) =================
+    // ================= LEFT SIDE: MINI-CTF (PC -> SLIDING FIREWALL -> TARGET) =================
     const lx = 26;
     const topY = 82;
     const botY = h - 148;
     const fwY = Math.round((topY + 64 + botY) * 0.5);
-    const laneX = lx + 68;
+    const laneX = lx + 78;
+    const aimOffset = (smooth.nx - 0.5) * 108;
+    const aimX = laneX + aimOffset;
 
     // Top: Your Machine
     drawPc(SRC_PC, lx, topY, c, false);
-    drawLabelBlock([`['src:kaal'] 10.10.14.2`, `tx:SYN_SCAN`], lx + 144, topY + 12, c.ink, c.dim);
+    drawReticle(aimX, topY + 58, 4.5, c.accent, 0.78);
+    drawLabelBlock(
+      [`['src:kaal'] 10.10.14.2`, `aim:${aimOffset.toFixed(1)}px`, `click/space: fire`],
+      lx + 148,
+      topY + 12,
+      c.ink,
+      c.dim,
+    );
 
-    // Middle: Firewall barrier across left side
-    const fwStart = lx + 4;
-    const fwEnd = lx + 160;
+    // Middle: Firewall with a sliding CTF bypass gap!
+    const fwStart = lx + 12;
+    const fwEnd = lx + 150;
+    const gapX = laneX + Math.sin(now * 0.0017) * 44;
+    const gapHalf = 15;
+
     for (let x = fwStart; x <= fwEnd; x += 6) {
+      if (Math.abs(x - gapX) < gapHalf) {
+        ctx.globalAlpha = 0.28;
+        ctx.fillStyle = c.kw;
+        ctx.fillText("·", x, fwY);
+        continue;
+      }
       const pulse = Math.sin(now * 0.005 + x * 0.08) * 0.5 + 0.5;
-      const near = Math.abs(x - (laneX + (smooth.nx - 0.5) * 40)) < 20 ? 0.5 : 0;
-      ctx.globalAlpha = 0.22 + pulse * 0.18 + near;
+      const near = Math.abs(x - aimX) < 12 ? 0.45 : 0;
+      ctx.globalAlpha = 0.24 + pulse * 0.18 + near;
       ctx.fillStyle = near > 0 ? c.accent : c.ink;
       ctx.fillText(pulse > 0.5 ? "▓" : "▒", x, fwY);
       ctx.fillText("─", x, fwY + 7);
     }
-    ctx.globalAlpha = 0.78;
+    ctx.globalAlpha = 0.8;
     ctx.fillStyle = c.accent;
-    ctx.fillText("['fw:rules'] DROP 445,3306", lx + 166, fwY + 3);
+    ctx.fillText(`['fw:waf'] hit the gap!`, lx + 156, fwY + 3);
 
-    // Subtle vertical lane line from Top PC -> Firewall -> Bottom PC
-    drawDashed(laneX, topY + 58, laneX, botY - 4, c.ink, 0.16);
+    // Aiming dashed guide line
+    drawDashed(aimX, topY + 62, aimX, botY - 4, c.ink, 0.16);
 
-    // Bottom: Target PC
+    // Bottom: Target PC (flashes on flag capture)
+    const flashed = now - targetFlash < 650;
     drawPc(DST_PC, lx, botY, c, true);
-    drawLabelBlock([`['dst:target'] 10.10.14.8`, `open:22,80,443`], lx + 144, botY + 16, c.ink, c.dim);
+    if (flashed) drawReticle(laneX, botY + 28, 36, c.kw, 0.75);
+    drawLabelBlock(
+      [
+        `['ctf:target'] flags:${flags}  streak:${streak}`,
+        flashed ? `NIRVANA{pwned_10_10_14_8}` : `open:22,80,443`,
+      ],
+      lx + 148,
+      botY + 16,
+      flashed ? c.kw : c.ink,
+      c.dim,
+    );
 
-    // Packets traveling strictly top-to-bottom on the left side
+    // Packets & player CTF payloads traveling top-to-bottom
     const startPy = topY + 58;
     const endPy = botY - 4;
     const fwRatio = (fwY - startPy) / Math.max(1, endPy - startPy);
@@ -232,8 +269,16 @@ if (canvas) {
       p.progress += p.speed;
 
       if (p.state === "fly" && p.progress >= fwRatio) {
-        p.state = p.allow ? "pass" : "drop";
-        sparks.push({ x: laneX + p.offsetX, y: fwY, born: now, allow: p.allow });
+        const px = laneX + p.offsetX;
+        const hitGap = Math.abs(px - gapX) <= gapHalf + 4;
+        if (p.isPlayer ? hitGap : hitGap || p.allow) {
+          p.state = "pass";
+          sparks.push({ x: px, y: fwY, born: now, allow: true });
+        } else {
+          p.state = "drop";
+          if (p.isPlayer) streak = 0;
+          sparks.push({ x: px, y: fwY, born: now, allow: false });
+        }
       }
 
       if (p.state === "drop") {
@@ -246,22 +291,40 @@ if (canvas) {
           continue;
         }
         drawReticle(px, py, 4, c.accent, alpha * 0.85);
-        ctx.globalAlpha = alpha * 0.78;
+        ctx.globalAlpha = alpha * 0.8;
         ctx.fillStyle = c.accent;
-        ctx.fillText(`DROP ${p.port}`, px + 7, py + 3);
+        ctx.fillText(p.isPlayer ? `WAF_DROP ${p.port}` : `DROP ${p.port}`, px + 7, py + 3);
       } else {
         if (p.progress >= 1) {
+          if (p.isPlayer) {
+            flags++;
+            streak++;
+            targetFlash = now;
+            popups.push({ x: laneX + p.offsetX, y: endPy - 12, born: now, text: `+1 FLAG (${p.port})` });
+          }
           packets.splice(i, 1);
           continue;
         }
         const px = laneX + p.offsetX;
         const py = startPy + p.progress * (endPy - startPy);
-        const col = p.state === "pass" ? c.kw : c.ink;
-        drawReticle(px, py, 4, col, 0.85);
-        ctx.globalAlpha = 0.75;
+        const col = p.state === "pass" ? c.kw : p.isPlayer ? c.accent : c.ink;
+        drawReticle(px, py, p.isPlayer ? 5 : 4, col, 0.88);
+        ctx.globalAlpha = 0.8;
         ctx.fillStyle = col;
-        ctx.fillText(p.state === "pass" ? `ALLOW ${p.port}` : `SYN ${p.port}`, px + 7, py + 3);
+        ctx.fillText(p.state === "pass" ? `BYPASS ${p.port}` : p.isPlayer ? `PWN ${p.port}` : `SYN ${p.port}`, px + 8, py + 3);
       }
+    }
+
+    for (let i = popups.length - 1; i >= 0; i--) {
+      const pop = popups[i];
+      const age = (now - pop.born) / 1100;
+      if (age >= 1) {
+        popups.splice(i, 1);
+        continue;
+      }
+      ctx.globalAlpha = (1 - age) * 0.92;
+      ctx.fillStyle = c.kw;
+      ctx.fillText(pop.text, pop.x + 8, pop.y - age * 22);
     }
 
     for (let i = sparks.length - 1; i >= 0; i--) {
