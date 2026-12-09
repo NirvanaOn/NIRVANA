@@ -44,6 +44,13 @@ body {
   inset: 0;
   z-index: 2;
   pointer-events: none;
+  transition: opacity 240ms ease;
+}
+
+html.is-leaving .hack-hud,
+html.is-leaving .bg-logo {
+  opacity: 0;
+  transition: opacity 240ms ease;
 }
 
 .tile {
@@ -178,13 +185,34 @@ body {
 
 .brand {
   position: absolute;
-  left: 24px;
+  left: 50%;
+  transform: translateX(-50%);
   top: 12px;
   gap: var(--cell-w);
   min-height: 0;
   color: var(--ink);
   font: 400 12px/13px "Plex Mono", ui-monospace, monospace;
   letter-spacing: 0;
+}
+
+.frame-left {
+  position: absolute;
+  top: calc(3 * var(--cell-h));
+  left: 26px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.frame-left a {
+  color: var(--dim);
+  font: 400 12px/13px "Plex Mono", ui-monospace, monospace;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.frame-left a:hover {
+  color: var(--ink);
 }
 
 .brand-logo {
