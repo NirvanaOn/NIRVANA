@@ -624,6 +624,12 @@ html[style*="color-scheme: light"] .kb-brand-logo {
   margin-bottom: 4px;
 }
 
+.blog-callout-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .blog-task-item {
   list-style: none;
   margin-left: -18px;
@@ -801,21 +807,22 @@ html.is-canvas-full body {
 
 .kb-cv-edge-label {
   position: absolute;
-  transform: translate(-50%, -50%);
-  padding: 3px 12px;
+  transform-origin: center center;
+  transform: translate(-50%, -50%) scale(var(--cv-label-scale, 1));
+  padding: 4px 14px;
   border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--edge-color, var(--dim)) 52%, transparent);
-  background: color-mix(in srgb, var(--bg) 95%, var(--ink));
+  border: 1px solid color-mix(in srgb, var(--edge-color, var(--dim)) 55%, transparent);
+  background: color-mix(in srgb, var(--bg) 96%, var(--ink));
   color: var(--ink);
-  font: 600 14px/20px "Plex Mono", ui-monospace, monospace;
+  font: 600 16px/22px "Plex Mono", ui-monospace, monospace;
   white-space: nowrap;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
-  transition: border-color 140ms ease, transform 140ms ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
+  transition: border-color 140ms ease;
 }
 
 .kb-cv-edge-label.is-active {
   border-color: var(--accent);
-  transform: translate(-50%, -50%) scale(1.05);
+  transform: translate(-50%, -50%) scale(calc(var(--cv-label-scale, 1) * 1.06));
 }
 
 .kb-cv-group {
@@ -852,16 +859,18 @@ html.is-canvas-full body {
 .kb-cv-group-label {
   position: absolute;
   left: 4px;
-  bottom: calc(100% + 9px);
-  padding: 4px 12px;
+  bottom: calc(100% + 10px);
+  transform-origin: left bottom;
+  transform: scale(var(--cv-label-scale, 1));
+  padding: 5px 14px;
   border-radius: 7px;
-  border: 1px solid color-mix(in srgb, var(--node-color, var(--dim)) 40%, transparent);
-  background: color-mix(in srgb, var(--node-color, var(--dim)) 20%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--node-color, var(--dim)) 44%, transparent);
+  background: color-mix(in srgb, var(--node-color, var(--dim)) 22%, var(--bg));
   color: var(--ink);
-  font: 700 17px/24px "Plex Mono", ui-monospace, monospace;
+  font: 700 20px/26px "Plex Mono", ui-monospace, monospace;
   letter-spacing: -0.01em;
   white-space: nowrap;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
 }
 
 .kb-cv-node {

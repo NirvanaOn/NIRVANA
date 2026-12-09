@@ -233,7 +233,7 @@ export function renderCanvas(canvasData, { baseDir = "", assetMap = null } = {})
     const [nx1, ny1] = sideNormal(fSide);
     const [nx2, ny2] = sideNormal(tSide);
     const dist = Math.hypot(x2 - x1, y2 - y1);
-    const offset = Math.max(40, Math.min(220, dist * 0.45));
+    const offset = Math.max(24, Math.min(180, dist * 0.4));
     const cx1 = x1 + nx1 * offset;
     const cy1 = y1 + ny1 * offset;
     const cx2 = x2 + nx2 * offset;
@@ -475,6 +475,8 @@ export function renderCanvas(canvasData, { baseDir = "", assetMap = null } = {})
 
   function applyTransform() {
     stage.style.transform = `translate3d(${state.tx}px, ${state.ty}px, 0) scale(${state.scale})`;
+    const labelScale = Math.max(1, Math.min(2.6, 0.72 / Math.max(0.1, state.scale)));
+    viewport.style.setProperty("--cv-label-scale", labelScale.toFixed(3));
     const gridStep = Math.max(12, 24 * state.scale);
     viewport.style.backgroundSize = `${gridStep}px ${gridStep}px`;
     viewport.style.backgroundPosition = `${state.tx}px ${state.ty}px`;

@@ -396,16 +396,16 @@ export function renderMarkdown(body, { baseDir = "", assetMap = null, skipFirstH
       continue;
     }
 
-    // Blockquote / Obsidian callout
+    // Blockquote / Obsidian callout (supports multi-paragraph, lists, and code inside callouts)
     if (trimmed.startsWith(">")) {
       const qLines = [];
       while (i < lines.length && lines[i].trim().startsWith(">")) {
-        qLines.push(lines[i].trim().replace(/^>\s?/, ""));
+        qLines.push(lines[i].replace(/^\s*>\s?/, ""));
         i++;
       }
       const bq = document.createElement("blockquote");
       bq.className = "blog-quote";
-      const firstCallout = /^\[!([A-Za-z0-9_-]+)\][+-]?\s*(.*)$/.exec(qLines[0] || "");
+      const firstCallout = /^\[!([A-Za-z0-9_-]+)\][+-]?\s*(.*)$/.exec((qLines[0] || "").trim());
       if (firstCallout) {
         const kind = firstCallout[1].toLowerCase();
         bq.classList.add("blog-callout", `is-${kind}`);
@@ -413,13 +413,16 @@ export function renderMarkdown(body, { baseDir = "", assetMap = null, skipFirstH
         title.className = "blog-callout-title";
         title.textContent = firstCallout[2] || firstCallout[1].toUpperCase();
         bq.append(title);
-        if (qLines.length > 1) {
-          const bodySpan = document.createElement("div");
-          appendInline(bodySpan, qLines.slice(1).join(" "), baseDir, assetMap, onImageClick);
-          bq.append(bodySpan);
+        const rest = qLines.slice(1).join("\n").trim();
+        if (rest) {
+          const bodyWrap = document.createElement("div");
+          bodyWrap.className = "blog-callout-body";
+          bodyWrap.append(renderMarkdown(rest, { baseDir, assetMap, skipFirstH1: false, onCopy, onImageClick }));
+          bq.append(bodyWrap);
         }
       } else {
-        appendInline(bq, qLines.join(" "), baseDir, assetMap, onImageClick);
+        const inner = qLines.join("\n").trim();
+        if (inner) bq.append(renderMarkdown(inner, { baseDir, assetMap, skipFirstH1: false, onCopy, onImageClick }));
       }
       frag.append(bq);
       continue;
